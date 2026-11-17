@@ -38,28 +38,33 @@
 - 公开地址：[点击跳转](https://github.com/imysen/wp-sanyueqicfimg)
 - 介绍：适用于 WordPress 的图床扩展，轻松替换本地媒体库，极大节省服务器存储空间。
 
-### ⚙️ 系统驱动
+### ⚙️ 其他扩展
 
 #### OpenList Driver
 - 作者：[ZZ0YY](https://github.com/ZZ0YY)
 - 公开地址：[点击跳转](https://github.com/OpenListTeam/openlist)
 - 介绍：为 OpenList 目录列表程序提供的底层驱动支持，进一步拓展存储边界。
 
+#### macOS 快捷指令（Shortcuts）增强 CloudFlare-ImgBed
+- 作者：[tyler4400](https://github.com/tyler4400)
+- 公开地址：[点击跳转](https://github.com/tyler4400/CloudFlare-ImgBed/tree/main/docs/shortcuts)
+- 介绍：基于 macOS 快捷指令与无第三方依赖的 Python 脚本，可从 Finder 快速上传单个、多选或文件夹内的文件，并支持上传剪贴板图片、浏览最近文件及获取随机图；API Token 安全存储在 macOS 钥匙串中。
+
 ## 🛠️ 周边应用
 
-### 💬 客户端与机器人
+### 💻 客户端
 
 #### Satellite 桌面客户端
 - 作者：**官方开发**
 - 公开地址：[点击跳转](https://github.com/MarSeventh/satellite)
 - 介绍：官方亲自操刀的桌面端应用，提供更直观、更现代化的跨平台图床管理交互。
 
+### 🧰 辅助工具
+
 #### img-up-bot
 - 作者：[uki0xc](https://github.com/uki0xc)
 - 公开地址：[点击跳转](https://github.com/uki0xc/img-up-bot?tab=readme-ov-file)
 - 介绍：基于 Telegram 的图床交互机器人，在聊天框里发图即可自动完成上传并返回链接。
-
-### 🧰 辅助工具
 
 #### cloudflare-imgbed-auto-backup
 - 作者：[邹云森森](https://github.com/imysen)

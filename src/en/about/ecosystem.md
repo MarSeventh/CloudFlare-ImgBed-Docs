@@ -38,28 +38,33 @@ Welcome to contribute to the ecosystem of this project! Below is a curated list 
 - **Link:** [Click here](https://github.com/imysen/wp-sanyueqicfimg)
 - **Description:** A WordPress extension that easily replaces the local media library, drastically saving server storage space.
 
-### ⚙️ System Drivers
+### ⚙️ Other Extensions
 
 #### OpenList Driver
 - **Author:** [ZZ0YY](https://github.com/ZZ0YY)
 - **Link:** [Click here](https://github.com/OpenListTeam/openlist)
 - **Description:** Underlying driver support for the OpenList directory listing program, further expanding your storage boundaries.
 
+#### macOS Shortcuts for CloudFlare-ImgBed
+- **Author:** [tyler4400](https://github.com/tyler4400)
+- **Link:** [Click here](https://github.com/tyler4400/CloudFlare-ImgBed/tree/main/docs/shortcuts)
+- **Description:** A macOS Shortcuts integration powered by a dependency-free Python script. It supports quick uploads of individual files, multiple selections, and folders from Finder, plus clipboard image uploads, recent-file browsing, and random images; API tokens are stored securely in macOS Keychain.
+
 ## 🛠️ Peripheral Applications
 
-### 💬 Clients & Bots
+### 💻 Clients
 
 #### Satellite Desktop Client
 - **Author:** **Official Development**
 - **Link:** [Click here](https://github.com/MarSeventh/satellite)
 - **Description:** The officially crafted desktop application, offering a highly intuitive and modern cross-platform interface for managing your image bed.
 
+### 🧰 Auxiliary Tools
+
 #### img-up-bot
 - **Author:** [uki0xc](https://github.com/uki0xc)
 - **Link:** [Click here](https://github.com/uki0xc/img-up-bot?tab=readme-ov-file)
 - **Description:** A Telegram-based interactive bot. Just send an image in the chat to automatically upload it and receive the link.
-
-### 🧰 Auxiliary Tools
 
 #### cloudflare-imgbed-auto-backup
 - **Author:** [imysen](https://github.com/imysen)
