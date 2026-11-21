@@ -4,6 +4,7 @@
 
 Add Features:
 
+- Pages、Workers 和 Node / Docker 部署的 API 与静态资源响应新增 `X-Project: CloudFlare-ImgBed` 和 `X-Powered-By: SanyueQi`，便于识别图床服务
 - 智能设置新增“上传自动打标签”，网页或 API 上传成功后在后台识别原图并追加标签；默认关闭，仅支持不超过 20 MiB 的图片，外链渠道不参与
 - 上传设置新增格式限制，支持扩展名白名单、黑名单和常用格式组，网页与 API 上传统一生效，不允许的格式会在上传失败时提示
 - 上传 API 新增 `responseFormat=object`，方便仅支持 JSON 对象的第三方工具读取链接；普通上传和分块合并均支持，现有请求仍返回数组
@@ -88,6 +89,12 @@ Optimization:
 - 清理重构后重复或无用的样式和逻辑，收拢顶栏滚动处理，并修复系统设置侧栏卸载时未清理窗口尺寸监听的问题
 - 完善中英文 Worker 部署及 `WORKER_VARS` 格式说明，智能设置中的 AI 密钥配置指引直接链接到变量格式章节
 - 补充中英文 AI 功能与智能设置文档，首页增加 AI 能力卡片并保持 8 张介绍卡片
+
+## 2026.11.21
+
+Add Features:
+
+- Pages、Workers 和 Node / Docker 部署的 API 与静态资源响应新增 `X-Project: CloudFlare-ImgBed` 和 `X-Powered-By: SanyueQi`，便于识别图床服务
 
 ## 2026.11.03
 
