@@ -32,6 +32,7 @@ Add Features:
 
 Fix Bugs:
 
+- Fixed overflowing legends in the Upload Channel Distribution and File Status Distribution charts in System Status; long names can wrap, counts and percentages wrap together when needed on narrow screens, and legends move below the chart when space is limited
 - Fixed the upload list surface appearing before its contents; the upload card and list now enter together, with their movement no longer constrained by the gap between them
 - Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
 - Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
@@ -102,6 +103,7 @@ Add Features:
 
 Fix Bugs:
 
+- Fixed overflowing legends in the Upload Channel Distribution and File Status Distribution charts in System Status; long names can wrap, counts and percentages wrap together when needed on narrow screens, and legends move below the chart when space is limited
 - Fixed the upload list surface appearing before its contents; the upload card and list now enter together, with their movement no longer constrained by the gap between them
 - Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
 - Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
