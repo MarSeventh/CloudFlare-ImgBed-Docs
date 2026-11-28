@@ -63,6 +63,7 @@ Fix Bugs:
 
 Optimization:
 
+- Shortened background fades from 1.2 seconds to 500 ms and reduced carousel zoom from 4.5% to 2% for quicker transitions and subtler motion
 - Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
 - Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
 - Unified highlight transitions across menus, lists, navigation, and related options at 120 ms to reduce trailing effects during rapid switching, with support for the system's reduced-motion preference
@@ -115,6 +116,7 @@ Fix Bugs:
 
 Optimization:
 
+- Shortened background fades from 1.2 seconds to 500 ms and reduced carousel zoom from 4.5% to 2% for quicker transitions and subtler motion
 - Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
 - Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
 - Unified highlight transitions across menus, lists, navigation, and related options at 120 ms to reduce trailing effects during rapid switching, with support for the system's reduced-motion preference
