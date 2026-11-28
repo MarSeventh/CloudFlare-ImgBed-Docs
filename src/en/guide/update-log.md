@@ -4,6 +4,7 @@
 
 Add Features:
 
+- Link Format settings on the upload page and in File Management now show the default URL prefix configured in Web Settings as a read-only field in the Custom Link section, with horizontal scrolling for long URLs
 - Added `X-Project: CloudFlare-ImgBed` and `X-Powered-By: SanyueQi` to API and static asset responses on Pages, Workers, and Node / Docker so clients can identify the image hosting service
 - Added **Automatically tag uploads** in AI Settings to recognize original images and append tags in the background after successful web or API uploads; disabled by default, limited to images up to 20 MiB, and unavailable for the External channel
 - Added upload format restrictions with extension whitelists, blacklists and common format groups; the same rules apply to web and API uploads, with a clear error when a format is not allowed
@@ -31,6 +32,7 @@ Add Features:
 
 Fix Bugs:
 
+- Fixed the upload list surface appearing before its contents; the upload card and list now enter together, with their movement no longer constrained by the gap between them
 - Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
 - Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
 - Fixed stale KV expiry markers after changing a file's expiry or making it permanent; successful single-file, batch and folder deletions now also remove each file's current expiry marker
@@ -94,8 +96,13 @@ Optimization:
 
 ## 2026.11.28
 
+Add Features:
+
+- Link Format settings on the upload page and in File Management now show the default URL prefix configured in Web Settings as a read-only field in the Custom Link section, with horizontal scrolling for long URLs
+
 Fix Bugs:
 
+- Fixed the upload list surface appearing before its contents; the upload card and list now enter together, with their movement no longer constrained by the gap between them
 - Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
 - Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
 
