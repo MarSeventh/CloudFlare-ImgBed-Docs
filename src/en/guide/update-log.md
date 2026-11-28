@@ -63,6 +63,9 @@ Fix Bugs:
 
 Optimization:
 
+- Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
+- Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
+- Unified highlight transitions across menus, lists, navigation, and related options at 120 ms to reduce trailing effects during rapid switching, with support for the system's reduced-motion preference
 - Default file expiry now accepts custom durations directly and adds them to the available options, with more common durations offered in the dropdown
 - Unified bulleted tooltips, indentation and text wrapping across Chinese and English, including narrow screens
 - Improved Web Storage compatibility for frontend tests across Node environments and expanded deletion regressions for per-file results and stale-index cleanup
@@ -109,6 +112,12 @@ Fix Bugs:
 - Fixed the upload list surface appearing before its contents; the upload card and list now enter together, with their movement no longer constrained by the gap between them
 - Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
 - Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
+
+Optimization:
+
+- Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
+- Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
+- Unified highlight transitions across menus, lists, navigation, and related options at 120 ms to reduce trailing effects during rapid switching, with support for the system's reduced-motion preference
 
 ## 2026.11.21
 
