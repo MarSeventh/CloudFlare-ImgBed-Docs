@@ -31,6 +31,8 @@ Add Features:
 
 Fix Bugs:
 
+- Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
+- Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
 - Fixed stale KV expiry markers after changing a file's expiry or making it permanent; successful single-file, batch and folder deletions now also remove each file's current expiry marker
 - Fixed file records being removed and success reported when a storage channel reports deletion failure, and corrected detection of missing KV file records
 - Fixed stale status tags remaining in the dimensions cell when switching File Details from landscape to portrait on wide screens, which caused the table and preview to jump upward or the no-dimensions placeholder to shift sideways; synchronized panel transitions are preserved
@@ -89,6 +91,13 @@ Optimization:
 - Removed redundant styles and logic after the refactor, consolidated header scroll handling, and fixed the System Settings sidebar failing to remove its resize listener on unmount
 - Updated bilingual Worker deployment instructions and the `WORKER_VARS` format guide, with a direct link from the AI secret setup instructions in AI Settings to the variable format section
 - Added bilingual AI feature and settings documentation and an AI homepage card while keeping the total at eight
+
+## 2026.11.28
+
+Fix Bugs:
+
+- Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
+- Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
 
 ## 2026.11.21
 
