@@ -34,6 +34,7 @@ Add Features:
 
 Fix Bugs:
 
+- Restored rotation and scaling when the theme icon fades from dark mode to system mode, and fixed the floating Save button disappearing abruptly when hidden during a save
 - Fixed the floating Save button appearing oval on narrow mobile screens and kept its circular size consistent when idle, showing unsaved changes, or saving
 - Fixed overflowing legends in the Upload Channel Distribution and File Status Distribution charts in System Status; long names can wrap, counts and percentages wrap together when needed on narrow screens, and legends move below the chart when space is limited
 - Fixed the upload list surface appearing before its contents; the upload card and list now enter together, with their movement no longer constrained by the gap between them
@@ -65,6 +66,8 @@ Fix Bugs:
 
 Optimization:
 
+- The site name on the loading screen now rises and fades in as a whole, settling after 420 ms while the duck and progress bar continue to indicate loading
+- Dialogs and confirmation boxes now fade out together with their backdrops in 180 ms, so they respond sooner when closed
 - Shortened background fades from 1.2 seconds to 500 ms and reduced carousel zoom from 4.5% to 2% for quicker transitions and subtler motion
 - Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
 - Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
@@ -108,6 +111,15 @@ Add Features:
 
 - Version `2.7.9` is out. You can now download the web interface separately from npm. Choose the `assets` tag for the latest version. [Browse available versions](https://www.npmjs.com/package/cloudflare-imgbed?activeTab=versions)
 - If you use Docker, you can check which frontend version your image includes and download the matching files
+
+Fix Bugs:
+
+- Restored rotation and scaling when the theme icon fades from dark mode to system mode, and fixed the floating Save button disappearing abruptly when hidden during a save
+
+Optimization:
+
+- The site name on the loading screen now rises and fades in as a whole, settling after 420 ms while the duck and progress bar continue to indicate loading
+- Dialogs and confirmation boxes now fade out together with their backdrops in 180 ms, so they respond sooner when closed
 
 ## 2026.11.28
 
