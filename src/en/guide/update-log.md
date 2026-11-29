@@ -6,63 +6,10 @@ Add Features:
 
 - Version `2.7.9` is out. You can now download the web interface separately from npm. Choose the `assets` tag for the latest version. [Browse available versions](https://www.npmjs.com/package/cloudflare-imgbed?activeTab=versions)
 - If you use Docker, you can check which frontend version your image includes and download the matching files
-- Link Format settings on the upload page and in File Management now show the default URL prefix configured in Web Settings as a read-only field in the Custom Link section, with horizontal scrolling for long URLs
-- Added `X-Project: CloudFlare-ImgBed` and `X-Powered-By: SanyueQi` to API and static asset responses on Pages, Workers, and Node / Docker so clients can identify the image hosting service
-- Added **Automatically tag uploads** in AI Settings to recognize original images and append tags in the background after successful web or API uploads; disabled by default, limited to images up to 20 MiB, and unavailable for the External channel
-- Added upload format restrictions with extension whitelists, blacklists and common format groups; the same rules apply to web and API uploads, with a clear error when a format is not allowed
-- Added `responseFormat=object` to the Upload API for third-party clients that require a JSON object; basic uploads and chunk merges support it, while existing requests still return arrays
-- Worker deployments support a `WRANGLER_CONFIG` Secret to preserve additional settings such as workers.dev access and observability across deployments
-- Added File Expiry under Upload Settings, with available choices, a default expiry and uploader choice permissions; supported by the upload page and API, and disabled by default
-- Expired files become inaccessible through the site and eligible for deletion after 5 minutes; cleanup supports Workers schedules, Node / Docker timers, Pages management requests, and manual cleanup with pending counts on every deployment
-- File Management supports changing expiry or making files permanent before they expire; card and list indicators update automatically, showing green for more than 24 hours remaining, yellow for expiry within 24 hours and red for expired files
-- Added duplicate content scanning to System Status, grouping files by content and recommending the earliest upload to keep; individual files can be deleted from the report after confirmation. Currently supports the Cloudflare R2 channel on Docker / Node.js deployments
-- Scan reports identify timeouts, skipped files and index changes; successful deletions update duplicate groups, the file-list cache and system statistics
-- Added Node, Pages and Workers deployment markers for platform-specific frontend and backend features
-- The Delete API now distinguishes actual deletions from already absent records, with single-file existence information and per-file results for batch and folder deletion
-- Added shimmer skeletons for image, video, and audio previews in File Details, with a gentle reveal when ready; preview and metadata panels move smoothly together between vertical and side-by-side layouts while the media dialog width stays stable, with light/dark theme and reduced-motion support
-- Split File Management link settings into Format Preference and Content Preference: choose Raw Link, Markdown, HTML, or BBCode independently of channel content, with separate preferences for Telegram, S3, and WebDAV and new S3 CDN and WebDAV public link options
-- Kept the four format tabs in File Details and added a content selector below the links to temporarily switch available channel content across all formats; TG File IDs use a single raw field
-- Added MIME type and file size badges beside upload filenames, with a down-arrow icon and the actual size reduction shown in the size badge; successful WebP conversions have a distinct icon and color
-- Added an entry loading animation with the configured image hosting name, a gently swaying duck, and a synchronized looping progress bar, followed by fly-in page transitions when ready; internal navigation does not replay it
-- Added a custom User-Agent setting for S3 channels to support providers that validate the client associated with an access key; uploads and other S3 file operations use the configured value
-- Added search result display settings in File Management with "Show folders" and "Expand all" modes; recursive expansion is the default and the preference is saved. On desktop, focus the search box and hover over the search icon to open settings; on mobile, long-press the search icon
-- Added a default link format badge (U / M / H / B) and a hover menu with format icons to the upload list's Copy All button; uploaded files can be copied as URL, Markdown, HTML, or BBCode without changing the default copy format
-- Added AI Settings for centralized provider, model, image input, structured output, and prompt management; provider API Keys are encrypted using AI_CONFIG_SECRET across Cloudflare and Docker deployments
-- Added manual AI tag recognition for single and multiple images in the admin dashboard, with selection before appending tags, progress, cancellation of further processing, and retry for failed items; no stored thumbnails required
-- Added an unsaved-changes red dot to settings save buttons and a manually dismissed yellow security notice when the admin username and password are not configured
-- Added optional `text` / `secret` types for each `WORKER_VARS` entry in GitHub Actions Worker deployments while preserving the existing format; secrets are excluded from ordinary variable configuration and uploaded together as Cloudflare Secrets after deployment succeeds
 
 Fix Bugs:
 
 - Restored rotation and scaling when the theme icon fades from dark mode to system mode, and fixed the floating Save button disappearing abruptly when hidden during a save
-- Fixed the floating Save button appearing oval on narrow mobile screens and kept its circular size consistent when idle, showing unsaved changes, or saving
-- Fixed overflowing legends in the Upload Channel Distribution and File Status Distribution charts in System Status; long names can wrap, counts and percentages wrap together when needed on narrow screens, and legends move below the chart when space is limited
-- Fixed the upload list surface appearing before its contents; the upload card and list now enter together, with their movement no longer constrained by the gap between them
-- Fixed the Upload Trend, Upload Channel Distribution, and File Status Distribution cards in System Status being wider than other cards on narrow mobile screens
-- Matched the background blur of provider and model cards in AI Settings to upload channel cards in Upload Settings
-- Fixed stale KV expiry markers after changing a file's expiry or making it permanent; successful single-file, batch and folder deletions now also remove each file's current expiry marker
-- Fixed file records being removed and success reported when a storage channel reports deletion failure, and corrected detection of missing KV file records
-- Fixed stale status tags remaining in the dimensions cell when switching File Details from landscape to portrait on wide screens, which caused the table and preview to jump upward or the no-dimensions placeholder to shift sideways; synchronized panel transitions are preserved
-- Unified format and channel content preferences for single-file, batch, and folder copying, with fallback to the image host link when the preferred channel link is unavailable
-- Fixed inconsistent border thickness around rounded metadata table corners, overflowing dimensions and status tags on narrow screens, and help example colors failing to switch in dark mode
-- Fixed File Details retaining its previous scroll position on reopening and portrait images intermittently reverting to a vertical preview-and-metadata layout when reopened after switching browser tabs
-- Fixed image recognition, filtering, and processing when clients omit a valid MIME type; uploads infer missing types from file extensions, historical records with missing or generic types also use extension inference, and explicit types are preserved
-- Animated GIF, WebP, and APNG uploads now skip WebP conversion, local compression, and Telegram server-side compression to preserve animation
-- Fixed a white loading background and delayed image hosting name in dark mode when a custom background is configured; theme and configuration initialization run in parallel before the app starts
-- Fixed loading title flicker on the login page; the login card now displays the configured image hosting name without appending “图床” or ImgHub
-- Fixed delayed background blur during card fly-in transitions and dialog opening, keeping the frosted-glass effect synchronized with content fades
-- Fixed WebDAV uploads failing on 3xx redirects and leaving remote files without database or index records, restoring visibility in File Management, file lists, and the random image API
-- Fixed file selections being lost when loading more files or loading additional pages in File Management
-- Fixed file and folder card borders extending beyond the grid, restoring symmetric spacing between the mobile header and both card columns
-- Improved dark-mode text contrast for common tags on hover, selected AI tags and their hover state, current tags, file detail tags, tag input suggestions, and batch tag management tabs
-- Improved dark-mode readability for selected directory tree items, date filters and the System Status calendar button, upload link format labels, upload history view buttons, and text buttons and quota refresh links in Upload Settings and AI Settings
-- Fixed models remaining usable after their provider was disabled and recognition failing to switch to an available model; recognition now turns off when no image model remains
-- Improved per-item tag saving and index synchronization results and retry prompts so partial failures are not reported as complete success
-- Fixed vertical alignment of icons, text, and buttons in provider and model headings in AI Settings and the AI tag recognition toolbar in tag management
-- Fixed vertical alignment of sidebar icons and text in System Settings and standardized the AI icon width
-- Restored previous and next pagination buttons in User Management on mobile; only File Management hides these buttons on mobile
-- Fixed file content being covered by the header and inconsistent mobile spacing in User Management, System Status, and settings pages; standardized gaps around upload trends, channel distribution, file status, system maintenance, and recent uploads
-- Fixed File Management retaining the previous scroll position when opened from System Settings; unified scrolling on admin page and settings tab changes, including custom scroll containers
 
 Optimization:
 
@@ -70,42 +17,6 @@ Optimization:
 - Dragging to select multiple files feels smoother, and the bulk action toolbar opens and closes more quickly
 - When you open the site, the site name gently fades into view as a single line
 - Dialogs and confirmation prompts fade out more quickly when closed
-- Backgrounds switch faster, with a gentler zoom during slideshows
-- There is less flicker when opening dialogs or dropdowns, or moving between files
-- Selecting items in File Management responds faster when many files are loaded
-- Menu, list, and navigation highlights keep up with quick changes and respect your system’s reduced-motion setting
-- Default file expiry now accepts custom durations directly and adds them to the available options, with more common durations offered in the dropdown
-- Unified bulleted tooltips, indentation and text wrapping across Chinese and English, including narrow screens
-- Improved Web Storage compatibility for frontend tests across Node environments and expanded deletion regressions for per-file results and stale-index cleanup
-- Refined the File Details toolbar to show Download, Edit, and Delete by default; on large screens, additional actions expand leftward from the arrow on hover, stay expanded after a click, and collapse on the next click; mobile actions wrap and respect reduced-motion preferences
-- Adapted File Details to image and video orientation: portrait media uses a preview on the left and metadata on the right on large screens, while landscape and square media use a vertical layout; missing dimensions are detected after loading, audio uses a compact player, ordinary files and failed previews use a compact icon and information row, and mobile layouts remain vertical
-- Unified corner radii across images, videos, preview containers, and metadata tables, with consistent table borders and theme colors; aligned channel headings to the left and organized question-mark help into separate points, with distinct colors for the custom prefix entered by the user and the automatic file ID, and clarified that custom prefixes only affect image host links
-- Removed the remote telemetry sampling configuration request; the sampling rate now uses the local `sampleRate` environment variable and defaults to `1` (100%)
-- Kept complete upload filenames and added horizontal scrolling for overflowing filenames, MIME badges, and file information rows, with consistent badge styles across light and dark themes and mobile layouts
-- Centralized frontend and backend MIME utilities across uploads, chunked uploads, WebDAV, file serving, indexing, and AI image validation to reduce inconsistent extension mappings
-- Added frontend and backend regression tests organized by feature and automated GitHub Actions checks, with updated contribution guides and testing documentation
-- Changed the loading progress bar to a fixed-length segment that loops at a constant speed, with the duck moving in sync with its leading edge; the animation ends when the page is ready
-- Kept the upload page title floating continuously, smoothed the transition from fly-in to its first floating cycle, and reduced position shifts caused by font loading
-- The System Status clock appears after its digital font loads and falls back to the original font on failure or timeout without blocking page loading
-- Moved loading animation sources into `src/entry/` and build output into `dist/entry/`, with content-hashed filenames and automatically updated HTML references to avoid stale CDN assets while preserving independent early loading
-- The upload page now displays the configured image hosting name without appending the ImgHub suffix
-- Smoothed the loading text wave, duck fades, and progress synchronization while reducing per-frame layout and painting; the upload area's star background keeps flowing and respects the system's reduced-motion preference
-- Updated the clock in System Settings → System Status to use a locally hosted digital clock font
-- Updated admin headers to blend into the page at the top, then gradually reveal a frosted-glass background, border, and soft shadow while moving inward as the page scrolls; text and control sizes remain stable
-- Refined header gutters and grouped search, filters, and actions into a continuous toolbar; enlarged mobile buttons and prevented the focused search box from overlapping the filter button on narrow screens
-- Improved mobile upload channel details by allowing long bucket names and other field values to wrap
-- Unified corner radii, backgrounds, borders, and shadows across Popover, Dropdown, and Select popups in light and dark themes
-- Unified these dark-mode text colors through the theme accent color while preserving light-mode colors, existing backgrounds and borders, and white text on date range endpoints
-- Aligned AI Settings with other settings pages and refined provider and model cards, configuration dialogs, and bilingual messages
-- Restyled single-file and batch tag dialogs with consistent rounded sections, tags, inputs, and action buttons; batch tabs use two columns on mobile and support light and dark themes
-- Unified the simple AI icon across the sidebar, batch actions, and AI tag recognition, refining its size and stroke weight while keeping the robot icon for models
-- Added viewport-aware maximum heights to dialogs, with internal content scrolling and hidden scrollbars while keeping headings and footer buttons visible; gradient masks soften the upper and lower content edges, with support for centered and fullscreen dialogs
-- Consolidated headers for File Management, User Management, and System Settings into a shared component with consistent theme, language, link format, and logout controls; mobile actions use a single row, and the file filter sits beside the search box without scaling on hover
-- Moved common tags into the bottom of the current-tags card; successfully added AI suggestions disappear while suggestions that have not been added remain available, with simpler save confirmation messages
-- Aligned spacing in System Status, Security, Web, AI, and Other Settings with Upload Settings, reducing excess space at the top on desktop and at the bottom on mobile
-- Removed redundant styles and logic after the refactor, consolidated header scroll handling, and fixed the System Settings sidebar failing to remove its resize listener on unmount
-- Updated bilingual Worker deployment instructions and the `WORKER_VARS` format guide, with a direct link from the AI secret setup instructions in AI Settings to the variable format section
-- Added bilingual AI feature and settings documentation and an AI homepage card while keeping the total at eight
 
 ## 2026.11.29
 
