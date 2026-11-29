@@ -4,6 +4,8 @@
 
 Add Features:
 
+- The frontend and backend now share version `2.7.9`. Use `npm pack cloudflare-imgbed@assets` to download the latest frontend assets published from the official `main` branch, or pin the `packageVersion` from the build manifest
+- Docker images record the Git commit and SHA-256 digest of their frontend assets so you can compare them with `frontend-dist/.sanyue-build.json` in the npm package
 - Link Format settings on the upload page and in File Management now show the default URL prefix configured in Web Settings as a read-only field in the Custom Link section, with horizontal scrolling for long URLs
 - Added `X-Project: CloudFlare-ImgBed` and `X-Powered-By: SanyueQi` to API and static asset responses on Pages, Workers, and Node / Docker so clients can identify the image hosting service
 - Added **Automatically tag uploads** in AI Settings to recognize original images and append tags in the background after successful web or API uploads; disabled by default, limited to images up to 20 MiB, and unavailable for the External channel
@@ -63,6 +65,7 @@ Fix Bugs:
 
 Optimization:
 
+- On the development branch, the publish workflow now waits up to 10 minutes for a new npm version to become visible before updating `@assets`, reducing manual retries when registry updates take time
 - Shortened background fades from 1.2 seconds to 500 ms and reduced carousel zoom from 4.5% to 2% for quicker transitions and subtler motion
 - Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
 - Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
@@ -99,6 +102,17 @@ Optimization:
 - Removed redundant styles and logic after the refactor, consolidated header scroll handling, and fixed the System Settings sidebar failing to remove its resize listener on unmount
 - Updated bilingual Worker deployment instructions and the `WORKER_VARS` format guide, with a direct link from the AI secret setup instructions in AI Settings to the variable format section
 - Added bilingual AI feature and settings documentation and an AI homepage card while keeping the total at eight
+
+## 2026.11.29
+
+Add Features:
+
+- The frontend and backend now share version `2.7.9`. Use `npm pack cloudflare-imgbed@assets` to download the latest frontend assets published from the official `main` branch, or pin the `packageVersion` from the build manifest
+- Docker images record the Git commit and SHA-256 digest of their frontend assets so you can compare them with `frontend-dist/.sanyue-build.json` in the npm package
+
+Optimization:
+
+- On the development branch, the publish workflow now waits up to 10 minutes for a new npm version to become visible before updating `@assets`, reducing manual retries when registry updates take time
 
 ## 2026.11.28
 

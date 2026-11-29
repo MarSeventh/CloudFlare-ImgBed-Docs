@@ -4,6 +4,8 @@
 
 Add Features:
 
+- 前后端版本统一为 `2.7.9`。可用 `npm pack cloudflare-imgbed@assets` 下载官方 `main` 分支最新发布的前端资源，也可以按构建清单中的 `packageVersion` 下载指定版本
+- Docker 镜像记录构建提交和前端资源的 SHA-256，可与 npm 包内的 `frontend-dist/.sanyue-build.json` 核对
 - 上传页和文件管理的链接格式设置新增默认 URL 前缀说明；网页设置配置后，在自定义链接区域通过只读文本框展示，长地址可横向查看
 - Pages、Workers 和 Node / Docker 部署的 API 与静态资源响应新增 `X-Project: CloudFlare-ImgBed` 和 `X-Powered-By: SanyueQi`，便于识别图床服务
 - 智能设置新增“上传自动打标签”，网页或 API 上传成功后在后台识别原图并追加标签；默认关闭，仅支持不超过 20 MiB 的图片，外链渠道不参与
@@ -63,6 +65,7 @@ Fix Bugs:
 
 Optimization:
 
+- 开发分支将 `@assets` 更新前等待 npm 版本可见的时间延长到最多 10 分钟，减少发布成功后因 Registry 同步延迟而需要手动重跑的情况
 - 将背景渐隐渐显时长从 1.2 秒缩短至 500 ms，轮播放大幅度从 4.5% 降至 2%，让背景切换更利落、缩放更轻柔
 - 优化弹窗遮罩、下拉菜单和文件列表高亮的渲染，减少重绘开销，保留原有毛玻璃与展示效果
 - 改善文件管理在已加载大量文件时的勾选响应，保留跨页选择顺序与批量操作行为
@@ -99,6 +102,17 @@ Optimization:
 - 清理重构后重复或无用的样式和逻辑，收拢顶栏滚动处理，并修复系统设置侧栏卸载时未清理窗口尺寸监听的问题
 - 完善中英文 Worker 部署及 `WORKER_VARS` 格式说明，智能设置中的 AI 密钥配置指引直接链接到变量格式章节
 - 补充中英文 AI 功能与智能设置文档，首页增加 AI 能力卡片并保持 8 张介绍卡片
+
+## 2026.11.29
+
+Add Features:
+
+- 前后端版本统一为 `2.7.9`。可用 `npm pack cloudflare-imgbed@assets` 下载官方 `main` 分支最新发布的前端资源，也可以按构建清单中的 `packageVersion` 下载指定版本
+- Docker 镜像记录构建提交和前端资源的 SHA-256，可与 npm 包内的 `frontend-dist/.sanyue-build.json` 核对
+
+Optimization:
+
+- 开发分支将 `@assets` 更新前等待 npm 版本可见的时间延长到最多 10 分钟，减少发布成功后因 Registry 同步延迟而需要手动重跑的情况
 
 ## 2026.11.28
 
