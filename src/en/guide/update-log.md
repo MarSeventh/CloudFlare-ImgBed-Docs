@@ -66,6 +66,8 @@ Fix Bugs:
 
 Optimization:
 
+- In File Management, file and folder cards show a subtle gray border on hover in both themes. Thumbnails keep their size, and the always-visible checkboxes in the upper-right corner match the list view
+- Drag selections in File Management follow the pointer as the page scrolls and use the final pointer position on release. Card actions and the bulk action toolbar also appear and disappear faster
 - The site name on the loading screen now rises and fades in as a whole, settling after 420 ms while the duck and progress bar continue to indicate loading
 - Dialogs and confirmation boxes now fade out together with their backdrops in 180 ms, so they respond sooner when closed
 - Shortened background fades from 1.2 seconds to 500 ms and reduced carousel zoom from 4.5% to 2% for quicker transitions and subtler motion
@@ -118,6 +120,8 @@ Fix Bugs:
 
 Optimization:
 
+- In File Management, file and folder cards show a subtle gray border on hover in both themes. Thumbnails keep their size, and the always-visible checkboxes in the upper-right corner match the list view
+- Drag selections in File Management follow the pointer as the page scrolls and use the final pointer position on release. Card actions and the bulk action toolbar also appear and disappear faster
 - The site name on the loading screen now rises and fades in as a whole, settling after 420 ms while the duck and progress bar continue to indicate loading
 - Dialogs and confirmation boxes now fade out together with their backdrops in 180 ms, so they respond sooner when closed
 
