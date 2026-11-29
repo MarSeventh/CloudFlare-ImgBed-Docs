@@ -66,14 +66,14 @@ Fix Bugs:
 
 Optimization:
 
-- In File Management, file and folder cards show a subtle gray border on hover in both themes. Thumbnails keep their size, and the always-visible checkboxes in the upper-right corner match the list view
-- Drag selections in File Management follow the pointer as the page scrolls and use the final pointer position on release. Card actions and the bulk action toolbar also appear and disappear faster
-- The site name on the loading screen now rises and fades in as a whole, settling after 420 ms while the duck and progress bar continue to indicate loading
-- Dialogs and confirmation boxes now fade out together with their backdrops in 180 ms, so they respond sooner when closed
-- Shortened background fades from 1.2 seconds to 500 ms and reduced carousel zoom from 4.5% to 2% for quicker transitions and subtler motion
-- Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
-- Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
-- Unified highlight transitions across menus, lists, navigation, and related options at 120 ms to reduce trailing effects during rapid switching, with support for the system's reduced-motion preference
+- Hovering over a file or folder card highlights its border and keeps the thumbnail at its original size. Checkboxes now match in the card and list views
+- Dragging to select multiple files feels smoother, and the bulk action toolbar opens and closes more quickly
+- When you open the site, the site name gently fades into view as a single line
+- Dialogs and confirmation prompts fade out more quickly when closed
+- Backgrounds switch faster, with a gentler zoom during slideshows
+- There is less flicker when opening dialogs or dropdowns, or moving between files
+- Selecting items in File Management responds faster when many files are loaded
+- Menu, list, and navigation highlights keep up with quick changes and respect your system’s reduced-motion setting
 - Default file expiry now accepts custom durations directly and adds them to the available options, with more common durations offered in the dropdown
 - Unified bulleted tooltips, indentation and text wrapping across Chinese and English, including narrow screens
 - Improved Web Storage compatibility for frontend tests across Node environments and expanded deletion regressions for per-file results and stale-index cleanup
@@ -120,10 +120,10 @@ Fix Bugs:
 
 Optimization:
 
-- In File Management, file and folder cards show a subtle gray border on hover in both themes. Thumbnails keep their size, and the always-visible checkboxes in the upper-right corner match the list view
-- Drag selections in File Management follow the pointer as the page scrolls and use the final pointer position on release. Card actions and the bulk action toolbar also appear and disappear faster
-- The site name on the loading screen now rises and fades in as a whole, settling after 420 ms while the duck and progress bar continue to indicate loading
-- Dialogs and confirmation boxes now fade out together with their backdrops in 180 ms, so they respond sooner when closed
+- Hovering over a file or folder card highlights its border and keeps the thumbnail at its original size. Checkboxes now match in the card and list views
+- Dragging to select multiple files feels smoother, and the bulk action toolbar opens and closes more quickly
+- When you open the site, the site name gently fades into view as a single line
+- Dialogs and confirmation prompts fade out more quickly when closed
 
 ## 2026.11.28
 
@@ -141,10 +141,10 @@ Fix Bugs:
 
 Optimization:
 
-- Shortened background fades from 1.2 seconds to 500 ms and reduced carousel zoom from 4.5% to 2% for quicker transitions and subtler motion
-- Optimized rendering of dialog backdrops, dropdown highlights, and file list highlights to reduce repainting while preserving the frosted-glass appearance and layout
-- Improved selection responsiveness in File Management when many files are loaded, preserving selection order across pages and batch operation behavior
-- Unified highlight transitions across menus, lists, navigation, and related options at 120 ms to reduce trailing effects during rapid switching, with support for the system's reduced-motion preference
+- Backgrounds switch faster, with a gentler zoom during slideshows
+- There is less flicker when opening dialogs or dropdowns, or moving between files
+- Selecting items in File Management responds faster when many files are loaded
+- Menu, list, and navigation highlights keep up with quick changes and respect your system’s reduced-motion setting
 
 ## 2026.11.21
 
