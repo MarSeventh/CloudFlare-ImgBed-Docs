@@ -13,7 +13,7 @@ Fix Bugs:
 
 Optimization:
 
-- Hovering over a file or folder card highlights its border and keeps the thumbnail at its original size. Checkboxes now match in the card and list views
+- File and folder cards now highlight on hover in the same way as the breadcrumb and view switcher. Thumbnails keep their size, and checkboxes match in the card and list views
 - Dragging to select multiple files feels smoother, and the bulk action toolbar opens and closes more quickly
 - When you open the site, the site name gently fades into view as a single line
 - Dialogs and confirmation prompts fade out more quickly when closed
@@ -31,7 +31,7 @@ Fix Bugs:
 
 Optimization:
 
-- Hovering over a file or folder card highlights its border and keeps the thumbnail at its original size. Checkboxes now match in the card and list views
+- File and folder cards now highlight on hover in the same way as the breadcrumb and view switcher. Thumbnails keep their size, and checkboxes match in the card and list views
 - Dragging to select multiple files feels smoother, and the bulk action toolbar opens and closes more quickly
 - When you open the site, the site name gently fades into view as a single line
 - Dialogs and confirmation prompts fade out more quickly when closed
