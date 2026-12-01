@@ -50,6 +50,11 @@ Welcome to contribute to the ecosystem of this project! Below is a curated list 
 - **Link:** [Click here](https://github.com/tyler4400/CloudFlare-ImgBed/tree/main/docs/shortcuts)
 - **Description:** A macOS Shortcuts integration powered by a dependency-free Python script. It supports quick uploads of individual files, multiple selections, and folders from Finder, plus clipboard image uploads, recent-file browsing, and random images; API tokens are stored securely in macOS Keychain.
 
+#### ImgBed Uploader (VS Code Extension)
+- **Author:** [KanoChan](https://github.com/kanodaisuki)
+- **Link:** [Click here](https://github.com/kanodaisuki/imgbed-uploader)
+- **Description:** A VS Code extension for Markdown and MDX that batch-uploads local images and replaces their links. It also supports automatic uploads on paste, rehosting remote images, and using a custom CDN URL.
+
 ## 🛠️ Peripheral Applications
 
 ### 💻 Clients
@@ -70,6 +75,11 @@ Welcome to contribute to the ecosystem of this project! Below is a curated list 
 - **Author:** [imysen](https://github.com/imysen)
 - **Link:** [Click here](https://github.com/imysen/cloudflare-imgbed-auto-backup)
 - **Description:** A practical set of automated metadata backup scripts, adding a hardcore "safety net" to your data.
+
+#### CloudFlare-ImgBed-R2Re
+- **Author:** [oxn](https://github.com/oxn)
+- **Link:** [Click here](https://github.com/oxn/CloudFlare-ImgBed-R2Re)
+- **Description:** An R2 file record recovery tool that integrates with an existing CloudFlare-ImgBed deployment. It uses the existing admin session and storage resources to scan R2 and restore missing database records without deleting R2 files.
 
 #### ImgBed Daily Report
 - **Author:** [hfdz1119](https://github.com/hfdz1119)

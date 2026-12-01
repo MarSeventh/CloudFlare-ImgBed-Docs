@@ -50,6 +50,11 @@
 - 公开地址：[点击跳转](https://github.com/tyler4400/CloudFlare-ImgBed/tree/main/docs/shortcuts)
 - 介绍：基于 macOS 快捷指令与无第三方依赖的 Python 脚本，可从 Finder 快速上传单个、多选或文件夹内的文件，并支持上传剪贴板图片、浏览最近文件及获取随机图；API Token 安全存储在 macOS 钥匙串中。
 
+#### ImgBed Uploader（VS Code 插件）
+- 作者：[KanoChan](https://github.com/kanodaisuki)
+- 公开地址：[点击跳转](https://github.com/kanodaisuki/imgbed-uploader)
+- 介绍：面向 Markdown / MDX 写作的 VS Code 插件，可批量上传文档中的本地图片并替换链接，支持粘贴图片自动上传、转存外链图片和使用自定义 CDN 地址。
+
 ## 🛠️ 周边应用
 
 ### 💻 客户端
@@ -70,6 +75,11 @@
 - 作者：[邹云森森](https://github.com/imysen)
 - 公开地址：[点击跳转](https://github.com/imysen/cloudflare-imgbed-auto-backup)
 - 介绍：一套实用的元数据自动化备份脚本，给你的图床数据加上一道硬核“安全险”。
+
+#### CloudFlare-ImgBed-R2Re
+- 作者：[oxn](https://github.com/oxn)
+- 公开地址：[点击跳转](https://github.com/oxn/CloudFlare-ImgBed-R2Re)
+- 介绍：集成到现有图床部署的 R2 文件记录恢复工具，复用管理员登录和现有存储资源，扫描 R2 并补回数据库中缺失的文件记录，不会删除 R2 文件。
 
 #### ImgBed Daily Report
 - 作者：[hfdz1119](https://github.com/hfdz1119)
