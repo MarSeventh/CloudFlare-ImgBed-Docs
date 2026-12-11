@@ -2,21 +2,19 @@
 
 ## 最近更新
 
-Add Features:
+Fix Bugs:
 
-- 图床已更新到 `2.7.9`。现在可以从 npm 单独下载图床的网页文件，选择 `assets` 标签即可获取最新版。[查看可下载的版本](https://www.npmjs.com/package/cloudflare-imgbed?activeTab=versions)
-- 使用 Docker 部署时，可以查看镜像自带的前端版本，方便找到与当前部署配套的网页文件
+- 通过网页客户端同步 WebDAV 文件时，现在可以正常检查文件是否存在；使用 D1 时也可以移动长路径文件 [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
+- 删除 Discord 渠道的分片文件时，会一并删除存储各分片的消息。手动删除和到期清理均生效 [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
+- 使用 Docker 部署时，资源代理会拒绝访问解析到内网地址的域名，重定向时也会检查目标地址 [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
+
+## 2026.12.11
 
 Fix Bugs:
 
-- 修复主题图标从深色切换到跟随系统时只淡出、缺少旋转和缩放的问题，以及悬浮保存按钮在保存中被隐藏时突然消失的问题
-
-Optimization:
-
-- 文件和文件夹卡片的悬停高亮与面包屑导航、视图切换按钮一致，缩略图保持原大小。卡片和列表的复选框一样大
-- 在文件管理中拖动框选多个文件更流畅，批量操作栏也能更快展开和收起
-- 打开网站时，加载页上的图床名称会整行轻轻浮现
-- 弹窗和确认框关闭时淡出更利落
+- 通过网页客户端同步 WebDAV 文件时，现在可以正常检查文件是否存在；使用 D1 时也可以移动长路径文件 [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
+- 删除 Discord 渠道的分片文件时，会一并删除存储各分片的消息。手动删除和到期清理均生效 [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
+- 使用 Docker 部署时，资源代理会拒绝访问解析到内网地址的域名，重定向时也会检查目标地址 [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 
 ## 2026.11.29
 

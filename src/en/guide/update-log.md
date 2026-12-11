@@ -2,21 +2,19 @@
 
 ## Recent Updates
 
-Add Features:
+Fix Bugs:
 
-- Version `2.7.9` is out. You can now download the web interface separately from npm. Choose the `assets` tag for the latest version. [Browse available versions](https://www.npmjs.com/package/cloudflare-imgbed?activeTab=versions)
-- If you use Docker, you can check which frontend version your image includes and download the matching files
+- WebDAV clients running in a browser can now check whether a file exists during sync. On D1, clients can also move files with long paths [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
+- Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
+- On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
+
+## 2026.12.11
 
 Fix Bugs:
 
-- Restored rotation and scaling when the theme icon fades from dark mode to system mode, and fixed the floating Save button disappearing abruptly when hidden during a save
-
-Optimization:
-
-- File and folder cards now highlight on hover in the same way as the breadcrumb and view switcher. Thumbnails keep their size, and checkboxes match in the card and list views
-- Dragging to select multiple files feels smoother, and the bulk action toolbar opens and closes more quickly
-- When you open the site, the site name gently fades into view as a single line
-- Dialogs and confirmation prompts fade out more quickly when closed
+- WebDAV clients running in a browser can now check whether a file exists during sync. On D1, clients can also move files with long paths [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
+- Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
+- On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 
 ## 2026.11.29
 
