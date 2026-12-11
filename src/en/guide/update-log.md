@@ -7,6 +7,7 @@ Fix Bugs:
 - WebDAV clients running in a browser can now check whether a file exists during sync. On D1, clients can also move files with long paths [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
 - Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
+- The resource proxy now blocks requests to private IPv4 addresses even when they are written as IPv4-mapped IPv6 addresses [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
 
 ## 2026.12.11
 
@@ -15,6 +16,7 @@ Fix Bugs:
 - WebDAV clients running in a browser can now check whether a file exists during sync. On D1, clients can also move files with long paths [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
 - Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
+- The resource proxy now blocks requests to private IPv4 addresses even when they are written as IPv4-mapped IPv6 addresses [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
 
 ## 2026.11.29
 

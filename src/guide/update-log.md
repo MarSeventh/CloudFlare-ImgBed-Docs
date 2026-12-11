@@ -7,6 +7,7 @@ Fix Bugs:
 - 通过网页客户端同步 WebDAV 文件时，现在可以正常检查文件是否存在；使用 D1 时也可以移动长路径文件 [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
 - 删除 Discord 渠道的分片文件时，会一并删除存储各分片的消息。手动删除和到期清理均生效 [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - 使用 Docker 部署时，资源代理会拒绝访问解析到内网地址的域名，重定向时也会检查目标地址 [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
+- 使用 IPv4 映射 IPv6 地址时，资源代理现在也会按对应的 IPv4 地址拦截内网请求 [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
 
 ## 2026.12.11
 
@@ -15,6 +16,7 @@ Fix Bugs:
 - 通过网页客户端同步 WebDAV 文件时，现在可以正常检查文件是否存在；使用 D1 时也可以移动长路径文件 [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
 - 删除 Discord 渠道的分片文件时，会一并删除存储各分片的消息。手动删除和到期清理均生效 [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - 使用 Docker 部署时，资源代理会拒绝访问解析到内网地址的域名，重定向时也会检查目标地址 [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
+- 使用 IPv4 映射 IPv6 地址时，资源代理现在也会按对应的 IPv4 地址拦截内网请求 [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
 
 ## 2026.11.29
 
