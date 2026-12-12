@@ -264,6 +264,7 @@ Frontend web-related settings are configured in "System Settings" → "Web Setti
 - **Enable Background Image**: Controls whether background images are loaded across all pages. Enabled by default. After disabling and saving, pages use a solid-color background on the next reload; background sources are still configured by the background options under Client Settings and Admin Settings.
 - **Background Interval**: Background carousel interval in milliseconds. Default `3000`; use `10000` for 10 seconds.
 - **Background Opacity**: Background image opacity. Use a decimal between `0` and `1`. Default `1`; example `0.8`.
+- **[Frontend asset CDN](./asset-cdn)**: Serve scripts, stylesheets, fonts and bundled images through a CDN without changing links to uploaded files.
 - **Default URL Prefix**: Used to generate default file access links and the `publicUrl` field in successful Upload API responses. It only affects displayed links and returned API links, and does not change the actual file access path. This is useful for scenarios such as CDN acceleration; make sure the custom prefix is accessible. Example: `https://img.example.com/file/`; leave empty to use the current site domain.
 
 ### Client Settings
