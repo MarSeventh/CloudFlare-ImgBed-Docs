@@ -4,21 +4,26 @@
 
 If the upload page or admin panel loads slowly, a CDN can serve scripts, stylesheets, fonts and bundled images directly to visitors, reducing bandwidth use on your site. It **does not speed up file uploads or downloads** or change the links to uploaded images.
 
-Go to **System Settings → Page Settings → Global Settings**, turn on **Frontend asset CDN**, select a **CDN provider**, save and reload. The feature is off by default. Turning it off hides the selector but keeps your preference.
+Go to **System Settings → Page Settings → Global Settings**, turn on **Frontend asset CDN**, select a **CDN provider**, save and reload. The feature is off by default. Turning it off hides the selector while keeping your preference. When disabled, your site keeps its original static asset loading and caching behavior with no extra overhead.
 
 ![Page Settings with Frontend asset CDN enabled and the provider menu open, showing jsDelivr (automatic) as the default](/images/deployment/asset-cdn-settings-en.png)
 
-## How it works {#build-check}
+## How it works & upgrade recovery {#build-check}
 
-In production, saving the setting checks your deployment against the published `cloudflare-imgbed` package. The package version, full Git commit and SHA-256 digest of the frontend files must match before the site pins that version. This prevents a new page from loading outdated scripts. Switching providers keeps the same version.
+### Build verification and version pinning
+When you enable and save the setting, your deployment checks `frontend-dist/.sanyue-build.json` against the published `cloudflare-imgbed` package. The package version, full Git commit and SHA-256 digest of the frontend files must all match before that version is pinned, preventing a new page from loading outdated scripts. Switching providers keeps the same verified version.
 
-Your site embeds the CDN address in `index.html`. The browser requests assets directly from the CDN. If an asset fails to load (for example, a `404`, a `503` or a network error), the browser falls back to the same file on your site without reloading the page. If that request also fails, retries stop.
+### Preserving opt-in across upgrades
+Your CDN preference is stored separately from the verified build pin:
+- After upgrading to a new release, your opt-in stays enabled and unrelated page settings saves will not clear it;
+- Before the new build is verified against the official package, visitors safely load assets from your own deployment;
+- Once background verification confirms the new build matches the official release, CDN delivery resumes automatically without needing to re-enable it manually.
 
-::: tip Is the switch disabled?
-Check `frontend-dist/.sanyue-build.json`. If the manifest is missing, the build had uncommitted changes or no matching official version is available, the site serves its own assets.
-
-For Git deployments on Cloudflare Pages, set the build command to `node .github/workflows/scripts/build-info.mjs --write-manifest` and the output directory to `frontend-dist`. The project's Workers deployment workflow and official Docker images already include this step.
-:::
+### Automatic fallback and `?local=1` bypass
+When active, your deployment injects the CDN config into `index.html` and browsers fetch static assets directly from the CDN:
+- If an asset returns `404` / `503`, stalls past the timeout, or returns an empty `200` response that fails to boot the app, the browser automatically falls back to the same-origin file;
+- If same-origin assets also fail to load, the loading screen stops animating and shows an error prompt with a Retry button;
+- Appending `?local=1` to any page URL (for example `https://your-domain/?local=1` or `https://your-domain/systemConfig?local=1#page`) bypasses the CDN for that request and loads native same-origin assets directly—useful when troubleshooting a blocked CDN route.
 
 ## Choosing a provider
 
@@ -26,31 +31,20 @@ For Git deployments on Cloudflare Pages, set the build command to `node .github/
 
 | Provider | Accelerated assets | When to use it and restrictions |
 | --- | --- | --- |
-| jsDelivr (automatic) | All | Start with this default route. The [terms of use](https://github.com/jsdelivr/jsdelivr/blob/master/Terms%20of%20Use.md) prohibit using it as an image hosting service. |
-| [JSDMirror](https://github.com/jsdmirror/JSDMirror) | All | Try this third-party mirror if the default is slow in mainland China. [Availability is not guaranteed](https://github.com/jsdmirror/JSDMirror/blob/main/SLA.md). |
+| jsDelivr (automatic) | All | Default route. The [terms of use](https://github.com/jsdelivr/jsdelivr/blob/master/Terms%20of%20Use.md) prohibit using it as an image hosting service. |
+| jsDelivr / Fastly, Gcore, TestingCF, Quantil | All | Specific jsDelivr edge routes; pick whichever performs best for your visitors' region. |
+| [JSDMirror](https://github.com/jsdmirror/JSDMirror) | All | Try this third-party mirror if jsDelivr is slow in mainland China. [Availability is not guaranteed](https://github.com/jsdmirror/JSDMirror/blob/main/SLA.md). |
 | [ZStatic](https://www.zstatic.net/) | All except images<sup><a href="#zstatic-note" aria-label="Note 1: ZStatic asset restrictions">[1]</a></sup> | **An ICP filing is required. Non-compliant sites are prohibited.** |
-| jsDelivr / Fastly, Gcore, TestingCF, Quantil | All | For comparison and troubleshooting only. [jsDelivr advises against production use](https://github.com/jsdelivr/jsdelivr/issues/18656#issuecomment-3138941560). |
 
 <strong id="zstatic-note">[1]</strong> ZStatic [does not allow its npm CDN to serve images](https://www.zstatic.net/guide/tech/unpkg-supported-filetypes/). If you choose ZStatic, scripts, stylesheets and fonts load from the CDN, while the logo, backgrounds and other bundled images still load from your site.
 
-## Local development and mock CDN
+## Troubleshooting
 
-These modes only work in local Pages development (`NODE_ENV=development`). `pnpm run start` sets `SANYUE_LOCAL_PAGES_DEV=1` automatically. Set either of the first two variables in `.dev.vars` in the backend root, or leave both unset for production checks. Restart after changes. When switching modes, enable the CDN again and save.
-
-| Variable | Purpose |
-| --- | --- |
-| `ASSET_CDN_DEV_MODE=preview` | Pins the official version tagged `assets` when you enable and save. Use the mock CDN if local filenames differ. |
-| `ASSET_CDN_DEV_BASE` | Overrides `preview` with the HTTP(S) directory containing `js/`, `css/`, etc. **Use only trusted URLs**: the browser executes scripts from this directory. The provider's image restrictions still apply. |
-| `ASSET_CDN_MOCK_HOST`, `ASSET_CDN_MOCK_PORT` | Environment variables for the mock server process. Defaults: `127.0.0.1` and `9000`. Adjust `ASSET_CDN_DEV_BASE` if you change them. |
-
-To test an unpublished build, sync its files to `frontend-dist/` in the backend. Run `pnpm run start:cdn-local` to start both services together, or use two terminals in the backend root to stop the mock CDN independently:
-
-```bash
-# Terminal 1: serve static assets from frontend-dist/
-pnpm run start:cdn-mock
-
-# Terminal 2: run the local Pages site
-pnpm run start --binding "ASSET_CDN_DEV_BASE=http://127.0.0.1:9000"
-```
-
-Open `http://127.0.0.1:8080`, enable the CDN and save. Disable caching in the browser's Network panel and reload. Check that JS loads from port `9000`. Press `Ctrl+C` in terminal 1 to stop the mock CDN and reload again. The same files should now load from port `8080`.
+::: tip Is the switch disabled or unable to enable?
+1. Check whether `frontend-dist/.sanyue-build.json` exists in your deployment:
+   - **Cloudflare Pages (Git deployment)**: set the build command to `node .github/workflows/scripts/build-info.mjs --write-manifest` and the output directory to `frontend-dist`.
+   - **Cloudflare Workers / official Docker images**: the deployment workflow already generates the build manifest automatically.
+2. Make sure the deployment matches a clean official release (forks or builds with uncommitted changes will not match the official package and continue serving local assets).
+3. Opening Page Settings checks the npm Registry asynchronously in the background; if your deployment temporarily cannot reach the npm Registry, reload and try again later.
+4. If a selected CDN route is unreachable on your network, open `/systemConfig?local=1#page` to load local assets and switch providers or turn the feature off.
+:::
