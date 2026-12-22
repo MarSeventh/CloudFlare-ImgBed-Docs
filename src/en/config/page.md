@@ -35,11 +35,7 @@ The CDN is off by default. Turn on **Frontend asset CDN**, choose a **CDN provid
 
 #### Deployment requirements {#build-check}
 
-Your deployment's Git commit and frontend files must match an official `cloudflare-imgbed` package on npm.
-
-- **Cloudflare Pages** — For Git deployments, set the build command to `npm run build:info` and the output directory to `frontend-dist`, then redeploy.
-- **Cloudflare Workers** — The project's GitHub Actions workflow generates the build manifest automatically.
-- **Docker** — The official image includes the build manifest.
+No extra setup is needed if you use Cloudflare Pages Git integration, the project's Workers deployment workflow, or the official Docker image. Before enabling the CDN, ImgBed checks that your deployment's Git commit and frontend files match an official `cloudflare-imgbed` package on npm.
 
 If the switch is disabled, hover over the question mark next to it to see why. After an upgrade, your site serves its own assets until the new version passes verification. CDN delivery then resumes automatically.
 

@@ -35,7 +35,7 @@ Cloudflare Pages 是推荐的部署方式，提供免费托管、全球 CDN 加�
 |--------|----|----|
 | 项目名称 | `cloudflare-imgbed`（或自定义） | 项目标识符 |
 | 生产分支 | `main` | 生产环境分支 |
-| 构建命令 | `npm install` | 如需启用[前端资源 CDN](/config/page#build-check)，请改用 `npm run build:info` |
+| 构建命令 | `npm install` | 安装项目依赖 |
 | 构建输出目录 | `/frontend-dist` | 前端构建产物目录 |
 
 ![配置项目设置](/images/deployment/pages-build-config.png)

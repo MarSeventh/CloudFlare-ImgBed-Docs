@@ -34,7 +34,7 @@ Cloudflare Pages is the recommended deployment method, offering free hosting, gl
 |---------------|-------|-------------|
 | Project name | `cloudflare-imgbed` (or custom) | Project identifier |
 | Production branch | `main` | Production environment branch |
-| Build command | `npm install` | To enable the [frontend asset CDN](/en/config/page#build-check), use `npm run build:info` instead. |
+| Build command | `npm install` | Installs project dependencies |
 | Build output directory | `/frontend-dist` | Frontend build output directory |
 
 ![Configure Project Settings](/images/deployment/pages-build-config.png)

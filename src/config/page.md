@@ -35,11 +35,7 @@ outline: [2, 3]
 
 #### 部署要求 {#build-check}
 
-当前部署的 Git 提交和前端文件都需与项目发布到 npm 的 `cloudflare-imgbed` 包一致。
-
-- **Cloudflare Pages** 通过 Git 部署时，将构建命令改为 `npm run build:info`，构建输出目录设为 `frontend-dist`，然后重新部署。
-- **Cloudflare Workers** 使用项目提供的 GitHub Actions 工作流部署时，会自动生成构建清单。
-- **Docker** 使用官方镜像即可，无需额外配置。
+通过 Cloudflare Pages 的 Git 集成、项目提供的 Workers 部署工作流或官方 Docker 镜像部署时，无需额外配置。启用 CDN 前，图床会检查当前部署的 Git 提交和前端文件是否与 npm 上的官方 `cloudflare-imgbed` 包一致。
 
 如果开关是灰色的，将鼠标移到旁边的问号上即可查看原因。升级后，网站会先从本站加载资源，新版本通过校验后自动恢复使用 CDN。
 
