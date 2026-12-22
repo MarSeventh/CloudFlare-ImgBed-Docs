@@ -41,7 +41,7 @@ Cloudflare Pages 是推荐的部署方式，提供免费托管、全球 CDN 加�
 ![配置项目设置](/images/deployment/pages-build-config.png)
 
 ::: warning 重要提醒
-v2.0 版本的构建命令已变更为 `npm install`，请确保使用正确的构建命令。
+v2.0 版本的构建命令已变更为 `npm install`，如需启用 [前端资源 CDN](./asset-cdn#build-check)，请改用生成构建清单的命令。
 :::
 
 ### 2.4 部署项目

@@ -50,7 +50,8 @@ export default defineConfig({
               { text: 'Docker Deployment', link: '/en/deployment/docker' },
               { text: 'Manual Deployment', link: '/en/deployment/manual' },
               { text: 'Version Update', link: '/en/deployment/update' },
-              { text: 'Configuration', link: '/en/deployment/configuration' }
+              { text: 'Configuration', link: '/en/deployment/configuration' },
+              { text: 'Frontend Asset CDN', link: '/en/deployment/asset-cdn' }
             ]
           },
           {
@@ -132,7 +133,8 @@ export default defineConfig({
           { text: 'Docker 部署', link: '/deployment/docker' },
           { text: '手动部署', link: '/deployment/manual' },
           { text: '版本更新', link: '/deployment/update' },
-          { text: '配置说明', link: '/deployment/configuration' }
+          { text: '配置说明', link: '/deployment/configuration' },
+          { text: '前端资源 CDN', link: '/deployment/asset-cdn' }
         ]
       },
       {

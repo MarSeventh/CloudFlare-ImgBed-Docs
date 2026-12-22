@@ -40,7 +40,7 @@ Cloudflare Pages is the recommended deployment method, offering free hosting, gl
 ![Configure Project Settings](/images/deployment/pages-build-config.png)
 
 ::: warning Important Notice
-The build command for v2.0 has changed to `npm install`. Please ensure you use the correct build command.
+The build command for v2.0 has changed to `npm install`. To enable the [frontend asset CDN](./asset-cdn#build-check), use the build command that generates the manifest instead.
 :::
 
 ### 2.4 Deploy Project
