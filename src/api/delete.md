@@ -46,7 +46,10 @@
 
 | 参数名 | 类型 | 必需 | 说明 |
 |--------|------|------|------|
-| `fileIds` | string[] | 是 | 要删除的文件路径列表，单次最多 500 个文件，重复路径只处理一次 |
+| `fileIds` | string[] | 与 `folder` 二选一 | 文件路径列表，最多 500 个文件，重复路径只处理一次 |
+| `folder` | string | 与 `fileIds` 二选一 | 要删除的目录路径，包含全部子目录 |
+| `paged` | boolean | 否 | 设为 `true` 时，每次请求只处理一批文件 |
+| `cursor` | string | 否 | 继续删除目录时，传入上次返回的 `nextCursor` |
 
 ```json
 {
@@ -56,6 +59,8 @@
   ]
 }
 ```
+
+大目录建议使用 `{"folder":"photos/2026","paged":true}`。当响应中 `hasMore` 为 `true` 时，保持目录不变，带上 `cursor` 继续请求。按 `fileIds` 分批删除时，按原顺序提交尚未出现在 `details` 中的路径。
 
 ## 响应格式
 
@@ -81,7 +86,10 @@
 
 | 字段名 | 类型 | 说明 |
 |--------|------|------|
-| `success` | boolean | 批量删除中，所有文件均处理成功时为 `true`；文件夹删除中，遍历处理完成时为 `true`，部分文件可能删除失败，需检查 `failed` |
+| `success` | boolean | 当前请求无失败项、索引变更已记录且没有后续批次时为 `true` |
+| `hasMore` | boolean | 是否还有待处理的文件 |
+| `nextCursor` | string | 目录下一批的游标 |
+| `indexPending` | boolean | 为 `true` 时，部分变更未能记入索引，请停止后续操作并重建索引 |
 | `deleted` | string[] | 处理成功的文件 ID 列表，包含记录不存在的文件 |
 | `missing` | string[] | `deleted` 中删除前记录不存在的文件 ID 列表 |
 | `failed` | string[] / object[] | 删除失败的文件。文件夹接口返回文件 ID 数组；批量接口返回包含 `fileId` 和 `error` 的对象数组 |
@@ -95,6 +103,7 @@
 | `success` | boolean | 该文件是否处理成功，记录不存在也视为成功 |
 | `existed` | boolean | `success` 为 `true` 时，表示删除前是否存在该文件记录 |
 | `error` | string | 失败原因，成功时为空字符串 |
+| `retryable` | boolean | 该文件是否可以单独重试 |
 
 需要统计实际删除的文件记录数时，统计 `details` 中 `success` 和 `existed` 均为 `true` 的项。
 

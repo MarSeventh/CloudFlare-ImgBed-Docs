@@ -1,6 +1,6 @@
 # API Overview
 
-CloudFlare ImgBed provides APIs for uploading, reading, deleting, and listing files, retrieving random files, and managing API Tokens. In addition to its HTTP APIs, the project supports the standard WebDAV protocol for file management through WebDAV clients. See the [WebDAV documentation](./webdav) for details.
+CloudFlare ImgBed provides APIs for uploading, reading, moving, deleting, and listing files, retrieving random files, and managing API Tokens. In addition to its HTTP APIs, the project supports the standard WebDAV protocol for file management through WebDAV clients. See the [WebDAV documentation](./webdav) for details.
 
 ## Base URL
 
@@ -19,6 +19,7 @@ Append an endpoint to the site URL to call it, such as `https://your.domain/uplo
 | [Upload API](./upload) | `/upload` | `POST` | Upload auth code or an API Token with `upload` permission; authentication is not required when user authentication is not configured |
 | [Read API](./file) | `/file/{path}` | `GET`, `HEAD` | Regular reads usually require no authentication but remain subject to domain, allowlist/blocklist, and content moderation rules |
 | [Delete API](./delete) | `/api/manage/delete/{path}`<br>`/api/manage/delete/batch` | `GET`<br>`POST` | Admin session or an API Token with `delete` permission |
+| [Move API](./move) | `/api/manage/move/{path}`<br>`/api/manage/batch/move` | `GET`<br>`POST` | Admin session or an API Token with `manage` permission |
 | [List API](./list) | `/api/manage/list` | `GET` | Admin session or an API Token with `list` permission |
 | [Random Image API](./random) | `/random` | `GET` | No authentication, but the random image feature must be enabled |
 | [Token Management API](./token) | `/api/manage/apiTokens` | `GET`, `POST`, `PUT`, `DELETE` | Admin session or an API Token with `manage` permission |

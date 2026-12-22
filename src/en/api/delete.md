@@ -46,7 +46,10 @@ Use the batch deletion endpoint to delete multiple files in one request. Files a
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `fileIds` | string[] | Yes | List of file paths to delete; up to 500 files per request, duplicate paths are processed only once |
+| `fileIds` | string[] | Either this or `folder` | Up to 500 file paths. Duplicate paths are processed once. |
+| `folder` | string | Either this or `fileIds` | Directory to delete, including all subdirectories |
+| `paged` | boolean | No | Set to `true` to process one batch per request |
+| `cursor` | string | No | Pass the previous `nextCursor` to continue deleting a folder |
 
 ```json
 {
@@ -57,6 +60,8 @@ Use the batch deletion endpoint to delete multiple files in one request. Files a
 }
 ```
 
+
+For large folders, use `{"folder":"photos/2026","paged":true}`. While `hasMore` is `true`, repeat the request with the same folder and the returned cursor. For a batch of file IDs, submit the paths that have not yet appeared in `details`, preserving their order.
 
 ## Response Format
 
@@ -82,7 +87,10 @@ Deleting an existing record returns `existed: true`. An already absent record re
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `success` | boolean | For batch deletion, `true` when every file is processed successfully. For folder deletion, `true` when traversal and processing finish; individual deletions may have failed, so check `failed` |
+| `success` | boolean | `true` when this request has no failures, the index changes were recorded and no more batches remain |
+| `hasMore` | boolean | Whether more files remain to be processed |
+| `nextCursor` | string | Cursor for the next batch in this folder |
+| `indexPending` | boolean | If `true`, some index changes could not be recorded. Stop processing and rebuild the index. |
 | `deleted` | string[] | Successfully processed file IDs, including files whose records were already absent |
 | `missing` | string[] | The subset of `deleted` whose records were absent before deletion |
 | `failed` | string[] / object[] | Failed deletions. Folder deletion returns file IDs; batch deletion returns objects containing `fileId` and `error` |
@@ -96,6 +104,7 @@ Each item in `details` contains:
 | `success` | boolean | Whether the file was processed successfully; an already absent record also counts as success |
 | `existed` | boolean | When `success` is `true`, indicates whether the file record existed before deletion |
 | `error` | string | Failure reason, or an empty string on success |
+| `retryable` | boolean | Whether this file can be retried separately |
 
 To count records actually deleted, count the items in `details` where both `success` and `existed` are `true`.
 

@@ -1,6 +1,6 @@
 # API 基本介绍
 
-CloudFlare ImgBed 提供文件上传、读取、删除、列出、随机文件获取和 API Token 管理等接口。除 HTTP API 外，项目还支持标准 WebDAV 协议，可通过 WebDAV 客户端管理文件，详细说明请参阅 [WebDAV 文档](./webdav)。
+CloudFlare ImgBed 提供文件上传、读取、移动、删除、列表查询、随机文件获取和 API Token 管理等接口。除 HTTP API 外，项目还支持标准 WebDAV 协议，可通过 WebDAV 客户端管理文件，详细说明请参阅 [WebDAV 文档](./webdav)。
 
 ## 基础 URL
 
@@ -19,6 +19,7 @@ https://your.domain
 | [上传 API](./upload) | `/upload` | `POST` | 上传认证码，或具有 `upload` 权限的 API Token；未配置用户端认证时可直接上传 |
 | [读取 API](./file) | `/file/{path}` | `GET`、`HEAD` | 普通读取通常无需认证，但受域名、黑白名单和内容审查规则限制 |
 | [删除 API](./delete) | `/api/manage/delete/{path}`<br>`/api/manage/delete/batch` | `GET`<br>`POST` | 管理员会话，或具有 `delete` 权限的 API Token |
+| [移动 API](./move) | `/api/manage/move/{path}`<br>`/api/manage/batch/move` | `GET`<br>`POST` | 管理员会话，或具有 `manage` 权限的 API Token |
 | [列出 API](./list) | `/api/manage/list` | `GET` | 管理员会话，或具有 `list` 权限的 API Token |
 | [随机图 API](./random) | `/random` | `GET` | 无需认证，但需要先开启随机图功能 |
 | [Token 管理 API](./token) | `/api/manage/apiTokens` | `GET`、`POST`、`PUT`、`DELETE` | 管理员会话，或具有 `manage` 权限的 API Token |
