@@ -18,7 +18,7 @@ Go to **System Settings → Page Settings** to customize your site, set upload d
 - **Background Interval**: Background carousel interval in milliseconds. Default `3000`; use `10000` for 10 seconds.
 - **Background Opacity**: Background image opacity. Use a decimal between `0` and `1`. Default `1`; example `0.8`.
 - **Default URL Prefix**: Sets the prefix for displayed file links and the `publicUrl` returned by the [Upload API](/en/api/upload). Leave it empty to use the current site domain. If you enter a custom prefix such as `https://img.example.com/file/`, make sure it serves your files.
-- **Frontend asset CDN** is off by default. Enable it and choose a CDN provider to speed up the upload page and admin panel. Uploaded files and their links are unaffected.
+- **Frontend asset CDN**: Off by default. Enable it and choose a CDN provider to speed up the upload page and admin panel. Uploaded files and their links are unaffected.
 
 ## Client Settings
 
