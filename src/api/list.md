@@ -6,7 +6,7 @@
 
 - **端点**：`/api/manage/list`
 - **方法**：`GET`
-- **认证**：需要`list`权限
+- **认证**：查询文件列表和统计信息需要 `list` 权限，重建索引和清空待合并记录需要 `manage` 权限
 - **内容类型**：`application/json`
 
 ## 请求参数
@@ -128,11 +128,13 @@
 
 ### 特殊操作
 
-#### 重建索引 (`action=rebuild`)
-异步重建文件索引，提高查询性能。
-
-#### 索引信息 (`action=info`)
-获取索引的基本信息和状态。
+| `action` | 用途 | 所需权限 |
+| --- | --- | --- |
+| `info` | 查看索引状态和文件统计 | `list` |
+| `index-storage-stats` | 查看索引占用的存储空间 | `list` |
+| `merge-operations` | 将待处理的文件变更合并到索引中。查询文件列表时也会自动合并 | `list` |
+| `rebuild` | 在后台根据文件记录重建索引 | `manage` |
+| `delete-operations` | 清空尚未合并的变更记录。清空后可能需要重建索引才能看到最新的文件列表 | `manage` |
 
 ## 响应格式
 
@@ -309,7 +311,7 @@ curl --location --request GET 'https://your.domain/api/manage/list?count=-1&sum=
 
 ```bash
 curl --location --request GET 'https://your.domain/api/manage/list?action=rebuild' \
---header 'Authorization: Bearer your_token'
+--header 'Authorization: Bearer your_manage_token'
 ```
 
 ### 按标签筛选

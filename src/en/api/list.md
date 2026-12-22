@@ -6,7 +6,7 @@ The List API supports retrieving file lists from CloudFlare ImgBed.
 
 - **Endpoint**: `/api/manage/list`
 - **Method**: `GET`
-- **Authentication**: Requires `list` permission
+- **Authentication**: File queries and statistics require `list`. Rebuilding the index and clearing pending changes require `manage`.
 - **Content Type**: `application/json`
 
 ## Request Parameters
@@ -128,11 +128,13 @@ Returns: whitelist + images + Telegram channel + normal access status files
 
 ### Special Operations
 
-#### Rebuild Index (`action=rebuild`)
-Asynchronously rebuild the file index to improve query performance.
-
-#### Index Information (`action=info`)
-Get basic information and status of the index.
+| `action` | Purpose | Required permission |
+| --- | --- | --- |
+| `info` | View index status and file statistics | `list` |
+| `index-storage-stats` | Check how much storage the index uses | `list` |
+| `merge-operations` | Apply pending file changes to the index. Listing files also does this automatically. | `list` |
+| `rebuild` | Rebuild the index from file records in the background | `manage` |
+| `delete-operations` | Discard pending changes. You may need to rebuild the index to bring the file list up to date. | `manage` |
 
 ## Response Format
 
@@ -308,7 +310,7 @@ curl --location --request GET 'https://your.domain/api/manage/list?count=-1&sum=
 
 ```bash
 curl --location --request GET 'https://your.domain/api/manage/list?action=rebuild' \
---header 'Authorization: Bearer your_token'
+--header 'Authorization: Bearer your_manage_token'
 ```
 
 ### Filter by Tags
