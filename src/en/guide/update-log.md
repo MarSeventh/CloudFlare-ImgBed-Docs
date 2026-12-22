@@ -10,12 +10,14 @@ Add Features:
 
 Optimization:
 
-- File Management shows the progress of batch moves and deletions. You can review errors and retry failed files without repeating completed operations
+- Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
+- After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
 - When adding or editing an upload channel, the form now explains which characters are allowed in a channel name and keeps your changes if saving fails [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
 - The admin panel distinguishes expired sessions from rate limits and temporary service outages. Rate limits no longer prompt you to sign in again
 
 Fix Bugs:
 
+- Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 - Fixed files being skipped in nested folders and partial moves or deletions being reported as successful. If a file with the same name already exists at the destination, both files are kept [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
 - Fixed the file count sometimes showing zero on the first request while the index was updating
 - Fixed intermittent HTTP 500 errors when seeking in videos or resuming downloads from S3-compatible storage such as Backblaze B2 [#817](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/817)
@@ -24,6 +26,17 @@ Fix Bugs:
 - Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 - The resource proxy now blocks requests to private IPv4 addresses even when they are written as IPv4-mapped IPv6 addresses [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+## 2026.12.23
+
+Optimization:
+
+- Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
+- After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
+
+Fix Bugs:
+
+- Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 
 ## 2026.12.22
 

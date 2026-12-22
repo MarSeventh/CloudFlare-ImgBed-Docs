@@ -10,12 +10,14 @@ Add Features:
 
 Optimization:
 
-- 在文件管理中批量移动或删除文件时，可以查看处理进度和失败原因，只重试未成功的文件
+- 全站提示统一显示在页面顶部，重复提示会自动合并。复制文件夹内的链接、批量下载或上传大文件时，可以一边查看进度，一边继续操作
+- 批量移动或删除文件时，如果有文件处理失败，点击提示中的「查看」即可了解原因并重试
 - 新增或编辑上传渠道时，如果名称中包含空格等不支持的字符，页面会提示允许使用哪些字符。保存失败后会保留已填写的内容 [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
 - 管理后台会区分登录过期、请求过于频繁和服务暂时不可用，遇到限流时无需重新登录
 
 Fix Bugs:
 
+- 修复同时上传多个大文件时，合并完一个文件后其他文件的进度提示也会消失的问题
 - 修复移动或删除多层文件夹时遗漏文件、部分操作失败仍提示成功的问题。移动时遇到同名文件会保留原文件和目标文件 [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
 - 修复索引更新期间首次查询文件总数可能显示为 0 的问题
 - 修复使用 Backblaze B2 等 S3 兼容存储时，拖动视频进度条或断点续传偶尔返回 500 的问题 [#817](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/817)
@@ -24,6 +26,17 @@ Fix Bugs:
 - 删除 Discord 渠道的分片文件时，会一并删除存储各分片的消息。手动删除和到期清理均生效 [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - 使用 Docker 部署时，资源代理会拒绝访问解析到内网地址的域名，重定向时也会检查目标地址 [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 - 使用 IPv4 映射 IPv6 地址时，资源代理现在也会按对应的 IPv4 地址拦截内网请求 [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+## 2026.12.23
+
+Optimization:
+
+- 全站提示统一显示在页面顶部，重复提示会自动合并。复制文件夹内的链接、批量下载或上传大文件时，可以一边查看进度，一边继续操作
+- 批量移动或删除文件时，如果有文件处理失败，点击提示中的「查看」即可了解原因并重试
+
+Fix Bugs:
+
+- 修复同时上传多个大文件时，合并完一个文件后其他文件的进度提示也会消失的问题
 
 ## 2026.12.22
 
