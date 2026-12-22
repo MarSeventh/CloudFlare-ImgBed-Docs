@@ -18,30 +18,7 @@ Go to **System Settings → Page Settings** to customize your site, set upload d
 - **Background Interval**: Background carousel interval in milliseconds. Default `3000`; use `10000` for 10 seconds.
 - **Background Opacity**: Background image opacity. Use a decimal between `0` and `1`. Default `1`; example `0.8`.
 - **Default URL Prefix**: Sets the prefix for displayed file links and the `publicUrl` returned by the [Upload API](/en/api/upload). Leave it empty to use the current site domain. If you enter a custom prefix such as `https://img.example.com/file/`, make sure it serves your files.
-
-### Frontend asset CDN {#asset-cdn}
-
-A CDN can speed up the upload page and admin panel by serving scripts, stylesheets, fonts and bundled images. Uploaded files and their links are unaffected.
-
-The CDN is off by default. Turn on **Frontend asset CDN**, choose a **CDN provider**, then save and reload the page.
-
-![Frontend asset CDN switch and provider options](/images/deployment/asset-cdn-settings-en.png)
-
-| Provider | When to use it |
-| --- | --- |
-| [jsDelivr](https://www.jsdelivr.com/) | The default provider automatically selects a route for each visitor. |
-| [JSDMirror](https://github.com/jsdmirror/JSDMirror) | Try this third-party mirror if your visitors find jsDelivr slow. See its [availability policy](https://github.com/jsdmirror/JSDMirror/blob/main/SLA.md). |
-| [ZStatic](https://www.zstatic.net/) | Requires an ICP filing. ZStatic serves scripts, stylesheets and fonts. Its [file type restrictions](https://www.zstatic.net/guide/tech/unpkg-supported-filetypes/) mean that bundled images still load from your site. |
-
-#### Deployment requirements {#build-check}
-
-No extra setup is needed if you use Cloudflare Pages Git integration, the project's Workers deployment workflow, or the official Docker image. Before enabling the CDN, ImgBed checks that your deployment's Git commit and frontend files match an official `cloudflare-imgbed` package on npm.
-
-If the switch is disabled, hover over the question mark next to it to see why. After an upgrade, your site serves its own assets until the new version passes verification. CDN delivery then resumes automatically.
-
-#### Temporarily bypass the CDN {#local}
-
-If a script or stylesheet fails to load from the CDN, the browser tries your site automatically. To skip the CDN for a single visit, add `?local=1` to the page URL. For example, open `https://example.com/systemConfig?local=1#page` with your own domain to change providers.
+- **Frontend asset CDN** is off by default. Enable it and choose a CDN provider to speed up the upload page and admin panel. Uploaded files and their links are unaffected.
 
 ## Client Settings
 

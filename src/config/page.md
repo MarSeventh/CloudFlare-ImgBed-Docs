@@ -18,30 +18,7 @@ outline: [2, 3]
 - **背景切换间隔**：背景图轮播间隔，单位为毫秒。默认 `3000`，例如希望 10 秒切换一次可填写 `10000`。
 - **背景图透明度**：背景图显示透明度，填写 `0-1` 之间的小数。默认 `1`，例如 `0.8`。
 - **默认 URL 前缀**：用于生成页面展示的文件链接和[上传 API](/api/upload) 返回的 `publicUrl`，留空时使用当前站点域名。使用自定义前缀时，请确认能通过该地址访问文件，例如 `https://img.example.com/file/`。
-
-### 前端资源 CDN {#asset-cdn}
-
-如果上传页或管理后台打开较慢，可以通过 CDN 加载脚本、样式、字体和内置图片。上传的文件不会经过这个 CDN，文件链接也不会改变。
-
-此功能默认关闭。打开 **前端资源 CDN**，选择 **CDN 服务商**，保存后刷新页面。
-
-![前端资源 CDN 开关和服务商选项](/images/deployment/asset-cdn-settings.png)
-
-| 服务商 | 使用建议 |
-| --- | --- |
-| [jsDelivr](https://www.jsdelivr.com/) | 默认选项，自动为访客选择线路。 |
-| [JSDMirror](https://github.com/jsdmirror/JSDMirror) | 如果访客访问 jsDelivr 较慢，可以尝试这个第三方镜像。请留意其[服务可用性说明](https://github.com/jsdmirror/JSDMirror/blob/main/SLA.md)。 |
-| [ZStatic](https://www.zstatic.net/) | 仅限已备案的网站使用。受[文件类型限制](https://www.zstatic.net/guide/tech/unpkg-supported-filetypes/)，脚本、样式和字体由 CDN 提供，内置图片仍从本站加载。 |
-
-#### 部署要求 {#build-check}
-
-通过 Cloudflare Pages 的 Git 集成、项目提供的 Workers 部署工作流或官方 Docker 镜像部署时，无需额外配置。启用 CDN 前，图床会检查当前部署的 Git 提交和前端文件是否与 npm 上的官方 `cloudflare-imgbed` 包一致。
-
-如果开关是灰色的，将鼠标移到旁边的问号上即可查看原因。升级后，网站会先从本站加载资源，新版本通过校验后自动恢复使用 CDN。
-
-#### 临时跳过 CDN {#local}
-
-CDN 上的脚本或样式加载失败时，浏览器会自动尝试从本站加载。要临时跳过 CDN，可以在页面地址中加上 `?local=1`。例如，将 `https://example.com/systemConfig?local=1#page` 中的域名换成你的图床域名，即可直接使用本站资源打开网页设置，更换服务商。
+- **前端资源 CDN** 默认关闭。开启后可选择 CDN 服务商，加快上传页和管理后台的加载，不影响上传的文件和外链。
 
 ## 客户端设置
 
