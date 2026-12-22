@@ -114,10 +114,7 @@ Exact limits and costs depend on the current policies of the selected provider a
 ### Content Security
 
 - **Image Review**: Integrates third-party APIs for content review
-- **IP Management**:
-  - Upload IP recording and statistics
-  - IP allowlists and blocklists
-  - Query and record IP geolocation through a custom API
+- **[Upload IP Management](/en/config/security#upload-ip)**: Optionally record uploader IP addresses for upload counts and location lookups. IP blocks remain effective when recording is off.
 - **Whitelist Mode**: Only allows whitelisted images to be accessed
 
 ## 🔧 Management Features

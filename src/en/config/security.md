@@ -35,47 +35,28 @@ docker run -d -p 127.0.0.1:5000:5000/tcp \
 
 Enter the service URL in **API Path**, for example `https://nsfwjs.example.com`.
 
-### IP Geolocation Query
+### Upload IP Management {#upload-ip}
 
-Select **Custom API** to look up the uploader’s location during upload. The result is stored in the file’s `UploadAddress` field.
+**Record Upload IP** is on by default. Turn it off and save to stop storing IP addresses and locations for new uploads. These uploads won't appear in the IP statistics under **User Management**. Existing records and IP blocks are unaffected.
 
-#### Custom API Configuration
+#### IP Location Lookup
 
-- **Enable Query**: When enabled, uploads request the custom API according to the configuration. When disabled, `UploadAddress` is saved as `未知`.
-- **API Path**: The custom API URL, for example `https://api.example.com/ip`.
-- **Query Parameters**: Add request parameter names and values as a list. Parameter values support the `{ip}` placeholder, which is replaced with the actual upload IP.
-  - Example: parameter name `ip`, parameter value `{ip}`; the final request becomes `https://api.example.com/ip?ip=1.2.3.4`.
-- **Response Fields**: Configure JSON response field paths as a list, for example `country.name` and `city`.
-  - The final display text is joined in field order, separated by `，`.
-  - Dot paths and array indexes are supported, for example `location.country.name` and `items[0].city`.
+With IP recording on, enable **IP Location Lookup** and select **Custom API**. The site sends the uploader’s IP address to the service you configure. Turning off recording also stops these requests and keeps your lookup settings for later.
 
-#### Response Example
+- **API Path** — Enter the service URL, for example `https://api.example.com/ip`.
+- **Query Parameters** — Use `{ip}` for the uploader’s IP address. For example, a parameter named `ip` with the value `{ip}` produces `https://api.example.com/ip?ip=192.0.2.1`.
+- **Response Fields** — Enter the JSON paths in the order you want to display them. Nested paths and array indexes are supported, such as `country.name` and `items[0].city`.
 
-Assume the custom API returns:
+For example, if the API returns the following JSON, add `country.name` and `city` to display `China，Shenzhen` in file details.
 
 ```json
 {
-  "country": {
-    "name": "China"
-  },
+  "country": { "name": "China" },
   "city": "Shenzhen"
 }
 ```
 
-Configure response fields as:
-
-```text
-country.name
-city
-```
-
-The final value written to `UploadAddress` is:
-
-```text
-China，Shenzhen
-```
-
-If response fields are not configured, the API returns non-JSON content, field extraction fails, or the request fails, `UploadAddress` is saved as `未知`.
+If the lookup fails or none of the configured fields return a value, the upload still succeeds and file details show only the IP address.
 
 ## Access Management {#access}
 

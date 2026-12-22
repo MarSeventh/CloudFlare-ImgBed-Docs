@@ -8,7 +8,9 @@ Go to **System Settings → Other Settings** to manage telemetry, Cloudflare cac
 
 ## Remote Telemetry {#telemetry}
 
-Telemetry helps the developers diagnose errors. Reports may include your domain and the URLs visitors access. Turn this off if you prefer not to share that information.
+Telemetry helps developers diagnose errors. Reports may include your domain, the URLs visitors access, and uploaders’ IP addresses and locations. Turn this off if you prefer not to share that information.
+
+Turning off [Record Upload IP](./security#upload-ip) also stops telemetry for upload requests.
 
 ## Cloudflare API Token {#cloudflare}
 
