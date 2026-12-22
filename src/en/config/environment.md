@@ -1,0 +1,39 @@
+# Environment Variables
+
+Most settings are available under **System Settings** in the admin panel. Use the deployment environment for the AI encryption secret, scheduled file cleanup and server options.
+
+## Where to set variables
+
+- **Cloudflare Pages** — Open **Settings → Variables and Secrets** in your project. Choose the production or preview environment, then redeploy.
+- **Cloudflare Workers** — When deploying with GitHub Actions, add runtime variables to the [`WORKER_VARS` secret](/en/deployment/worker#worker-vars). Set the cleanup schedule separately in `EXPIRY_CLEANUP_CRON`, then run the deployment workflow again.
+- **Docker** — Add variables to the service's `environment` section in `docker-compose.yml` and recreate the container.
+- **Manual deployment** — Set variables in the environment that starts the Node.js process, then restart it.
+
+Keep secrets out of source control. On Pages, use the secret type. In `WORKER_VARS`, set `type` to `"secret"` for sensitive values.
+
+## Runtime settings
+
+| Variable | Applies to | Purpose |
+| --- | --- | --- |
+| `AI_CONFIG_SECRET` | All deployments | A random secret of at least 32 characters for encrypting provider API keys. See [AI Settings](./ai#ai-secret) before changing it. |
+| `EXPIRY_CLEANUP_INTERVAL_MINUTES` | Node.js and Docker | Interval between [file cleanup runs](./upload#expiry-cleanup), in minutes. Defaults to `10`. Use `0` to disable scheduled cleanup. |
+| `PORT` | Node.js and Docker | Listening port, default `8080`. If you change it in Docker, update the container port mapping too. |
+| `sampleRate` | Deployments with telemetry enabled | Fraction of requests sampled for performance tracing, from `0` to `1`. Missing or invalid values default to `1`. |
+
+## Workers cleanup schedule
+
+Set `EXPIRY_CLEANUP_CRON` as a separate [GitHub Actions secret](/en/deployment/worker#github-secrets) to schedule [file cleanup](./upload#expiry-cleanup). For example, `*/30 * * * *` runs every 30 minutes. Pages has no scheduled cleanup task.
+
+## Settings from earlier versions
+
+For new deployments, configure these options in the admin panel. If you are migrating an older deployment, use this table to find the corresponding settings.
+
+| Variables | Where to configure them |
+| --- | --- |
+| `BASIC_USER`, `BASIC_PASS`, `AUTH_CODE` | [Authentication Management](./security#auth) |
+| `TG_BOT_TOKEN`, `TG_CHAT_ID`, `TG_PROXY_URL` | [Telegram channel](./upload#telegram) |
+| `ALLOWED_DOMAINS`, `WhiteList_Mode` | [Access Management](./security#access) |
+| `ModerateContentApiKey` | [Image Review](./security#image-review) |
+| `AllowRandom` | [Random Image API](./other#random) |
+| `disable_telemetry` | [Remote Telemetry](./other#telemetry) |
+| `CF_ZONE_ID`, `CF_EMAIL`, `CF_API_KEY` | [Cloudflare cache settings](./other#cloudflare) |

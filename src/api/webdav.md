@@ -23,9 +23,7 @@ https://your.imgbed.domain/dav/
 
 ## 部署配置
 
-前往图床管理端的`系统设置->其他设置->WebDAV`，启用 WebDAV 服务，并设置相关参数。
-
-具体配置及说明，详见[配置文档](../deployment/configuration.md#webdav)。
+在管理后台进入[其他设置 → WebDAV](/config/other#webdav)，启用服务并设置用户名、密码和上传渠道。
 
 ## 使用方式
 

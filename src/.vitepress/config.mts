@@ -49,9 +49,19 @@ export default defineConfig({
               { text: 'Cloudflare Workers Deployment', link: '/en/deployment/worker' },
               { text: 'Docker Deployment', link: '/en/deployment/docker' },
               { text: 'Manual Deployment', link: '/en/deployment/manual' },
-              { text: 'Version Update', link: '/en/deployment/update' },
-              { text: 'Configuration', link: '/en/deployment/configuration' },
-              { text: 'Frontend Asset CDN', link: '/en/deployment/asset-cdn' }
+              { text: 'Version Update', link: '/en/deployment/update' }
+            ]
+          },
+          {
+            text: 'Configuration',
+            collapsed: false,
+            items: [
+              { text: 'Upload Settings', link: '/en/config/upload' },
+              { text: 'Security Settings', link: '/en/config/security' },
+              { text: 'Page Settings', link: '/en/config/page' },
+              { text: 'AI Settings', link: '/en/config/ai' },
+              { text: 'Other Settings', link: '/en/config/other' },
+              { text: 'Environment Variables', link: '/en/config/environment' }
             ]
           },
           {
@@ -132,9 +142,19 @@ export default defineConfig({
           { text: 'Cloudflare Workers 部署', link: '/deployment/worker' },
           { text: 'Docker 部署', link: '/deployment/docker' },
           { text: '手动部署', link: '/deployment/manual' },
-          { text: '版本更新', link: '/deployment/update' },
-          { text: '配置说明', link: '/deployment/configuration' },
-          { text: '前端资源 CDN', link: '/deployment/asset-cdn' }
+          { text: '版本更新', link: '/deployment/update' }
+        ]
+      },
+      {
+        text: '配置说明',
+        collapsed: false,
+        items: [
+          { text: '上传设置', link: '/config/upload' },
+          { text: '安全设置', link: '/config/security' },
+          { text: '网页设置', link: '/config/page' },
+          { text: '智能设置', link: '/config/ai' },
+          { text: '其他设置', link: '/config/other' },
+          { text: '环境变量', link: '/config/environment' }
         ]
       },
       {

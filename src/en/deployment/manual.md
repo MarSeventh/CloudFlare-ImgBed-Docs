@@ -80,4 +80,4 @@ Data is automatically saved in the `./data` folder under the project directory. 
 
 ## 🚀 Next Steps
 
-At this point, the project has been manually deployed with default support for Cloudflare R2 storage channel. For adding other storage channels and other settings, please refer to [Configuration Guide](/en/deployment/configuration#🗂%EF%B8%8F-storage-channel-configuration).
+The built-in R2 channel stores files locally. To connect an external storage service, go to [Upload Settings](/en/config/upload).

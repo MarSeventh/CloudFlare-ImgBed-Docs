@@ -1,0 +1,135 @@
+---
+outline: [2, 3]
+---
+
+# 上传设置
+
+在管理后台进入 **系统设置 → 上传设置**，添加存储渠道、限制上传格式或设置文件有效期。
+
+## 上传渠道管理
+
+### 配置 Telegram 渠道 {#telegram}
+
+1. 在 **Telegram** 渠道下点击 **添加渠道**。
+2. 填写渠道名称、从 @BotFather 获取的 **Bot Token** 和频道的 **Chat ID**。如果 ID 以负号开头，请保留负号。
+3. 如果服务器需要通过代理访问 Telegram API，填写 **代理 URL**。
+4. 启用渠道并点击 **保存**。
+
+::: tip 关于代理配置
+如果您的服务器无法直接访问 Telegram API，可以配置代理 URL。您可以使用 Cloudflare Worker 搭建简单的代理服务：
+```javascript
+// worker.js
+export default {
+    async fetch(request) {
+        const url = new URL(request.url);
+        const target = `https://api.telegram.org${url.pathname}${url.search}`;
+        const resp = await fetch(target, {
+            method: request.method,
+            headers: request.headers,
+            body: request.body,
+            redirect: 'follow'
+        });
+        return new Response(resp.body, {
+            status: resp.status,
+            headers: resp.headers
+        });
+    }
+};
+```
+部署此 Worker 后，将 Worker 地址填入代理 URL 字段即可。
+:::
+
+### 配置 R2 渠道 {#r2}
+
+根据部署方式选择对应的配置方法。
+
+- **Cloudflare Pages**：进入项目的 **设置 → 绑定**，添加 R2 存储桶，变量名称填写 `img_r2`，选择已创建的存储桶后重新部署。
+- **Cloudflare Workers**：使用项目的部署工作流时，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，重新运行部署工作流。
+- **Docker 和手动部署**：内置 R2 渠道将文件保存在本地的 `data/r2` 目录，无需绑定 Cloudflare 存储桶。
+
+![配置 R2 渠道](/images/deployment/r2-config.png)
+
+部署完成后，在 **上传设置** 中查看 R2 渠道。如需使用[图像审查](./security#image-review)，编辑渠道并填写 R2 公开访问链接。
+
+::: tip 提示
+使用量超出 Cloudflare R2 免费额度后可能产生费用。
+
+![Cloudflare R2 免费额度](/images/deployment/r2-free-tier.png)
+:::
+
+### 配置 S3 渠道 {#s3}
+
+- **Access Key ID**：访问密钥 ID
+- **Secret Access Key**：机密访问密钥
+- **Bucket Name**：存储桶名称
+- **Endpoint**：服务端点（完整 URL，如 https://s3.us-east-005.backblazeb2.com）
+- **PathStyle**：路径样式（如需兼容旧 S3 版本，开启此选项）
+- **Region**：存储区域（可选）
+- **CDN 域名**：（可选）自定义 CDN 加速域名，设置后优先通过 CDN 读取文件
+
+### 配置 Discord 渠道 {#discord}
+
+- **渠道名称**：自定义名称
+- **Bot Token**：Discord Bot Token
+- **Channel ID**：Discord 频道 ID
+- **Is Nitro**：是否为 Nitro 用户（Nitro 用户单文件限制为 25MB，普通用户为 10MB）
+- **代理 URL**：（可选）自定义代理地址
+
+### 配置 HuggingFace 渠道 {#huggingface}
+
+- **渠道名称**：自定义名称
+- **Token**：HuggingFace Access Token（从 https://huggingface.co/settings/tokens 获取）
+- **Repo**：仓库名称（格式：username/repo-name，用户名须填写正确，会自动创建 dataset 类型仓库）
+- **Is Private**：是否为私有仓库
+
+::: tip 提示
+HuggingFace 渠道支持大文件直传，适合上传超过 20MB 的文件。对于大文件，系统会自动使用 LFS 协议进行分片上传。
+:::
+
+### 配置 WebDAV 渠道 {#webdav-channel}
+
+- **渠道名称**：自定义名称
+- **WebDAV 基础地址**：WebDAV 服务的完整 URL（如 `https://dav.example.com/remote.php/dav/files/user/imgbed/`）
+- **用户名**：（可选）WebDAV 认证用户名
+- **密码**：（可选）WebDAV 认证密码
+- **公开访问链接**：（可选）公开 HTTP/CDN 地址，配置后服务端支持直接从该地址读取文件
+- **自定义请求头**：（可选）额外的 HTTP 请求头，JSON 对象格式（如 `{"X-Api-Key":"value"}`）
+- **自动创建目录**：上传文件前自动创建父级目录，默认开启
+
+## 上传格式限制 {#upload-formats}
+
+启用后可按扩展名限制允许上传的文件格式，默认关闭。
+
+- **白名单**：仅允许所选格式，启用时至少选择一种。
+- **黑名单**：禁止所选格式。
+- **文件格式**：选择或输入扩展名，例如 `jpg`、`pdf`、`tar.gz`，不区分大小写。
+- **常用格式组**：快速添加图片、视频、音频、常用文档或压缩文件格式，添加后可以继续增删。
+
+设置完成后点击“保存”。不符合规则的文件会在上传失败时提示格式不允许上传，API 上传同样受限。无扩展名文件在白名单模式下禁止上传，在黑名单模式下允许上传；上传页将文件转换为 WebP 时，按 `webp` 格式判断。已有文件仍可正常访问和重命名。
+
+## 文件有效期 {#file-expiry}
+
+用于自动清理临时文件，默认关闭。开启后，文件到期将无法通过图床访问，并在后续清理时删除。
+
+- **启用**：为之后上传的文件启用有效期；关闭不会改变已有文件的到期时间
+- **可选有效期**：输入时长后按回车添加，`h` 表示小时、`d` 表示天，例如 `12h`、`7d`；`forever` 表示永久，最长 3650 天，最多 20 项
+- **默认有效期**：上传者未选择有效期，或不允许自选时使用；可从列表选择，也可输入 `6h`、`15d` 等时长后回车，新时长会自动加入可选有效期
+- **允许上传者自选**：开启后，上传者可以从可选有效期中选择；关闭时统一使用默认有效期
+
+设置完成后点击“保存”。允许自选时，上传者可在上传设置弹窗中选择有效期；管理员也可在文件到期前，通过文件详情修改到期时间或改为永久。
+
+### 到期清理 {#expiry-cleanup}
+
+文件到期满 5 分钟后可以清理。点击“立即清理”可删除一批到期文件，仍有待清理文件时可再次点击。“已到期待清理”显示当前可清理的文件数量，使用 KV 存储时为估算值。
+
+| 部署方式 | 自动清理设置 |
+| --- | --- |
+| Workers | 在仓库 Secrets 中设置 `EXPIRY_CLEANUP_CRON`，例如 `*/30 * * * *` 表示每 30 分钟清理一次，保存后重新部署 |
+| Node / Docker | 默认每 10 分钟清理一次；通过环境变量 `EXPIRY_CLEANUP_INTERVAL_MINUTES` 调整间隔，单位为分钟，设为 `0` 关闭 |
+| Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
+
+::: tip 使用提醒
+- 需要保留的文件，请在到期前改为永久；关闭有效期功能不会取消已有文件的到期时间
+- 需要按时失效的文件，建议上传时就设置有效期，并使用图床链接分享；存储公开链接需等文件被清理后才失效，浏览器已缓存的文件也可能继续显示
+- Telegram 和外链渠道只删除图床记录，远端文件不会被删除；通过图床 WebDAV 服务上传的文件不设置有效期
+:::

@@ -64,7 +64,8 @@ CloudFlare ImgBed 支持多种部署方式：
 
 恭喜！您已经成功部署了 CloudFlare ImgBed。现在可以：
 
-- [进行图床配置](/deployment/configuration) - 个性化您的图床
+- [上传设置](/config/upload) - 添加存储渠道，设置上传格式和文件有效期
+- [网页设置](/config/page) - 自定义站点外观和上传页默认选项
 - [查看 API 文档](/api/upload) - 集成到您的应用
 - [了解功能特性](/guide/features) - 发掘更多可能性
 

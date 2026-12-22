@@ -9,7 +9,7 @@ The Upload API allows uploading files to CloudFlare ImgBed from third-party appl
 - **Authentication**: Upload auth code or API Token (requires `upload` permission)
 - **Content Type**: `multipart/form-data`
 
-Uploads follow the administrator’s [format restrictions](../deployment/configuration.md#upload-formats). A blocked file returns HTTP `400` with `code: "UPLOAD_FORMAT_NOT_ALLOWED"` and an `error` message. These rules apply to basic uploads, chunked uploads and HuggingFace direct uploads.
+Uploads follow the administrator’s [format restrictions](../config/upload#upload-formats). A blocked file returns HTTP `400` with `code: "UPLOAD_FORMAT_NOT_ALLOWED"` and an `error` message. These rules apply to basic uploads, chunked uploads and HuggingFace direct uploads.
 
 ## Response Format
 
@@ -40,7 +40,7 @@ Common fields:
 | Field | Type | Description |
 |-------|------|-------------|
 | `src` | string | File access path. By default it does not include the domain, for example `/file/abc123_image.jpg`; with `returnFormat=full`, it returns a full URL for the current site |
-| `publicUrl` | string | Optional. For successful basic uploads and chunked-upload merge, returned when a default URL prefix is set under `System Settings -> Web Settings -> Global Settings -> Default URL Prefix`; combines that prefix with the file ID |
+| `publicUrl` | string | Optional. If you set **Default URL Prefix** in [Page Settings → Global Settings](/en/config/page#global), successful uploads and chunk merges return that prefix followed by the file ID. |
 | `expiresAt` | number | Optional. Expiry time in milliseconds when the file has an expiry |
 
 ## Basic Upload
@@ -62,7 +62,7 @@ Upload a file directly via the `/upload` endpoint. Suitable for small files.
 | `returnFormat` | string | No | `default` | Link format: `default` (`/file/id`), `full` (full URL) |
 | `responseFormat` | string | No | `array` | JSON shape: `array` (default), `object` (single file object) |
 | `uploadFolder` | string | No | - | Upload directory, relative path, e.g. `img/test` |
-| `expire` | string | No | - | File expiry such as `12h`, `7d` or `forever`. Only applies when the administrator has enabled [File Expiry](../deployment/configuration.md#file-expiry) and lets uploaders choose; must be one of the available options, otherwise 400 |
+| `expire` | string | No | - | File expiry such as `12h`, `7d` or `forever`. Only applies when the administrator has enabled [File Expiry](../config/upload#file-expiry) and lets uploaders choose; must be one of the available options, otherwise 400 |
 
 If `expire` is omitted, the configured default applies. When file expiry is disabled, uploads are permanent; when uploaders may not choose, any supplied `expire` value is ignored.
 

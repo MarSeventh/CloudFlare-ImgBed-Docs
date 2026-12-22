@@ -80,4 +80,4 @@ $env:PORT=9090; npm run start:docker
 
 ## 🚀 下一步
 
-至此项目已通过手动方式完成部署，默认支持 Cloudflare R2 存储渠道，添加其他存储渠道和进行其他设置的方式请参考 [配置说明](/deployment/configuration#🗂%EF%B8%8F-存储渠道配置)。
+内置 R2 渠道默认将文件保存在本地。如需接入其他存储服务，请前往[上传设置](/config/upload)添加渠道。

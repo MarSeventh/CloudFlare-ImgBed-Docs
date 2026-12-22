@@ -56,7 +56,7 @@ If you need to use the R2 storage channel:
 1. In Dashboard, select "Storage & Databases" → "R2 Object Storage"
 2. Click "Create bucket", **save the bucket name**
 
-## ⚙️ Step 3: Configure GitHub Secrets
+## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
 In your forked repository, go to **Settings → Secrets and variables → Actions → Secrets** and add the following:
 
@@ -70,7 +70,7 @@ In your forked repository, go to **Settings → Secrets and variables → Action
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
 | `WORKER_VARS` | Business environment variables (JSON format, supports `text` / `secret`) | Optional |
 | `WRANGLER_CONFIG` | Additional Wrangler settings (JSON format), such as workers.dev access and observability | Optional |
-| `EXPIRY_CLEANUP_CRON` | Cron expression for file expiry cleanup (e.g. `*/30 * * * *`); set it when using [File Expiry](./configuration.md#file-expiry) | Optional |
+| `EXPIRY_CLEANUP_CRON` | Cron expression for file expiry cleanup (e.g. `*/30 * * * *`); set it when using [File Expiry](/en/config/upload#expiry-cleanup) | Optional |
 
 ### WORKER_VARS Format {#worker-vars}
 
@@ -101,10 +101,10 @@ Add a GitHub Actions Secret named `WORKER_VARS` and set its value to the complet
 | `"NAME": { "value": "value", "type": "text" }` | Written to `[vars]` in `wrangler.toml` and deployed as a Cloudflare plain text variable |
 | `"NAME": { "value": "value", "type": "secret" }` | Excluded from `[vars]`; uploaded together as Cloudflare Secrets using `wrangler secret bulk` after the Worker deploys successfully |
 
-For all available environment variables, refer to the [Configuration Guide](/en/deployment/configuration).
+See [Environment Variables](/en/config/environment) for runtime settings and the cleanup schedule.
 
 ::: warning Not recommended unless necessary
-All business settings can be configured through the admin panel after deployment, so there is no need to fill them in here. Only use `WORKER_VARS` for special environment variables that cannot be set via the admin panel.
+Use the admin panel for storage channels and access controls. Use `WORKER_VARS` for runtime settings such as `AI_CONFIG_SECRET`.
 
 Store configuration in GitHub Secrets. Do not commit real credentials or put them in Variables in a public repository. A GitHub Secret does not automatically become a Cloudflare Secret. Set `type: "secret"` explicitly for keys, tokens, and other sensitive values.
 :::
@@ -142,4 +142,4 @@ After deployment, access your site through your custom domain or `https://<worke
 
 ## 🚀 Next Steps
 
-After deployment, you need to add storage channels for the service to work properly. Please refer to the [Configuration Guide](/en/deployment/configuration#🗂%EF%B8%8F-storage-channel-configuration) for setup instructions.
+After deployment, go to [Upload Settings](/en/config/upload) to add a storage channel, then upload a file to check that it works.

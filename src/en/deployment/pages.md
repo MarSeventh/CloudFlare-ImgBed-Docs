@@ -34,14 +34,10 @@ Cloudflare Pages is the recommended deployment method, offering free hosting, gl
 |---------------|-------|-------------|
 | Project name | `cloudflare-imgbed` (or custom) | Project identifier |
 | Production branch | `main` | Production environment branch |
-| Build command | `npm install` | **Important: v2.0 new build command** |
+| Build command | `npm install` | To enable the [frontend asset CDN](/en/config/page#build-check), use `npm run build:info` instead. |
 | Build output directory | `/frontend-dist` | Frontend build output directory |
 
 ![Configure Project Settings](/images/deployment/pages-build-config.png)
-
-::: warning Important Notice
-The build command for v2.0 has changed to `npm install`. To enable the [frontend asset CDN](./asset-cdn#build-check), use the build command that generates the manifest instead.
-:::
 
 ### 2.4 Deploy Project
 
@@ -129,4 +125,4 @@ After binding the database, you need to redeploy for it to take effect:
 
 ## 🚀 Next Steps
 
-At this point, you have completed the deployment of the project on Cloudflare Pages, but you have not yet added storage channels. For adding storage channels and other settings, please refer to [Configuration Guide](/en/deployment/configuration#🗂%EF%B8%8F-storage-channel-configuration).
+After deployment, go to [Upload Settings](/en/config/upload) to add a storage channel, then upload a file to check that it works.

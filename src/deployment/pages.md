@@ -35,14 +35,10 @@ Cloudflare Pages 是推荐的部署方式，提供免费托管、全球 CDN 加�
 |--------|----|----|
 | 项目名称 | `cloudflare-imgbed`（或自定义） | 项目标识符 |
 | 生产分支 | `main` | 生产环境分支 |
-| 构建命令 | `npm install` | **重要：v2.0 新构建命令** |
+| 构建命令 | `npm install` | 如需启用[前端资源 CDN](/config/page#build-check)，请改用 `npm run build:info` |
 | 构建输出目录 | `/frontend-dist` | 前端构建产物目录 |
 
 ![配置项目设置](/images/deployment/pages-build-config.png)
-
-::: warning 重要提醒
-v2.0 版本的构建命令已变更为 `npm install`，如需启用 [前端资源 CDN](./asset-cdn#build-check)，请改用生成构建清单的命令。
-:::
 
 ### 2.4 部署项目
 
@@ -130,5 +126,5 @@ KV 数据库和 D1 数据库**只需要配置其中一个**即可，不需要同
 
 ## 🚀 下一步
 
-至此已经完成项目在 Cloudflare Pages 的部署，但是尚未添加存储渠道，添加存储渠道和进行其他设置的方式请参考 [配置说明](/deployment/configuration#🗂%EF%B8%8F-存储渠道配置)。
+部署完成后，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
 

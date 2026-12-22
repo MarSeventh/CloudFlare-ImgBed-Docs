@@ -30,18 +30,18 @@ features:
   - icon: 📁
     title: Multiple Storage Channels
     details: Manage Telegram, R2, S3, Discord, Hugging Face, WebDAV, and other storage backends in one place
-    link: /en/deployment/configuration
+    link: /en/config/upload
     linkText: Connect your storage
   
   - icon: 🎨
     title: Modern Interface
     details: Responsive, bilingual UI with dark mode and mobile support; customize backgrounds, logos, colors, announcements, and link prefixes
-    link: /en/guide/features#modern-design
+    link: /en/config/page
   
   - icon: 🔐
     title: Secure and Reliable
     details: Secure sessions, scoped API Tokens, domain and file access rules, IP management, and content moderation
-    link: /en/deployment/configuration#🔒-security-settings
+    link: /en/config/security
   
   - icon: 📱
     title: Versatile Upload
@@ -61,6 +61,6 @@ features:
   - icon: 🤖
     title: AI Capabilities
     details: Manage providers, models, and prompts in one place; recognize tags for single or multiple images, then select suggestions to save
-    link: /en/deployment/configuration#ai-settings
+    link: /en/config/ai
 ---
 

@@ -56,7 +56,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 1. 在 Dashboard 中选择 "存储和数据库" → "R2 对象存储"
 2. 点击 "创建存储桶"，**记录存储桶名称**
 
-## ⚙️ 第三步：配置 GitHub Secrets
+## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
 在 Fork 的仓库中，进入 **Settings → Secrets and variables → Actions → Secrets**，添加以下 Secrets：
 
@@ -70,7 +70,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 | `WORKER_NAME` | Worker 名称（默认 `cloudflare-imgbed`） | 可选 |
 | `WORKER_VARS` | 业务环境变量（JSON 格式，支持 `text` / `secret`） | 可选 |
 | `WRANGLER_CONFIG` | 额外的 Wrangler 配置（JSON 格式），如 workers.dev 访问和可观测性 | 可选 |
-| `EXPIRY_CLEANUP_CRON` | 文件有效期清理的 Cron 表达式（如 `*/30 * * * *`），启用 [文件有效期](./configuration.md#file-expiry) 时配置 | 可选 |
+| `EXPIRY_CLEANUP_CRON` | 文件有效期清理的 Cron 表达式（如 `*/30 * * * *`），启用 [文件有效期](/config/upload#expiry-cleanup) 时配置 | 可选 |
 
 ### WORKER_VARS 格式说明 {#worker-vars}
 
@@ -101,10 +101,10 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 | `"变量名": { "value": "值", "type": "text" }` | 写入 `wrangler.toml` 的 `[vars]`，作为 Cloudflare 普通文本变量部署 |
 | `"变量名": { "value": "值", "type": "secret" }` | 不写入 `[vars]`；Worker 部署成功后统一通过 `wrangler secret bulk` 上传为 Cloudflare Secret |
 
-所有可用的环境变量请参考 [配置说明](/deployment/configuration)。
+运行时变量和到期清理计划的设置方法请参阅[环境变量](/config/environment)。
 
 ::: warning 非必要不建议在此处配置
-所有业务设置都可以在部署完成后通过管理面板进行配置，无需在此处填写，仅当管理面板无法覆盖的特殊环境变量才需要通过 `WORKER_VARS` 配置。
+存储渠道和访问权限等可以在管理后台配置。`AI_CONFIG_SECRET` 等运行时变量需要通过 `WORKER_VARS` 设置。
 
 请将配置保存在 GitHub Secrets 中，不要将真实密钥提交到代码仓库或填写到公开仓库的 Variables。GitHub Secret 不会自动变成 Cloudflare Secret，密钥、Token 等敏感值应明确设置 `type: "secret"`。
 :::
@@ -142,4 +142,4 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ## 🚀 下一步
 
-部署完成后，需要添加存储渠道才能正常使用。请参考 [配置说明](/deployment/configuration#🗂%EF%B8%8F-存储渠道配置) 进行配置。
+部署完成后，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。

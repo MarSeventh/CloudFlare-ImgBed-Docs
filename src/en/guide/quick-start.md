@@ -63,6 +63,7 @@ Manually build the project environment and deploy, suitable for users with devel
 
 Congratulations! You have successfully deployed CloudFlare ImgBed. Now you can:
 
-- [Configure Your Image Hosting](/en/deployment/configuration) - Personalize your image hosting
+- [Upload Settings](/en/config/upload) - Add storage channels, restrict file formats and set file expiry
+- [Page Settings](/en/config/page) - Customize the site appearance and upload defaults
 - [View API Documentation](/en/api/upload) - Integrate into your applications
 - [Learn About Features](/en/guide/features) - Discover more possibilities

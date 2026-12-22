@@ -9,7 +9,7 @@
 - **认证**：上传认证码或 API Token（需要 `upload` 权限）
 - **内容类型**：`multipart/form-data`
 
-上传需符合管理员设置的[格式限制](../deployment/configuration.md#upload-formats)。不允许上传的格式返回 HTTP `400`，响应包含 `code: "UPLOAD_FORMAT_NOT_ALLOWED"` 和 `error` 提示，适用于普通上传、分块上传及 HuggingFace 直传。
+上传需符合管理员设置的[格式限制](../config/upload#upload-formats)。不允许上传的格式返回 HTTP `400`，响应包含 `code: "UPLOAD_FORMAT_NOT_ALLOWED"` 和 `error` 提示，适用于普通上传、分块上传及 HuggingFace 直传。
 
 ## 响应格式
 
@@ -40,7 +40,7 @@
 | 字段名 | 类型 | 说明 |
 |--------|------|------|
 | `src` | string | 文件访问路径。默认不包含域名，如 `/file/abc123_image.jpg`；使用 `returnFormat=full` 时返回当前站点完整链接 |
-| `publicUrl` | string | 可选。普通上传、分块合并成功时，若已在`系统设置 -> 网页设置 -> 全局设置 -> 默认 URL 前缀`设置了默认的 URL 前缀，则返回该前缀拼接文件 ID 的公开访问链接 |
+| `publicUrl` | string | 可选。在[网页设置 → 全局设置](/config/page#global)中设置默认 URL 前缀后，普通上传或分块合并成功时返回该前缀与文件 ID 拼接的公开访问链接。 |
 | `expiresAt` | number | 可选。文件设置了有效期时返回到期时间（毫秒时间戳） |
 
 ## 普通上传
@@ -62,7 +62,7 @@
 | `returnFormat` | string | 否 | `default` | 链接格式：`default`（`/file/id`）、`full`（完整链接） |
 | `responseFormat` | string | 否 | `array` | JSON 结构：`array`（默认数组）、`object`（单文件对象） |
 | `uploadFolder` | string | 否 | - | 上传目录，相对路径，如 `img/test` |
-| `expire` | string | 否 | - | 文件有效期，如 `12h`、`7d`、`forever`。仅在管理员开启 [文件有效期](../deployment/configuration.md#file-expiry) 并允许自选时生效，必须是可选项之一，否则返回 400 |
+| `expire` | string | 否 | - | 文件有效期，如 `12h`、`7d`、`forever`。仅在管理员开启 [文件有效期](../config/upload#file-expiry) 并允许自选时生效，必须是可选项之一，否则返回 400 |
 
 未传入 `expire` 时使用管理员设置的默认有效期。未开启文件有效期时，上传的文件为永久文件；不允许上传者自选时，传入的 `expire` 会被忽略。
 

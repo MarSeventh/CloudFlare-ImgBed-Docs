@@ -44,7 +44,7 @@
 - **格式支持**：JPEG、PNG 和 WebP 可在所有部署方式中处理；AVIF 仅 Worker 和 Docker 支持，Pages 默认返回 `415`；GIF 仅 Docker 支持并保持 GIF 格式，Pages 和 Worker 默认返回 `415`；SVG 及其他格式不支持。
 - **大小限制**：Worker 和 Docker 的待处理源文件最大为 20 MB；Pages 以 Cloudflare Images 当前限制为准。
 - **失败回退**：使用 `fallback=original` 可在格式不支持、源文件超限或处理失败时返回原文件。
-- **配置说明**：图片尺寸处理默认关闭，使用前请在[配置说明 → 安全设置 → 访问管理](/deployment/configuration#访问管理)中开启功能并配置允许尺寸。
+- **配置说明**：图片尺寸处理默认关闭。使用前请在[安全设置 → 访问管理](/config/security#image-resizing)中开启，并配置允许的尺寸。
 - **实际兼容性**：实际支持情况以各渠道测试为准。
 
 :::

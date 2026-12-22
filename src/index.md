@@ -30,18 +30,18 @@ features:
   - icon: 📁
     title: 多种渠道
     details: 统一接入 Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 等存储后端
-    link: /deployment/configuration
+    link: /config/upload
     linkText: 连接你的存储
   
   - icon: 🎨
     title: 现代界面
     details: 响应式界面适配深色模式、中英文和移动端，可自定义背景、Logo、配色、公告和链接前缀
-    link: /guide/features#现代化设计
+    link: /config/page
   
   - icon: 🔐
     title: 安全可靠
     details: 支持安全会话、API Token 权限、域名与文件访问控制、IP 管理和内容审查
-    link: /deployment/configuration#🔒-安全设置
+    link: /config/security
   
   - icon: 📱
     title: 灵活上传
@@ -61,5 +61,5 @@ features:
   - icon: 🤖
     title: AI 能力
     details: 统一管理供应商、模型和 Prompt，支持单张及批量图片标签识别，选择建议标签后保存
-    link: /deployment/configuration#ai-settings
+    link: /config/ai
 ---

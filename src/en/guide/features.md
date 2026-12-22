@@ -150,7 +150,7 @@ Exact limits and costs depend on the current policies of the selected provider a
 
 ### System Settings
 
-- **AI Settings**: Manage AI providers, models, prompts, and image tag recognition; see the [Configuration Guide](/en/deployment/configuration#ai-settings)
+- **[AI Settings](/en/config/ai)** — Manage providers, models, prompts and image tagging.
 - **Channel Management**: Multi-storage channel configuration and switching
 - **Load Balancing**: Multi-channel load balancing settings
 - **Cache Management**: Automatic CDN cache cleanup
