@@ -2,12 +2,49 @@
 
 ## 最近更新
 
+Add Features:
+
+- 图床已更新到 `2.7.10`。网页设置新增[前端资源 CDN](../config/page#asset-cdn)，可加速上传页和管理后台的加载。CDN 加载失败时会自动从本站重试，上传的文件和外链不受影响 [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
+- 安全设置新增[上传 IP 管理](../config/security#upload-ip)。关闭“记录上传 IP”后，新上传的文件不再保存 IP 和归属地，已有记录和 IP 封禁不受影响 [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
+- 新增[批量移动 API](../api/move)，支持一次移动多个文件或整个文件夹。移动和[删除](../api/delete)大目录时可以分批处理
+
+Optimization:
+
+- 在文件管理中批量移动或删除文件时，可以查看处理进度和失败原因，只重试未成功的文件
+- 新增或编辑上传渠道时，如果名称中包含空格等不支持的字符，页面会提示允许使用哪些字符。保存失败后会保留已填写的内容 [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
+- 管理后台会区分登录过期、请求过于频繁和服务暂时不可用，遇到限流时无需重新登录
+
 Fix Bugs:
 
+- 修复移动或删除多层文件夹时遗漏文件、部分操作失败仍提示成功的问题。移动时遇到同名文件会保留原文件和目标文件 [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
+- 修复索引更新期间首次查询文件总数可能显示为 0 的问题
+- 修复使用 Backblaze B2 等 S3 兼容存储时，拖动视频进度条或断点续传偶尔返回 500 的问题 [#817](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/817)
+- 修复 API Token 权限检查不完整的问题。重建索引和清空待合并记录需要管理权限，文件删除接口不能再删除系统设置
 - 通过网页客户端同步 WebDAV 文件时，现在可以正常检查文件是否存在；使用 D1 时也可以移动长路径文件 [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
 - 删除 Discord 渠道的分片文件时，会一并删除存储各分片的消息。手动删除和到期清理均生效 [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - 使用 Docker 部署时，资源代理会拒绝访问解析到内网地址的域名，重定向时也会检查目标地址 [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 - 使用 IPv4 映射 IPv6 地址时，资源代理现在也会按对应的 IPv4 地址拦截内网请求 [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+## 2026.12.22
+
+Add Features:
+
+- 图床已更新到 `2.7.10`。网页设置新增[前端资源 CDN](../config/page#asset-cdn)，可加速上传页和管理后台的加载。CDN 加载失败时会自动从本站重试，上传的文件和外链不受影响 [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
+- 安全设置新增[上传 IP 管理](../config/security#upload-ip)。关闭“记录上传 IP”后，新上传的文件不再保存 IP 和归属地，已有记录和 IP 封禁不受影响 [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
+- 新增[批量移动 API](../api/move)，支持一次移动多个文件或整个文件夹。移动和[删除](../api/delete)大目录时可以分批处理
+
+Optimization:
+
+- 在文件管理中批量移动或删除文件时，可以查看处理进度和失败原因，只重试未成功的文件
+- 新增或编辑上传渠道时，如果名称中包含空格等不支持的字符，页面会提示允许使用哪些字符。保存失败后会保留已填写的内容 [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
+- 管理后台会区分登录过期、请求过于频繁和服务暂时不可用，遇到限流时无需重新登录
+
+Fix Bugs:
+
+- 修复移动或删除多层文件夹时遗漏文件、部分操作失败仍提示成功的问题。移动时遇到同名文件会保留原文件和目标文件 [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
+- 修复索引更新期间首次查询文件总数可能显示为 0 的问题
+- 修复使用 Backblaze B2 等 S3 兼容存储时，拖动视频进度条或断点续传偶尔返回 500 的问题 [#817](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/817)
+- 修复 API Token 权限检查不完整的问题。重建索引和清空待合并记录需要管理权限，文件删除接口不能再删除系统设置
 
 ## 2026.12.11
 

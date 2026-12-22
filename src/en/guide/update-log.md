@@ -2,12 +2,49 @@
 
 ## Recent Updates
 
+Add Features:
+
+- CloudFlare ImgBed has been updated to `2.7.10`. Enable the [frontend asset CDN](../config/page#asset-cdn) in Page Settings to speed up the upload page and admin panel. If a resource fails to load from the CDN, the browser retries it from your site. Uploaded files and their links are unaffected [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
+- In Security Settings, open [Upload IP Management](../config/security#upload-ip) and turn off **Record Upload IP** to stop saving IP addresses and locations for new uploads. Existing records and IP blocks are unaffected [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
+- The new [Move API](../api/move) moves multiple files or an entire folder. You can move or [delete](../api/delete) large folders in batches
+
+Optimization:
+
+- File Management shows the progress of batch moves and deletions. You can review errors and retry failed files without repeating completed operations
+- When adding or editing an upload channel, the form now explains which characters are allowed in a channel name and keeps your changes if saving fails [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
+- The admin panel distinguishes expired sessions from rate limits and temporary service outages. Rate limits no longer prompt you to sign in again
+
 Fix Bugs:
 
+- Fixed files being skipped in nested folders and partial moves or deletions being reported as successful. If a file with the same name already exists at the destination, both files are kept [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
+- Fixed the file count sometimes showing zero on the first request while the index was updating
+- Fixed intermittent HTTP 500 errors when seeking in videos or resuming downloads from S3-compatible storage such as Backblaze B2 [#817](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/817)
+- Fixed API token permission checks. Rebuilding the index and clearing pending changes require management permission. File deletion can no longer remove system settings
 - WebDAV clients running in a browser can now check whether a file exists during sync. On D1, clients can also move files with long paths [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
 - Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 - The resource proxy now blocks requests to private IPv4 addresses even when they are written as IPv4-mapped IPv6 addresses [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+## 2026.12.22
+
+Add Features:
+
+- CloudFlare ImgBed has been updated to `2.7.10`. Enable the [frontend asset CDN](../config/page#asset-cdn) in Page Settings to speed up the upload page and admin panel. If a resource fails to load from the CDN, the browser retries it from your site. Uploaded files and their links are unaffected [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
+- In Security Settings, open [Upload IP Management](../config/security#upload-ip) and turn off **Record Upload IP** to stop saving IP addresses and locations for new uploads. Existing records and IP blocks are unaffected [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
+- The new [Move API](../api/move) moves multiple files or an entire folder. You can move or [delete](../api/delete) large folders in batches
+
+Optimization:
+
+- File Management shows the progress of batch moves and deletions. You can review errors and retry failed files without repeating completed operations
+- When adding or editing an upload channel, the form now explains which characters are allowed in a channel name and keeps your changes if saving fails [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
+- The admin panel distinguishes expired sessions from rate limits and temporary service outages. Rate limits no longer prompt you to sign in again
+
+Fix Bugs:
+
+- Fixed files being skipped in nested folders and partial moves or deletions being reported as successful. If a file with the same name already exists at the destination, both files are kept [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
+- Fixed the file count sometimes showing zero on the first request while the index was updating
+- Fixed intermittent HTTP 500 errors when seeking in videos or resuming downloads from S3-compatible storage such as Backblaze B2 [#817](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/817)
+- Fixed API token permission checks. Rebuilding the index and clearing pending changes require management permission. File deletion can no longer remove system settings
 
 ## 2026.12.11
 
