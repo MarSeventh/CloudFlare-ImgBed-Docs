@@ -20,6 +20,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复 Fork 仓库自动同步上游时，因误报文件冲突而同步失败的问题 [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - 修复同时上传多个大文件时，合并完一个文件后其他文件的进度提示也会消失的问题
 - 修复移动或删除多层文件夹时遗漏文件、部分操作失败仍提示成功的问题。移动时遇到同名文件会保留原文件和目标文件 [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
 - 修复索引更新期间首次查询文件总数可能显示为 0 的问题
@@ -45,6 +46,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复 Fork 仓库自动同步上游时，因误报文件冲突而同步失败的问题 [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - 修复同时上传多个大文件时，合并完一个文件后其他文件的进度提示也会消失的问题
 
 ## 2026.12.22

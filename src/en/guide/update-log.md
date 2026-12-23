@@ -20,6 +20,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed an issue where false merge conflicts could prevent forks from syncing automatically with the upstream repository [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 - Fixed files being skipped in nested folders and partial moves or deletions being reported as successful. If a file with the same name already exists at the destination, both files are kept [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
 - Fixed the file count sometimes showing zero on the first request while the index was updating
@@ -45,6 +46,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed an issue where false merge conflicts could prevent forks from syncing automatically with the upstream repository [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 
 ## 2026.12.22
