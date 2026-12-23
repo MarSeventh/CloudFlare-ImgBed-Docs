@@ -11,7 +11,8 @@ Add Features:
 
 Optimization:
 
-- Manage models within each provider and select the model for image tagging under **Image Tag Recognition**. You can configure up to 16 providers and 256 models in total
+- Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
+- Search by provider name or model ID under **Image Tag Recognition**. Set the output token limit and structured output mode for all models under **Advanced settings**
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
 - After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
 - When adding or editing an upload channel, the form now explains which characters are allowed in a channel name and keeps your changes if saving fails [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
@@ -37,7 +38,8 @@ Add Features:
 
 Optimization:
 
-- Manage models within each provider and select the model for image tagging under **Image Tag Recognition**. You can configure up to 16 providers and 256 models in total
+- Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
+- Search by provider name or model ID under **Image Tag Recognition**. Set the output token limit and structured output mode for all models under **Advanced settings**
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
 - After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
 

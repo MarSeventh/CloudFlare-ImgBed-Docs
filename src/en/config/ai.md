@@ -29,39 +29,38 @@ Turn on **Enable AI** and click **+** next to **Provider**. To change a provider
 - **Provider name** identifies the provider in the model list.
 - **Protocol** must match the provider’s API. Choose OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages.
 - **Base URL** is the API base address, such as `https://api.example.com/v1`. ImgBed appends `/chat/completions`, `/responses`, or `/messages` according to the protocol. By default, the address must be a public HTTPS URL.
-- **API Key** is the key issued by your provider. Leave it blank when editing to keep the saved key. If you change the Base URL, enter the key again.
+- **API Key** is the key issued by your provider. Leave it blank when editing to keep the saved key. If you change the domain, URL scheme, or port, confirm whether to use the saved key at the new address.
 - **Enable provider** makes its models available for tagging and connection tests.
 
 You can configure up to 16 providers. Removing a provider also removes its model configurations.
 
 ### Models
 
-In the provider dialog, click **Fetch models**, search the list, and select the models to add. If your provider does not offer a model list, click **Add model** and enter the model ID manually. You can add up to 256 models across all providers.
+In the provider dialog, click the download icon next to **Models** to fetch the list, then search and select the models to add. You can also click **+** to enter a model ID manually. You can add up to 256 models across all providers.
 
-Expand a model row to edit its ID and request settings. Image tagging requires image input. Check the provider’s documentation before enabling **Vision** for a model. **Test connection** sends a text request only.
+Edit model IDs directly in the model list. Once a provider has four or more models, you can search by model ID above the list. Image tagging requires image input. Check the provider’s documentation before enabling **Supports images** for a model. **Test connection** sends a text request only.
 
-| Setting | Description |
-|---------|-------------|
-| Structured output | By default, the prompt asks the model to return JSON. Select **Native JSON** if both the provider and model support it |
-| Maximum output tokens | Limits the length of each response. Defaults to `256`, range `64–2048` |
-
-Click **Confirm** to return to AI Settings. Choose a model under **Image Tag Recognition**, then click **Save**.
+Click **Save** in the dialog to save the provider and its models. When setting up image tagging for the first time, select a model under **Image Tag Recognition** and click **Save** on the settings page to enable tagging.
 
 ### Advanced settings
 
+These settings apply to all models across providers.
+
 | Setting | Description | Default / Range |
 |---------|-------------|-----------------|
+| Maximum output tokens | Limits the length of each response | `8192`, range `64–8192` |
+| Structured output | The prompt asks the model to return JSON. Choose **Native JSON** if both the provider and model support it | Use prompt |
 | Provider timeout (ms) | Maximum wait for a single model call | `20000`, range `1000–20000` |
 | Maximum images per batch | Maximum images per recognition request; the frontend splits larger selections into batches | `3`, range `1–3` |
 | Concurrent model calls | Simultaneous model calls within each recognition request | `2`, range `1–2` |
 
 ## Image Tag Recognition
 
-- **Enable recognition**: Turn this on along with **Enable AI** to use image tagging.
-- **Model**: Choose a model that supports image input from an enabled provider.
-- **Automatically tag uploads**: Off by default; both AI and image tag recognition must be enabled. After a web or API upload succeeds, the server sends the original image to the selected model in the background and appends recognized tags to existing tags. The upload response does not wait for recognition. Tags remain unchanged if reading or recognition fails, or if no tags are returned.
+- **Enable tagging**: Turn this on along with **Enable AI** to use image tagging.
+- **AI model**: Choose a model that supports image input from an enabled provider. Click the field and type a provider name or model ID to search.
+- **Tag on upload**: Off by default. After a web or API upload succeeds, ImgBed sends the original image to the selected model in the background and adds the generated tags to the existing ones. Uploads finish without waiting for tagging. If recognition fails or returns no tags, existing tags stay unchanged.
 - **Tag language**: Simplified Chinese or English; defaults to Simplified Chinese.
-- **Maximum tags per image**: Default `6`, range `1–10`.
+- **Tag limit**: Maximum number of tags to generate per image. Default `6`, range `1–10`.
 - **Preferred tags**: Separate with English commas `,`, Chinese commas `，`, or newlines, up to 100 tags. The model considers relevant vocabulary but is not guaranteed to use it every time.
 
 ### Tagging prompt
