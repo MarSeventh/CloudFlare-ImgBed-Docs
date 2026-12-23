@@ -11,6 +11,7 @@ Go to **System Settings → Security Settings** to manage sign-in, API tokens, u
 - **User Authentication** sets the upload password for the web interface and API.
 - **Admin Authentication** sets the username and password for the admin panel.
 - **API Token Management** lets you create tokens with specific permissions and expiry dates. See the [Token Management API](/en/api/token) for programmatic access.
+- **MCP Integration** shows the site's `/api/mcp` endpoint, checks endpoint connectivity, and opens the **Setup Guide** dialog with client snippets. See [MCP Integration](/en/mcp/) for full client instructions and the 15-tool permission reference.
 
 ## Upload Management
 

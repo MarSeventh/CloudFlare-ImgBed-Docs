@@ -169,6 +169,12 @@ Exact limits and costs depend on the current policies of the selected provider a
 - **Directory Browsing**: Supports browsing and managing files via WebDAV clients
 - **File Operations**: Upload, download, move, and delete files, and create directories
 
+### MCP Support
+
+- **Stateless Endpoint**: Built-in Streamable HTTP MCP endpoint (`/api/mcp`) across Cloudflare Pages, Workers, and Docker / Node.js deployments
+- **15 Built-in Tools**: Covers file uploads, listing, metadata and tag updates, directory tree lookups, and storage quota queries
+- **Permission-based Filtering**: Reuses API Token authentication and filters visible tools by credential permissions; see [MCP Integration](/en/mcp/) for details
+
 ### Third-party Integration
 
 - **PicGo Support**: Integrates with the PicGo image hosting tool
