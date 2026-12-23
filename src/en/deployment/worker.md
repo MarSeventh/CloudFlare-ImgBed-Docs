@@ -68,66 +68,50 @@ In your forked repository, go to **Settings → Secrets and variables → Action
 | `KV_NAMESPACE_ID` | KV Namespace ID | Pick one |
 | `R2_BUCKET_NAME` | R2 Bucket name | Optional |
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
-| `WORKER_VARS` | Business environment variables (JSON format, supports `text` / `secret`) | Optional |
-| `WRANGLER_CONFIG` | Additional Wrangler settings (JSON format), such as workers.dev access and observability | Optional |
+| `WORKER_VARS` | [Worker environment variables](#worker-vars), such as the AI encryption key | Optional |
+| `WRANGLER_CONFIG` | [Additional Wrangler settings](#wrangler-config), such as logging | Optional |
 | `EXPIRY_CLEANUP_CRON` | Cron expression for file expiry cleanup (e.g. `*/30 * * * *`); set it when using [File Expiry](/en/config/upload#expiry-cleanup) | Optional |
 
 ### WORKER_VARS Format {#worker-vars}
 
-Add a GitHub Actions Secret named `WORKER_VARS` and set its value to the complete JSON object. Each entry accepts a direct value or an object with `value` and an optional `type`:
+You can configure storage channels and access controls in the admin panel. Add a GitHub Secret named `WORKER_VARS` only if you need to set [environment variables](/en/config/environment).
+
+Put all the variables you need in a single JSON object. This example sets the performance tracing sample rate to 50% and provides the encryption key for [AI Settings](/en/config/ai#ai-secret).
 
 ```json
 {
-  "TG_CHAT_ID": "your-chat-id",
-  "CUSTOM_DOMAIN": {
-    "value": "https://img.example.com",
-    "type": "text"
-  },
+  "sampleRate": 0.5,
   "AI_CONFIG_SECRET": {
-    "value": "replace-with-a-random-secret-of-at-least-32-characters",
-    "type": "secret"
-  },
-  "TG_BOT_TOKEN": {
-    "value": "your-bot-token",
+    "value": "replace-with-a-random-key-of-at-least-32-characters",
     "type": "secret"
   }
 }
 ```
 
-| Format / Type | Deployment behavior |
-|---|---|
-| `"NAME": "value"` | Preserves the original format and deploys as a regular `text` environment variable |
-| `"NAME": { "value": "value" }` | Defaults to `text` when `type` is omitted |
-| `"NAME": { "value": "value", "type": "text" }` | Written to `[vars]` in `wrangler.toml` and deployed as a Cloudflare plain text variable |
-| `"NAME": { "value": "value", "type": "secret" }` | Excluded from `[vars]`; uploaded together as Cloudflare Secrets using `wrangler secret bulk` after the Worker deploys successfully |
+- For **ordinary variables** such as `sampleRate`, enter the value directly.
+- For **keys and tokens**, enter the key or token in `value` and set `type` to `"secret"`.
 
-See [Environment Variables](/en/config/environment) for runtime settings and the cleanup schedule.
-
-::: warning Not recommended unless necessary
-Use the admin panel for storage channels and access controls. Use `WORKER_VARS` for runtime settings such as `AI_CONFIG_SECRET`.
-
-Store configuration in GitHub Secrets. Do not commit real credentials or put them in Variables in a public repository. A GitHub Secret does not automatically become a Cloudflare Secret. Set `type: "secret"` explicitly for keys, tokens, and other sensitive values.
+::: warning Protect your keys
+If you omit `type`, the Cloudflare dashboard will display the key in plain text after deployment.
 :::
 
 ### Additional Wrangler Settings {#wrangler-config}
 
-To keep settings such as workers.dev access and observability across deployments, add a GitHub Actions Secret named `WRANGLER_CONFIG` with a JSON object as its value:
+Skip this setting if the defaults work for you. To enable Workers Logs on every deployment, add a GitHub Secret named `WRANGLER_CONFIG` and use the following JSON as its value.
 
 ```json
 {
-  "workers_dev": false,
   "observability": {
-    "enabled": true,
-    "head_sampling_rate": 1
+    "enabled": true
   }
 }
 ```
 
-This example disables the workers.dev URL and enables observability with full sampling. Set up a custom domain or route before disabling workers.dev, and use that address after deployment.
+To disable access through `workers.dev`, first set up a custom domain or route, then add `"workers_dev": false` at the top level of the JSON object.
 
-- Strings, numbers and booleans become top-level settings; objects become tables, with nested objects supported. Arrays and `null` are not supported. Use keys and values from the [Wrangler configuration reference](https://developers.cloudflare.com/workers/wrangler/configuration/).
-- Script-managed keys cannot be overridden: `name`, `main`, `compatibility_date`, `compatibility_flags`, `assets`, `images`, `d1_databases`, `kv_namespaces`, `r2_buckets`, `vars` and `triggers`. Use the corresponding Secrets above for bindings, business variables and cleanup schedules.
-- Invalid JSON, unsupported value types or managed keys stop configuration generation. Leaving this Secret unset keeps the default configuration.
+For the database, R2, environment variables, and cleanup schedule, use the corresponding Secrets in the [table above](#github-secrets). See the [Wrangler configuration reference](https://developers.cloudflare.com/workers/wrangler/configuration/) for other options.
+
+`WRANGLER_CONFIG` does not support arrays, `null`, or overrides of settings managed by the deployment script.
 
 ## 🚀 Step 4: Run Deployment
 

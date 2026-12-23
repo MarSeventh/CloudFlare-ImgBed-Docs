@@ -68,66 +68,50 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 | `KV_NAMESPACE_ID` | KV 命名空间 ID | 二选一 |
 | `R2_BUCKET_NAME` | R2 存储桶名称 | 可选 |
 | `WORKER_NAME` | Worker 名称（默认 `cloudflare-imgbed`） | 可选 |
-| `WORKER_VARS` | 业务环境变量（JSON 格式，支持 `text` / `secret`） | 可选 |
-| `WRANGLER_CONFIG` | 额外的 Wrangler 配置（JSON 格式），如 workers.dev 访问和可观测性 | 可选 |
+| `WORKER_VARS` | [Worker 环境变量](#worker-vars)，如 AI 加密密钥 | 可选 |
+| `WRANGLER_CONFIG` | [额外的 Wrangler 配置](#wrangler-config)，如日志设置 | 可选 |
 | `EXPIRY_CLEANUP_CRON` | 文件有效期清理的 Cron 表达式（如 `*/30 * * * *`），启用 [文件有效期](/config/upload#expiry-cleanup) 时配置 | 可选 |
 
 ### WORKER_VARS 格式说明 {#worker-vars}
 
-在 GitHub Actions 的 Secrets 中添加名为 `WORKER_VARS` 的 Secret，将完整 JSON 对象填写为它的值。每项可以直接填写值，也可以使用包含 `value` 和可选 `type` 的对象：
+存储渠道和访问权限可在管理后台设置。需要配置[环境变量](/config/environment)时，再添加名为 `WORKER_VARS` 的 GitHub Secret。
+
+将需要的变量写在同一个 JSON 对象中。下面的示例将性能追踪采样率设为 50%，并为[智能设置](/config/ai#ai-secret)配置加密密钥。
 
 ```json
 {
-  "TG_CHAT_ID": "your-chat-id",
-  "CUSTOM_DOMAIN": {
-    "value": "https://img.example.com",
-    "type": "text"
-  },
+  "sampleRate": 0.5,
   "AI_CONFIG_SECRET": {
-    "value": "replace-with-a-random-secret-of-at-least-32-characters",
-    "type": "secret"
-  },
-  "TG_BOT_TOKEN": {
-    "value": "your-bot-token",
+    "value": "请替换为至少 32 个字符的随机密钥",
     "type": "secret"
   }
 }
 ```
 
-| 写法 / 类型 | 部署行为 |
-|---|---|
-| `"变量名": "值"` | 兼容原有写法，作为普通 `text` 环境变量部署 |
-| `"变量名": { "value": "值" }` | 省略 `type`，默认为 `text` |
-| `"变量名": { "value": "值", "type": "text" }` | 写入 `wrangler.toml` 的 `[vars]`，作为 Cloudflare 普通文本变量部署 |
-| `"变量名": { "value": "值", "type": "secret" }` | 不写入 `[vars]`；Worker 部署成功后统一通过 `wrangler secret bulk` 上传为 Cloudflare Secret |
+- **普通变量**直接填写变量值，如 `sampleRate`。
+- **密钥和 Token** 填在 `value` 中，并将 `type` 设为 `"secret"`。
 
-运行时变量和到期清理计划的设置方法请参阅[环境变量](/config/environment)。
-
-::: warning 非必要不建议在此处配置
-存储渠道和访问权限等可以在管理后台配置。`AI_CONFIG_SECRET` 等运行时变量需要通过 `WORKER_VARS` 设置。
-
-请将配置保存在 GitHub Secrets 中，不要将真实密钥提交到代码仓库或填写到公开仓库的 Variables。GitHub Secret 不会自动变成 Cloudflare Secret，密钥、Token 等敏感值应明确设置 `type: "secret"`。
+::: warning 保护密钥
+如果省略 `type`，部署后密钥会以明文显示在 Cloudflare 控制台中。
 :::
 
 ### 额外的 Wrangler 配置 {#wrangler-config}
 
-需要在每次部署时保留 workers.dev 访问、可观测性等设置，可添加名为 `WRANGLER_CONFIG` 的 GitHub Actions Secret，值填写 JSON 对象：
+使用默认设置时可跳过此项。如需在每次部署时启用 Worker 日志，可添加名为 `WRANGLER_CONFIG` 的 GitHub Secret，并填入以下 JSON。
 
 ```json
 {
-  "workers_dev": false,
   "observability": {
-    "enabled": true,
-    "head_sampling_rate": 1
+    "enabled": true
   }
 }
 ```
 
-以上配置关闭 workers.dev 地址，并开启可观测性及全量采样。关闭 workers.dev 前，请先配置好自定义域名或路由，部署后通过该地址访问。
+如需关闭 `workers.dev` 访问，请先配置好自定义域名或路由，再在 JSON 顶层添加 `"workers_dev": false`。
 
-- 字符串、数字、布尔值作为顶层设置，对象作为配置表，支持嵌套对象；不支持数组和 `null`。具体字段和值请参考 [Wrangler 配置文档](https://developers.cloudflare.com/workers/wrangler/configuration/)。
-- 不能覆盖脚本管理的字段：`name`、`main`、`compatibility_date`、`compatibility_flags`、`assets`、`images`、`d1_databases`、`kv_namespaces`、`r2_buckets`、`vars`、`triggers`。绑定、业务变量和清理定时任务请使用上表中对应的 Secret。
-- JSON 格式、值类型不符合要求，或包含脚本管理的字段时，配置生成会报错停止。不设置此 Secret 则沿用默认配置。
+数据库、R2、环境变量和到期清理计划请使用[上表](#github-secrets)中对应的 Secret。其他选项见 [Wrangler 配置文档](https://developers.cloudflare.com/workers/wrangler/configuration/)。
+
+`WRANGLER_CONFIG` 不支持数组或 `null`，也不能覆盖部署脚本管理的设置。
 
 ## 🚀 第四步：运行部署
 
