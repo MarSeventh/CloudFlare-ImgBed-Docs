@@ -74,9 +74,9 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ### WORKER_VARS 格式说明 {#worker-vars}
 
-存储渠道和访问权限可在管理后台设置。需要配置[环境变量](/config/environment)时，再添加名为 `WORKER_VARS` 的 GitHub Secret。
+绝大部分设置可在管理后台进行。如需配置[环境变量](/config/environment)，请添加名为 `WORKER_VARS` 的 GitHub Secret，并将所有变量写在同一个 JSON 对象中。
 
-将需要的变量写在同一个 JSON 对象中。下面的示例将性能追踪采样率设为 50%，并为[智能设置](/config/ai#ai-secret)配置加密密钥。
+下面的示例将性能追踪采样率设为 50%，并为[智能设置](/config/ai#ai-secret)配置加密密钥。
 
 ```json
 {

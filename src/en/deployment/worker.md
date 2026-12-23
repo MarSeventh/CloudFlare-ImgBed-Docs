@@ -74,9 +74,9 @@ In your forked repository, go to **Settings → Secrets and variables → Action
 
 ### WORKER_VARS Format {#worker-vars}
 
-You can configure storage channels and access controls in the admin panel. Add a GitHub Secret named `WORKER_VARS` only if you need to set [environment variables](/en/config/environment).
+You can manage most settings in the admin panel. If you need to set [environment variables](/en/config/environment), add a GitHub Secret named `WORKER_VARS` and enter all the variables as a single JSON object.
 
-Put all the variables you need in a single JSON object. This example sets the performance tracing sample rate to 50% and provides the encryption key for [AI Settings](/en/config/ai#ai-secret).
+This example sets the performance tracing sample rate to 50% and provides the encryption key for [AI Settings](/en/config/ai#ai-secret).
 
 ```json
 {
