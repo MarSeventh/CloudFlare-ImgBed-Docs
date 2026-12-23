@@ -4,12 +4,14 @@
 
 Add Features:
 
+- [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
 - CloudFlare ImgBed has been updated to `2.7.10`. Enable the frontend asset CDN in Page Settings to speed up the upload page and admin panel. If a resource fails to load from the CDN, the browser retries it from your site. Uploaded files and their links are unaffected [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
 - In Security Settings, open [Upload IP Management](../config/security#upload-ip) and turn off **Record Upload IP** to stop saving IP addresses and locations for new uploads. Existing records and IP blocks are unaffected [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
 - The new [Move API](../api/move) moves multiple files or an entire folder. You can move or [delete](../api/delete) large folders in batches
 
 Optimization:
 
+- Manage models within each provider and select the model for image tagging under **Image Tag Recognition**. You can configure up to 16 providers and 256 models in total
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
 - After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
 - When adding or editing an upload channel, the form now explains which characters are allowed in a channel name and keeps your changes if saving fails [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
@@ -29,8 +31,13 @@ Fix Bugs:
 
 ## 2026.12.23
 
+Add Features:
+
+- [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
+
 Optimization:
 
+- Manage models within each provider and select the model for image tagging under **Image Tag Recognition**. You can configure up to 16 providers and 256 models in total
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
 - After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
 

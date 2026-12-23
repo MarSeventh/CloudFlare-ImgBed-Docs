@@ -22,55 +22,57 @@ Deployment options:
 
 ## General Settings
 
+Turn on **Enable AI** and click **+** next to **Provider**. To change a provider’s settings or models, select it from the list and click the edit icon.
+
+### Providers
+
+- **Provider name** identifies the provider in the model list.
+- **Protocol** must match the provider’s API. Choose OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages.
+- **Base URL** is the API base address, such as `https://api.example.com/v1`. ImgBed appends `/chat/completions`, `/responses`, or `/messages` according to the protocol. By default, the address must be a public HTTPS URL.
+- **API Key** is the key issued by your provider. Leave it blank when editing to keep the saved key. If you change the Base URL, enter the key again.
+- **Enable provider** makes its models available for tagging and connection tests.
+
+You can configure up to 16 providers. Removing a provider also removes its model configurations.
+
+### Models
+
+In the provider dialog, click **Fetch models**, search the list, and select the models to add. If your provider does not offer a model list, click **Add model** and enter the model ID manually. You can add up to 256 models across all providers.
+
+Expand a model row to edit its ID and request settings. Image tagging requires image input. Check the provider’s documentation before enabling **Vision** for a model. **Test connection** sends a text request only.
+
+| Setting | Description |
+|---------|-------------|
+| Structured output | By default, the prompt asks the model to return JSON. Select **Native JSON** if both the provider and model support it |
+| Maximum output tokens | Limits the length of each response. Defaults to `256`, range `64–2048` |
+
+Click **Confirm** to return to AI Settings. Choose a model under **Image Tag Recognition**, then click **Save**.
+
+### Advanced settings
+
 | Setting | Description | Default / Range |
 |---------|-------------|-----------------|
-| Enable AI | Main switch for AI capabilities | Off by default |
 | Provider timeout (ms) | Maximum wait for a single model call | `20000`, range `1000–20000` |
 | Maximum images per batch | Maximum images per recognition request; the frontend splits larger selections into batches | `3`, range `1–3` |
 | Concurrent model calls | Simultaneous model calls within each recognition request | `2`, range `1–2` |
 
-### Providers
+## Image Tag Recognition
 
-Click **Add provider** and complete the dialog:
+- **Enable recognition**: Turn this on along with **Enable AI** to use image tagging.
+- **Model**: Choose a model that supports image input from an enabled provider.
+- **Automatically tag uploads**: Off by default; both AI and image tag recognition must be enabled. After a web or API upload succeeds, the server sends the original image to the selected model in the background and appends recognized tags to existing tags. The upload response does not wait for recognition. Tags remain unchanged if reading or recognition fails, or if no tags are returned.
+- **Tag language**: Simplified Chinese or English; defaults to Simplified Chinese.
+- **Maximum tags per image**: Default `6`, range `1–10`.
+- **Preferred tags**: Separate with English commas `,`, Chinese commas `，`, or newlines, up to 100 tags. The model considers relevant vocabulary but is not guaranteed to use it every time.
 
-- **Name**: A name to distinguish the provider.
-- **Protocol**: Currently `OpenAI compatible (chat)`.
-- **Base URL**: Enter the API base address, such as `https://api.example.com/v1`. The server appends `/chat/completions`. Public HTTPS addresses are required by default; credentials, query parameters, and fragments are not allowed.
-- **API Key**: Enter the provider key, which is encrypted using `AI_CONFIG_SECRET` when saved. Leave this field blank while editing to preserve the existing key; select **Delete saved Key** to remove it.
-- **Enable provider**: Disabled providers' models cannot be used for recognition or connection tests.
+### Tagging prompt
 
-Up to 8 providers can be configured. Remove or reassign a provider's models before deleting the provider.
-
-### Models
-
-Click **Add model**, select a provider, and enter the **Model identifier** supplied by that provider. Available options:
-
-| Setting | Description |
-|---------|-------------|
-| Supports images | Required for image tag recognition; verify that the provider actually accepts image requests for this model |
-| Structured output | **Prompt constraints**: Request JSON through instructions for broader compatibility. **Native JSON object**: Enable the API's native JSON object mode, which requires provider and model support |
-| Maximum output tokens | Limit response length; default `256`, range `64–2048` |
-
-Up to 16 models can be configured. **Test connection** on a model card tests text calls only and does not prove image input is available.
-
-## Prompt Management
-
-Edit **Image tag recognition prompt** or restore the built-in prompt. Supported variables:
+Expand **Tagging prompt** to customize the tagging instructions. Click the reset icon next to the text box to restore the default prompt. You can use the following variables.
 
 | Variable | Purpose |
 |----------|---------|
 | `{language}` | Tag language |
 | `{maxTags}` | Maximum tags per image |
 | `{preferredTags}` | Preferred tag vocabulary |
-
-## Image Tag Recognition
-
-- **Enable recognition**: The main switch for image tag recognition; Enable AI must also be on.
-- **Automatically tag uploads**: Off by default; both AI and image tag recognition must be enabled. After a web or API upload succeeds, the server sends the original image to the selected model in the background and appends recognized tags to existing tags. The upload response does not wait for recognition. Tags remain unchanged if reading or recognition fails, or if no tags are returned.
-- **Model**: Select an available image model; options show both the model identifier and provider.
-- **Tag language**: Simplified Chinese or English; defaults to Simplified Chinese.
-- **Maximum tags per image**: Default `6`, range `1–10`.
-- **Preferred tags**: Separate with English commas `,`, Chinese commas `，`, or newlines, up to 100 tags. The model considers relevant vocabulary but is not guaranteed to use it every time.
 
 ::: tip Image and runtime limits
 JPEG, PNG, WebP, AVIF, and GIF are supported, with an original-file limit of 20 MiB. SVG and non-image files are unsupported. Manual recognition uses a browser-generated preview, taking the first decoded frame for GIF. Automatic recognition sends the original image, so format and animation support depend on the model provider.

@@ -4,12 +4,14 @@
 
 Add Features:
 
+- [智能设置](../config/ai)新增 OpenAI Responses 和 Anthropic Messages 协议，支持从供应商拉取模型列表，搜索并批量添加模型
 - 图床已更新到 `2.7.10`。网页设置新增前端资源 CDN，可加速上传页和管理后台的加载。CDN 加载失败时会自动从本站重试，上传的文件和外链不受影响 [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
 - 安全设置新增[上传 IP 管理](../config/security#upload-ip)。关闭“记录上传 IP”后，新上传的文件不再保存 IP 和归属地，已有记录和 IP 封禁不受影响 [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
 - 新增[批量移动 API](../api/move)，支持一次移动多个文件或整个文件夹。移动和[删除](../api/delete)大目录时可以分批处理
 
 Optimization:
 
+- 模型统一在供应商中管理，在「图片标签识别」中选择要使用的模型。最多可配置 16 个供应商，共计 256 个模型
 - 全站提示统一显示在页面顶部，重复提示会自动合并。复制文件夹内的链接、批量下载或上传大文件时，可以一边查看进度，一边继续操作
 - 批量移动或删除文件时，如果有文件处理失败，点击提示中的「查看」即可了解原因并重试
 - 新增或编辑上传渠道时，如果名称中包含空格等不支持的字符，页面会提示允许使用哪些字符。保存失败后会保留已填写的内容 [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
@@ -29,8 +31,13 @@ Fix Bugs:
 
 ## 2026.12.23
 
+Add Features:
+
+- [智能设置](../config/ai)新增 OpenAI Responses 和 Anthropic Messages 协议，支持从供应商拉取模型列表，搜索并批量添加模型
+
 Optimization:
 
+- 模型统一在供应商中管理，在「图片标签识别」中选择要使用的模型。最多可配置 16 个供应商，共计 256 个模型
 - 全站提示统一显示在页面顶部，重复提示会自动合并。复制文件夹内的链接、批量下载或上传大文件时，可以一边查看进度，一边继续操作
 - 批量移动或删除文件时，如果有文件处理失败，点击提示中的「查看」即可了解原因并重试
 
