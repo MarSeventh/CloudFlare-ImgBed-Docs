@@ -97,7 +97,7 @@ If you omit `type`, the Cloudflare dashboard will display the key in plain text 
 
 ### Additional Wrangler Settings {#wrangler-config}
 
-Skip this setting if the defaults work for you. To enable Workers Logs on every deployment, add a GitHub Secret named `WRANGLER_CONFIG` and use the following JSON as its value.
+To customize [Wrangler settings](https://developers.cloudflare.com/workers/wrangler/configuration/), add a GitHub Secret named `WRANGLER_CONFIG` and set its value to a JSON object. The configuration cannot contain arrays or `null`, or override settings managed by the deployment script. The following example enables Workers Logs on every deployment.
 
 ```json
 {
@@ -108,10 +108,6 @@ Skip this setting if the defaults work for you. To enable Workers Logs on every 
 ```
 
 To disable access through `workers.dev`, first set up a custom domain or route, then add `"workers_dev": false` at the top level of the JSON object.
-
-For the database, R2, environment variables, and cleanup schedule, use the corresponding Secrets in the [table above](#github-secrets). See the [Wrangler configuration reference](https://developers.cloudflare.com/workers/wrangler/configuration/) for other options.
-
-`WRANGLER_CONFIG` does not support arrays, `null`, or overrides of settings managed by the deployment script.
 
 ## 🚀 Step 4: Run Deployment
 

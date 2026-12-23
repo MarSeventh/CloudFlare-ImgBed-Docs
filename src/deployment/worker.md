@@ -97,7 +97,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ### 额外的 Wrangler 配置 {#wrangler-config}
 
-使用默认设置时可跳过此项。如需在每次部署时启用 Worker 日志，可添加名为 `WRANGLER_CONFIG` 的 GitHub Secret，并填入以下 JSON。
+如需自定义 [Wrangler 配置](https://developers.cloudflare.com/workers/wrangler/configuration/)，请添加名为 `WRANGLER_CONFIG` 的 GitHub Secret，填入一个 JSON 对象。配置中不能使用数组或 `null`，也不能覆盖部署脚本管理的设置。下面的示例会在每次部署时启用 Worker 日志。
 
 ```json
 {
@@ -107,11 +107,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 }
 ```
 
-如需关闭 `workers.dev` 访问，请先配置好自定义域名或路由，再在 JSON 顶层添加 `"workers_dev": false`。
-
-数据库、R2、环境变量和到期清理计划请使用[上表](#github-secrets)中对应的 Secret。其他选项见 [Wrangler 配置文档](https://developers.cloudflare.com/workers/wrangler/configuration/)。
-
-`WRANGLER_CONFIG` 不支持数组或 `null`，也不能覆盖部署脚本管理的设置。
+如需关闭 `workers.dev` 访问，请先配置自定义域名或路由，然后在 JSON 顶层添加 `"workers_dev": false`。
 
 ## 🚀 第四步：运行部署
 
