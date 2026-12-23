@@ -22,15 +22,11 @@
 
 CloudFlare ImgBed is an open-source image and file hosting solution for Docker and serverless environments. It brings Telegram, Discord, Cloudflare R2, S3-compatible storage, Hugging Face, WebDAV, and other backends into one management interface. The project provides uploading, reading, directory and tag management, authentication, content moderation, HTTP APIs, WebDAV, and public browsing for personal image hosting, website asset management, and lightweight file distribution.
 
-<div style="position: relative; padding: 30% 45%;">
-    <iframe 
-        src="//player.bilibili.com/player.html?bvid=BV1y3WGe4EGh&page=1" 
-        scrolling="no" 
-        border="0" 
-        frameborder="no" 
-        framespacing="0" 
-        allowfullscreen="true" 
-        style="position: absolute; width: 100%; height: 100%; left: 0; top: 0;"
+<div class="guide-video">
+    <iframe
+        title="Introduction to CloudFlare ImgBed"
+        src="//player.bilibili.com/player.html?bvid=BV1y3WGe4EGh&page=1"
+        allowfullscreen
     ></iframe>
 </div>
 

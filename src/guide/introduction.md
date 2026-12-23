@@ -21,15 +21,11 @@
 
 CloudFlare ImgBed 是一个支持 Docker 与 Serverless 部署的开源图床和文件托管方案，可将 Telegram、Discord、Cloudflare R2、S3 兼容存储、Hugging Face 和 WebDAV 等后端统一接入一个管理界面。项目提供上传、读取、目录与标签管理、身份认证、内容审查、HTTP API、WebDAV 和公开浏览等能力，适用于个人图床、网站资源管理和轻量文件分发。
 
-<div style="position: relative; padding: 30% 45%;">
-    <iframe 
-        src="//player.bilibili.com/player.html?bvid=BV1y3WGe4EGh&page=1" 
-        scrolling="no" 
-        border="0" 
-        frameborder="no" 
-        framespacing="0" 
-        allowfullscreen="true" 
-        style="position: absolute; width: 100%; height: 100%; left: 0; top: 0;"
+<div class="guide-video">
+    <iframe
+        title="CloudFlare ImgBed 项目介绍"
+        src="//player.bilibili.com/player.html?bvid=BV1y3WGe4EGh&page=1"
+        allowfullscreen
     ></iframe>
 </div>
 

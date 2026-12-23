@@ -151,3 +151,21 @@ html:not(.dark) .star-history-dark,
 html.dark .star-history-light {
   display: none;
 }
+
+.vp-doc .guide-video {
+  aspect-ratio: 5 / 3;
+}
+
+.guide-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Some mobile browsers draw the video above the sidebar. Keep its space while the menu is open. */
+@media (max-width: 959px) {
+  .VPSidebar.open ~ .VPContent .guide-video iframe {
+    display: none;
+  }
+}

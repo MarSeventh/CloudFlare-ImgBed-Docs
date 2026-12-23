@@ -22,6 +22,7 @@ The Delete API supports deleting files in CloudFlare ImgBed, including single fi
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `folder` | boolean | No | `false` | Whether it's a folder deletion, `true` means delete entire folder and its contents |
+| `cursor` | string | No | None | Pass the previous `nextCursor` to continue deleting a folder. |
 
 ## Functionality
 
@@ -29,7 +30,7 @@ The Delete API supports deleting files in CloudFlare ImgBed, including single fi
 When the `folder` parameter is `false` or not provided, deletes the specified single file.
 
 ### Folder Deletion
-When the `folder` parameter is `true`, recursively deletes the specified folder and all its subfolders and files.
+Set `folder=true` to delete all files in the folder and its subdirectories recursively. By default, the server processes consecutive batches and combines the results. If `hasMore` is `true`, keep the same path and `folder=true`, and pass `nextCursor` as the next request's `cursor`. If `indexPending` is `true`, stop and rebuild the index before continuing.
 
 ### Batch File Deletion
 
