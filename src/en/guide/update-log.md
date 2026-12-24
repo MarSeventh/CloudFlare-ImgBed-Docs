@@ -4,6 +4,7 @@
 
 Add Features:
 
+- You can now set a default model in [AI Settings](../config/ai). Image tagging can use the default or a separate model that supports image input
 - [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
 - CloudFlare ImgBed has been updated to `2.7.10`. Enable the frontend asset CDN in Page Settings to speed up the upload page and admin panel. If a resource fails to load from the CDN, the browser retries it from your site. Uploaded files and their links are unaffected [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
 - In Security Settings, open [Upload IP Management](../config/security#upload-ip) and turn off **Record Upload IP** to stop saving IP addresses and locations for new uploads. Existing records and IP blocks are unaffected [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
@@ -11,6 +12,7 @@ Add Features:
 
 Optimization:
 
+- Provider cards show the protocol, API domain and number of models. Click a card to edit the provider and its models
 - Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
 - Search by provider name or model ID under **Image Tag Recognition**. Set the output token limit and structured output mode for all models under **Advanced settings**
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
@@ -20,6 +22,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed the alignment of the count badge in grouped notifications
 - Fixed an issue where false merge conflicts could prevent forks from syncing automatically with the upstream repository [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 - Fixed files being skipped in nested folders and partial moves or deletions being reported as successful. If a file with the same name already exists at the destination, both files are kept [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
@@ -30,6 +33,20 @@ Fix Bugs:
 - Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 - The resource proxy now blocks requests to private IPv4 addresses even when they are written as IPv4-mapped IPv6 addresses [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+## 2026.12.24
+
+Add Features:
+
+- You can now set a default model in [AI Settings](../config/ai). Image tagging can use the default or a separate model that supports image input
+
+Optimization:
+
+- Provider cards show the protocol, API domain and number of models. Click a card to edit the provider and its models
+
+Fix Bugs:
+
+- Fixed the alignment of the count badge in grouped notifications
 
 ## 2026.12.23
 

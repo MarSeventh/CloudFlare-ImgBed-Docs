@@ -22,7 +22,7 @@ Deployment options:
 
 ## General Settings
 
-Turn on **Enable AI** and click **+** next to **Provider**. To change a provider’s settings or models, select it from the list and click the edit icon.
+Turn on **Enable AI** and click **Add provider** under **Providers**. Click a provider card to edit its settings and models. Use the switch in the top right corner of the card to enable or disable the provider.
 
 ### Providers
 
@@ -40,7 +40,11 @@ In the provider dialog, click the download icon next to **Models** to fetch the 
 
 Edit model IDs directly in the model list. Once a provider has four or more models, you can search by model ID above the list. Image tagging requires image input. Check the provider’s documentation before enabling **Supports images** for a model. **Test connection** sends a text request only.
 
-Click **Save** in the dialog to save the provider and its models. When setting up image tagging for the first time, select a model under **Image Tag Recognition** and click **Save** on the settings page to enable tagging.
+Click **Save** in the dialog to save the provider and its models.
+
+### Default model
+
+Choose a model from an enabled provider and click **Save** on the settings page. Changing the default model affects only features set to **Use default**. Features with their own model selection keep using that model.
 
 ### Advanced settings
 
@@ -57,7 +61,7 @@ These settings apply to all models across providers.
 ## Image Tag Recognition
 
 - **Enable tagging**: Turn this on along with **Enable AI** to use image tagging.
-- **AI model**: Choose a model that supports image input from an enabled provider. Click the field and type a provider name or model ID to search.
+- **AI model**: Select **Use default** or choose a specific model. If the default model does not support images, select one that does. Search by provider name or model ID.
 - **Tag on upload**: Off by default. After a web or API upload succeeds, ImgBed sends the original image to the selected model in the background and adds the generated tags to the existing ones. Uploads finish without waiting for tagging. If recognition fails or returns no tags, existing tags stay unchanged.
 - **Tag language**: Simplified Chinese or English; defaults to Simplified Chinese.
 - **Tag limit**: Maximum number of tags to generate per image. Default `6`, range `1–10`.

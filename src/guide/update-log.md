@@ -4,6 +4,7 @@
 
 Add Features:
 
+- [智能设置](../config/ai)新增默认模型。「图片标签识别」可跟随默认模型，也可单独指定支持图片输入的模型
 - [智能设置](../config/ai)新增 OpenAI Responses 和 Anthropic Messages 协议，支持从供应商拉取模型列表，搜索并批量添加模型
 - 图床已更新到 `2.7.10`。网页设置新增前端资源 CDN，可加速上传页和管理后台的加载。CDN 加载失败时会自动从本站重试，上传的文件和外链不受影响 [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
 - 安全设置新增[上传 IP 管理](../config/security#upload-ip)。关闭“记录上传 IP”后，新上传的文件不再保存 IP 和归属地，已有记录和 IP 封禁不受影响 [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
@@ -11,6 +12,7 @@ Add Features:
 
 Optimization:
 
+- 供应商改为卡片展示，可直接查看调用协议、API 域名和模型数量，点击卡片即可编辑供应商和模型
 - 模型统一在供应商中管理，可直接编辑模型 ID，在弹窗中保存供应商和模型。最多可配置 16 个供应商，共计 256 个模型
 - 在「图片标签识别」中可按供应商名称或模型 ID 搜索模型。最大输出 Token 和结构化输出可在「高级设置」中统一调整
 - 全站提示统一显示在页面顶部，重复提示会自动合并。复制文件夹内的链接、批量下载或上传大文件时，可以一边查看进度，一边继续操作
@@ -20,6 +22,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复重复提示合并后，次数标记与提示文字不对齐的问题
 - 修复 Fork 仓库自动同步上游时，因误报文件冲突而同步失败的问题 [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - 修复同时上传多个大文件时，合并完一个文件后其他文件的进度提示也会消失的问题
 - 修复移动或删除多层文件夹时遗漏文件、部分操作失败仍提示成功的问题。移动时遇到同名文件会保留原文件和目标文件 [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
@@ -30,6 +33,20 @@ Fix Bugs:
 - 删除 Discord 渠道的分片文件时，会一并删除存储各分片的消息。手动删除和到期清理均生效 [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - 使用 Docker 部署时，资源代理会拒绝访问解析到内网地址的域名，重定向时也会检查目标地址 [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 - 使用 IPv4 映射 IPv6 地址时，资源代理现在也会按对应的 IPv4 地址拦截内网请求 [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+## 2026.12.24
+
+Add Features:
+
+- [智能设置](../config/ai)新增默认模型。「图片标签识别」可跟随默认模型，也可单独指定支持图片输入的模型
+
+Optimization:
+
+- 供应商改为卡片展示，可直接查看调用协议、API 域名和模型数量，点击卡片即可编辑供应商和模型
+
+Fix Bugs:
+
+- 修复重复提示合并后，次数标记与提示文字不对齐的问题
 
 ## 2026.12.23
 
