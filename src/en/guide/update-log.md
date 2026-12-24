@@ -4,7 +4,9 @@
 
 Add Features:
 
-- You can now set a default model in [AI Settings](../config/ai). Image tagging can use the default or a separate model that supports image input
+- Enable image descriptions and text recognition in [AI Settings](../config/ai). Generate descriptions on upload or in File Details, where you can also extract text
+- In File Management, choose the title or image description as alt text when copying Markdown and HTML links. The title is the default
+- Set a default model in AI Settings or choose a separate model for each feature
 - [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
 - CloudFlare ImgBed has been updated to `2.7.10`. Enable the frontend asset CDN in Page Settings to speed up the upload page and admin panel. If a resource fails to load from the CDN, the browser retries it from your site. Uploaded files and their links are unaffected [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
 - In Security Settings, open [Upload IP Management](../config/security#upload-ip) and turn off **Record Upload IP** to stop saving IP addresses and locations for new uploads. Existing records and IP blocks are unaffected [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
@@ -12,9 +14,10 @@ Add Features:
 
 Optimization:
 
+- Use the new toolbox in File Details to manage tags, rename files, and update access lists
 - Provider cards show the protocol, API domain and number of models. Click a card to edit the provider and its models
 - Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
-- Search by provider name or model ID under **Image Tag Recognition**. Set the output token limit and structured output mode for all models under **Advanced settings**
+- Search by provider name or model ID when choosing a model. Set the output token limit and structured output mode for all models under **Advanced settings**
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
 - After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
 - When adding or editing an upload channel, the form now explains which characters are allowed in a channel name and keeps your changes if saving fails [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
@@ -38,10 +41,13 @@ Fix Bugs:
 
 Add Features:
 
-- You can now set a default model in [AI Settings](../config/ai). Image tagging can use the default or a separate model that supports image input
+- Enable image descriptions and text recognition in [AI Settings](../config/ai). Generate descriptions on upload or in File Details, where you can also extract text
+- In File Management, choose the title or image description as alt text when copying Markdown and HTML links. The title is the default
+- Set a default model in AI Settings or choose a separate model for each feature
 
 Optimization:
 
+- Use the new toolbox in File Details to manage tags, rename files, and update access lists
 - Provider cards show the protocol, API domain and number of models. Click a card to edit the provider and its models
 
 Fix Bugs:

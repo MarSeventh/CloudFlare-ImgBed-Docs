@@ -60,6 +60,6 @@ features:
   
   - icon: 🤖
     title: AI 能力
-    details: 统一管理供应商、模型和 Prompt，支持单张及批量图片标签识别，选择建议标签后保存
+    details: 支持自定义模型和提示词，可在上传后自动打标、生成描述，也可在文件详情中提取文字
     link: /config/ai
 ---

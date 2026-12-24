@@ -37,15 +37,17 @@ Exact limits and costs depend on the current policies of the selected provider a
 - **Batch Operations**: Copy, download, move, tag, allowlist/blocklist, and concurrently delete files
 - **Search and Filters**: Find files by name, directory, tag, channel, file type, access status, and more
 - **Tag Management**: Edit and batch-apply tags with autocomplete
-- **Detailed Information**: View file size, upload time, source IP, etc.
+- **File Details**: View file size, upload time, and source IP. Use the toolbox to manage tags, rename files, generate descriptions, or extract text
 - **Multiple Views**: Card and list views with rubber-band selection
 
 ### Diverse Copy Options
 
 - **Original Link**: Direct file access link
-- **Markdown**: `![](image link)` format
-- **HTML**: `<img src="image link">` format
+- **Markdown**: `![alt text](image URL)` format
+- **HTML**: `<img src="image URL" alt="alt text">` format
 - **BBCode**: `[img]image link[/img]` format
+
+In **File Management → Link Format**, choose the title (file name) or image description as alt text for Markdown and HTML links. The title is the default.
 
 ### Smart Features
 
@@ -56,10 +58,12 @@ Exact limits and costs depend on the current policies of the selected provider a
 
 ### AI Capabilities
 
-- **Unified AI Settings**: Configure OpenAI compatible (chat) providers, models, image input support, and structured output modes in one place
-- **Image Tag Recognition**: Manually generate suggested tags for single or multiple images in the admin dashboard, select tags to save, and preserve existing tags
-- **Prompt Management**: Customize the image tag recognition prompt, tag language, maximum tags per image, and preferred vocabulary
-- **Key Protection**: Enter provider API Keys in the interface; keys are encrypted before storage using the deployment environment's `AI_CONFIG_SECRET`
+- **Image Tag Recognition**: Generate suggestions for one or more images and add selected tags to existing ones
+- **Image Descriptions**: Generate a short description and edit it before saving
+- **Text Recognition**: Extract and copy text from images
+- **Automatic Processing**: Enable tagging and description generation independently on upload
+- **Models and Prompts**: Choose a model and prompt for each feature. Supported protocols include OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages
+- **Key Protection**: ImgBed encrypts provider API keys with `AI_CONFIG_SECRET` before storage
 
 ### File Reading and Image Processing
 
@@ -128,7 +132,7 @@ Exact limits and costs depend on the current policies of the selected provider a
 - **Concurrent Batch Deletion**: Delete multiple files in one request with per-item results
 - **File Movement**: Supports moving files between directories with visual directory tree picker
 - **Tag Management**: Add and manage tags for files with autocomplete
-- **Metadata Editing**: Supports editing file name, file type, and renaming File ID
+- **Metadata Editing**: Edit file names, file types, and image descriptions, or rename file IDs
 - **Backup & Restore**: Supports batch backup and restore of file data
 - **Index Rebuild**: Supports batch index rebuild to avoid CPU time limits
 - **Public Browsing**: Expose selected directories for visitor browsing
@@ -147,7 +151,7 @@ Exact limits and costs depend on the current policies of the selected provider a
 
 ### System Settings
 
-- **[AI Settings](/en/config/ai)** — Manage providers, models, prompts and image tagging.
+- **[AI Settings](/en/config/ai)** — Manage providers, set a default model, and enable image tagging, descriptions, and text recognition
 - **Channel Management**: Multi-storage channel configuration and switching
 - **Load Balancing**: Multi-channel load balancing settings
 - **Cache Management**: Automatic CDN cache cleanup

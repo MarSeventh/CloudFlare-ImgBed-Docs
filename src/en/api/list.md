@@ -140,6 +140,8 @@ Returns: whitelist + images + Telegram channel + normal access status files
 
 ### Regular List Response
 
+If an image has a saved description, it appears in `metadata.Description`.
+
 ```json
 {
   "files": [
@@ -147,6 +149,7 @@ Returns: whitelist + images + Telegram channel + normal access status files
       "name": "example/image.jpg",
       "metadata": {
         "Channel": "telegram",
+        "Description": "An orange cat lying on a windowsill",
         "TimeStamp": "1754020094217",
         "File-Mime": "image/jpeg",
         "File-Size": "1024000"

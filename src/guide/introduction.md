@@ -61,6 +61,7 @@ CloudFlare ImgBed 是一个支持 Docker 与 Serverless 部署的开源图床和
 
 - 🎨 响应式管理与上传界面，支持深色模式、中英文切换和自定义背景
 - 📁 目录、标签、筛选、批量操作及递归文件夹上传
+- 🤖 支持接入多种 AI 模型，实现图片自动打标、描述生成和文字识别
 - 🗄️ 接入 Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 等存储后端
 - ⚡ 多渠道负载均衡、容量限制、失败切换和大文件分块上传
 - 🌐 完整的上传、读取、删除、列出、随机图和 Token 管理 API，以及 WebDAV 服务

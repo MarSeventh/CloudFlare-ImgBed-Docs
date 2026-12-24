@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # AI Settings
 
-Go to **System Settings → AI Settings** to connect a model provider and set up image tagging.
+Go to **System Settings → AI Settings** to connect a model provider and configure image tagging, descriptions, and text recognition.
 
 ## Configure the Encryption Secret {#ai-secret}
 
@@ -22,7 +22,7 @@ Deployment options:
 
 ## General Settings
 
-Turn on **Enable AI** and click **Add provider** under **Providers**. Click a provider card to edit its settings and models. Use the switch in the top right corner of the card to enable or disable the provider.
+Enable AI and add a provider under **Providers**. Click a provider card to edit its settings and models. Use the switch in the top right corner of the card to enable or disable the provider.
 
 ### Providers
 
@@ -30,7 +30,7 @@ Turn on **Enable AI** and click **Add provider** under **Providers**. Click a pr
 - **Protocol** must match the provider’s API. Choose OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages.
 - **Base URL** is the API base address, such as `https://api.example.com/v1`. ImgBed appends `/chat/completions`, `/responses`, or `/messages` according to the protocol. By default, the address must be a public HTTPS URL.
 - **API Key** is the key issued by your provider. Leave it blank when editing to keep the saved key. If you change the domain, URL scheme, or port, confirm whether to use the saved key at the new address.
-- **Enable provider** makes its models available for tagging and connection tests.
+- **Enable provider** makes its models available for image analysis and connection tests.
 
 You can configure up to 16 providers. Removing a provider also removes its model configurations.
 
@@ -38,12 +38,12 @@ You can configure up to 16 providers. Removing a provider also removes its model
 
 Fetch a provider’s model list to add several models at once, or enter model IDs manually. You can add up to 256 models across all providers.
 
-- **Vision**: Enable this for models that accept images to make them available for image tagging.
+- **Vision**: Enable this for models that accept images to make them available for image analysis.
 - **Test connection**: Sends a text request only and cannot verify image support.
 
 ### Default model
 
-Choose a model from an enabled provider and click **Save** on the settings page. Changing the default model affects only features set to **Use default**. Features with their own model selection keep using that model.
+Each feature can use the default model or a model you select separately. If the default model does not accept images, choose a vision model for each image feature.
 
 ### Advanced settings
 
@@ -54,15 +54,15 @@ These settings apply to all models across providers.
 | Maximum output tokens | Limits the length of each response | `8192`, range `64–8192` |
 | Structured output | The prompt asks the model to return JSON. Choose **Native JSON** if both the provider and model support it | Use prompt |
 | Provider timeout (ms) | Maximum wait for a single model call | `20000`, range `1000–20000` |
-| Maximum images per batch | Maximum images per recognition request; the frontend splits larger selections into batches | `3`, range `1–3` |
+| Maximum images per batch | Maximum images per request when tagging multiple files | `3`, range `1–3` |
 | Concurrent model calls | Simultaneous model calls within each recognition request | `2`, range `1–2` |
 
 ## Image Tag Recognition
 
-- **Enable tagging**: Turn this on along with **Enable AI** to use image tagging.
-- **AI model**: Select **Use default** or choose a specific model. If the default model does not support images, select one that does. Search by provider name or model ID.
-- **Tag on upload**: Off by default. After a web or API upload succeeds, ImgBed sends the original image to the selected model in the background and adds the generated tags to the existing ones. Uploads finish without waiting for tagging. If recognition fails or returns no tags, existing tags stay unchanged.
-- **Tag language**: Simplified Chinese or English; defaults to Simplified Chinese.
+Enable tagging to generate suggested tags for one or more images in **File Management**. Select the tags you want to save.
+
+- **Tag on upload**: Automatically add tags after upload and keep existing tags. Off by default.
+- **Tag language**: Choose Simplified Chinese (default) or English.
 - **Tag limit**: Maximum number of tags to generate per image. Default `6`, range `1–10`.
 - **Preferred tags**: Separate with English commas `,`, Chinese commas `，`, or newlines, up to 100 tags. The model considers relevant vocabulary but is not guaranteed to use it every time.
 
@@ -76,10 +76,23 @@ Expand **Tagging prompt** to customize the tagging instructions. Click the reset
 | `{maxTags}` | Maximum tags per image |
 | `{preferredTags}` | Preferred tag vocabulary |
 
-::: tip Image and runtime limits
-JPEG, PNG, WebP, AVIF, and GIF are supported, with an original-file limit of 20 MiB. SVG and non-image files are unsupported. Manual recognition uses a browser-generated preview, taking the first decoded frame for GIF. Automatic recognition sends the original image, so format and animation support depend on the model provider.
+## Image Description
 
-Automatic tagging supports ordinary, chunked and direct uploads through R2, S3, Telegram, Discord, HuggingFace and WebDAV, without requiring public image links. The External channel and files over the size limit are excluded from automatic recognition.
+Enable descriptions and select **Generate description** in **File Details → Toolbox**. You can edit the result before saving.
 
-Each recognition request has a processing deadline of at most 25 seconds. Automatic recognition shares this deadline between reading the original and calling the model. Manual recognition allows at most 3 images per batch and 2 concurrent calls; these batch limits do not cap site-wide automatic tagging concurrency. Background tasks remain subject to the deployment platform's CPU, memory and task duration limits, and completion also depends on model latency.
-:::
+- **On upload**: Generate descriptions after upload without replacing existing ones. Off by default.
+- **Language**: Choose Simplified Chinese or English. Use `{language}` in a custom prompt to refer to the selected language.
+- **Character limit**: Defaults to 50 characters. Choose a limit from 10 to 120. With KV, the description and all other file metadata must fit within 1 KB.
+
+Select **Description** under **File Management → Link Format → Alt Text Preference** to use image descriptions as alt text in Markdown and HTML links. Images without a description still use the file name.
+
+## Text Recognition
+
+Enable text recognition and select **Extract text** in **File Details → Toolbox**. ImgBed does not save the result, so copy it before closing the dialog.
+
+## Image and Runtime Limits
+
+- JPEG, PNG, WebP, AVIF, and GIF images up to 20 MiB are supported. Manual recognition sends a browser-generated preview to the selected model, using the first frame for GIFs.
+- If you enable automatic tagging or descriptions, ImgBed sends the original image to the selected model after upload. Recognition failures do not affect uploads.
+- Automatic recognition supports ordinary, chunked, and direct uploads through R2, S3, Telegram, Discord, HuggingFace, and WebDAV. External links are excluded.
+- Each request has a 25-second time limit, including the time spent reading the original image for automatic recognition. Batch tagging concurrency does not limit the number of background tasks across the site.

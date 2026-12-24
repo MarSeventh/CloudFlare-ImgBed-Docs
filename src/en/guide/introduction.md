@@ -62,6 +62,7 @@ CloudFlare ImgBed is an open-source image and file hosting solution for Docker a
 
 - 🎨 Responsive upload and management interfaces with dark mode, bilingual UI, and custom backgrounds
 - 📁 Directories, tags, filters, batch operations, and recursive folder uploads
+- 🤖 Connect AI models to tag images, generate descriptions, and extract text
 - 🗄️ Telegram, R2, S3, Discord, Hugging Face, and WebDAV storage backends
 - ⚡ Multi-channel load balancing, capacity limits, failover, and chunked large-file uploads
 - 🌐 Upload, Read, Delete, List, Random Image, and Token Management APIs, plus WebDAV

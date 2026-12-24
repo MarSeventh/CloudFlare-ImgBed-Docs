@@ -60,7 +60,7 @@ features:
   
   - icon: 🤖
     title: AI Capabilities
-    details: Manage providers, models, and prompts in one place; recognize tags for single or multiple images, then select suggestions to save
+    details: Choose models and prompts to tag and describe images on upload or extract text in File Details
     link: /en/config/ai
 ---
 

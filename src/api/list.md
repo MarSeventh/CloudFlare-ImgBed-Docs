@@ -140,6 +140,8 @@
 
 ### 普通列表响应
 
+图片有描述时，响应中包含 `metadata.Description`。
+
 ```json
 {
   "files": [
@@ -147,6 +149,7 @@
       "name": "example/image.jpg",
       "metadata": {
         "Channel": "telegram",
+        "Description": "一只橘猫趴在窗台上",
         "TimeStamp": "1754020094217",
         "File-Mime": "image/jpeg",
         "File-Size": "1024000"
