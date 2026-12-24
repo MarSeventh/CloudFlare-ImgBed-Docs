@@ -92,7 +92,7 @@ Enable text recognition and select **Extract text** in **File Details → Toolbo
 
 ## Image and Runtime Limits
 
-- JPEG, PNG, WebP, AVIF, and GIF images up to 20 MiB are supported. Manual recognition sends a browser-generated preview to the selected model, using the first frame for GIFs.
-- If you enable automatic tagging or descriptions, ImgBed sends the original image to the selected model after upload. Recognition failures do not affect uploads.
-- Automatic recognition supports ordinary, chunked, and direct uploads through R2, S3, Telegram, Discord, HuggingFace, and WebDAV. External links are excluded.
-- Each request has a 25-second time limit, including the time spent reading the original image for automatic recognition.
+- Supported formats are JPEG, PNG, WebP, AVIF, and GIF. The original image must not exceed 20 MiB.
+- Manual recognition sends a preview to the model, using only the first frame of a GIF. Automatic recognition sends the original image.
+- Automatic recognition supports all storage channels except external links.
+- Each recognition request has a 25-second limit. For automatic recognition, this includes reading the original image.
