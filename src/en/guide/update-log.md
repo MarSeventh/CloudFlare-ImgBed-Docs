@@ -4,6 +4,7 @@
 
 Add Features:
 
+- Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
 - Enable image descriptions and text recognition in [AI Settings](../config/ai). Generate descriptions on upload or in File Details, where you can also extract text
 - In File Management, choose the title or image description as alt text when copying Markdown and HTML links. The title is the default
 - Set a default model in AI Settings or choose a separate model for each feature
@@ -14,6 +15,9 @@ Add Features:
 
 Optimization:
 
+- Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the bottom navigation bar to switch sections
+- You can now scroll through long lists of upload formats without scrolling the page
+- The count on grouped notifications is easier to read in dark mode
 - Use the new toolbox in File Details to manage tags, rename files, and update access lists
 - Provider cards show the protocol, API domain and number of models. Click a card to edit the provider and its models
 - Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
@@ -36,6 +40,18 @@ Fix Bugs:
 - Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
 - On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
 - The resource proxy now blocks requests to private IPv4 addresses even when they are written as IPv4-mapped IPv6 addresses [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+## 2026.12.25
+
+Add Features:
+
+- Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
+
+Optimization:
+
+- Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the bottom navigation bar to switch sections
+- You can now scroll through long lists of upload formats without scrolling the page
+- The count on grouped notifications is easier to read in dark mode
 
 ## 2026.12.24
 
