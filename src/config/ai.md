@@ -28,7 +28,7 @@ outline: [2, 3]
 最多可配置 16 个供应商，共计 256 个模型。
 
 - **调用协议**：按供应商要求选择 OpenAI Chat Completions、OpenAI Responses 或 Anthropic Messages。
-- **Base URL**：API 基础地址，例如 `https://api.example.com/v1`。默认要求公网 HTTPS 地址，图床会自动补全接口路径。
+- **Base URL**：填写 API 基础地址，例如 `https://api.example.com/v1`，图床会自动补全接口路径。HTTP 仅建议在可信内网中使用。
 - **API Key**：供应商提供的密钥。编辑时留空可保留原密钥，更换域名、协议或端口后需确认是否沿用。
 - **模型 ID**：可从供应商拉取模型列表，也可手动填写。
 - **图片输入**：图片识别仅可使用已启用供应商中支持图片输入的模型。测试连接只验证文本请求。

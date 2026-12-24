@@ -28,7 +28,7 @@ Store a backup separately from the database. If you change or lose the secret, I
 You can configure up to 16 providers and 256 models in total.
 
 - **Protocol**: Choose OpenAI Chat Completions, OpenAI Responses, or Anthropic Messages to match the provider’s API.
-- **Base URL**: The API base address, such as `https://api.example.com/v1`. ImgBed requires a public HTTPS URL by default and appends the endpoint path automatically.
+- **Base URL**: Enter the API base address, such as `https://api.example.com/v1`. ImgBed appends the endpoint path automatically. Use HTTP only on trusted private networks.
 - **API Key**: The key issued by the provider. Leave blank to keep the saved key. Reusing it after a change to the domain, URL scheme, or port requires confirmation.
 - **Model ID**: Fetch the provider’s model list or enter IDs manually.
 - **Vision**: Image analysis requires a model with image input enabled from an active provider. Connection tests use text only.
