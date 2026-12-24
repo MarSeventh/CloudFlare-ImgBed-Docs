@@ -36,11 +36,10 @@ You can configure up to 16 providers. Removing a provider also removes its model
 
 ### Models
 
-In the provider dialog, click the download icon next to **Models** to fetch the list, then search and select the models to add. You can also click **+** to enter a model ID manually. You can add up to 256 models across all providers.
+Fetch a provider’s model list to add several models at once, or enter model IDs manually. You can add up to 256 models across all providers.
 
-Edit model IDs directly in the model list. Once a provider has four or more models, you can search by model ID above the list. Image tagging requires image input. Check the provider’s documentation before enabling **Supports images** for a model. **Test connection** sends a text request only.
-
-Click **Save** in the dialog to save the provider and its models.
+- **Vision**: Enable this for models that accept images to make them available for image tagging.
+- **Test connection**: Sends a text request only and cannot verify image support.
 
 ### Default model
 
