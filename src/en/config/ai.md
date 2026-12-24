@@ -47,15 +47,15 @@ Each feature can use the default model or a model you select separately. If the 
 
 ### Advanced settings
 
-These settings apply to all models across providers.
+All AI features share these settings.
 
 | Setting | Description | Default / Range |
 |---------|-------------|-----------------|
 | Maximum output tokens | Limits the length of each response | `8192`, range `64–8192` |
 | Structured output | The prompt asks the model to return JSON. Choose **Native JSON** if both the provider and model support it | Use prompt |
 | Provider timeout (ms) | Maximum wait for a single model call | `20000`, range `1000–20000` |
-| Maximum images per batch | Maximum images per request when tagging multiple files | `3`, range `1–3` |
-| Concurrent model calls | Simultaneous model calls within each recognition request | `2`, range `1–2` |
+| Maximum images per batch | Maximum number of images the frontend sends to the server in one request | `3`, range `1–3` |
+| Concurrent model calls | Maximum number of model requests the server can make at once within a batch | `2`, range `1–2` |
 
 ## Image Tag Recognition
 
@@ -95,4 +95,4 @@ Enable text recognition and select **Extract text** in **File Details → Toolbo
 - JPEG, PNG, WebP, AVIF, and GIF images up to 20 MiB are supported. Manual recognition sends a browser-generated preview to the selected model, using the first frame for GIFs.
 - If you enable automatic tagging or descriptions, ImgBed sends the original image to the selected model after upload. Recognition failures do not affect uploads.
 - Automatic recognition supports ordinary, chunked, and direct uploads through R2, S3, Telegram, Discord, HuggingFace, and WebDAV. External links are excluded.
-- Each request has a 25-second time limit, including the time spent reading the original image for automatic recognition. Batch tagging concurrency does not limit the number of background tasks across the site.
+- Each request has a 25-second time limit, including the time spent reading the original image for automatic recognition.
