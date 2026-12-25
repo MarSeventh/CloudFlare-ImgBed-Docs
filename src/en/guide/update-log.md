@@ -15,9 +15,10 @@ Add Features:
 
 Optimization:
 
-- Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the bottom navigation bar to switch sections
+- Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
+- Forms in System Settings stay in place as values load, reducing layout shifts
 - You can now scroll through long lists of upload formats without scrolling the page
-- The count on grouped notifications is easier to read in dark mode
+- Notifications take up less space, and the count on grouped notifications is easier to read in dark mode
 - Use the new toolbox in File Details to manage tags, rename files, and update access lists
 - Provider cards show the protocol, API domain and number of models. Click a card to edit the provider and its models
 - Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
@@ -49,9 +50,10 @@ Add Features:
 
 Optimization:
 
-- Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the bottom navigation bar to switch sections
+- Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
+- Forms in System Settings stay in place as values load, reducing layout shifts
 - You can now scroll through long lists of upload formats without scrolling the page
-- The count on grouped notifications is easier to read in dark mode
+- Notifications take up less space, and the count on grouped notifications is easier to read in dark mode
 
 ## 2026.12.24
 
