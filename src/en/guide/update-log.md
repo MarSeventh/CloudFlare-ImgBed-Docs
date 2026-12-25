@@ -13,6 +13,7 @@ Add Features:
 
 Optimization:
 
+- Adjusted text size and spacing on mobile login forms and aligned the footers on the login and upload pages
 - D1 and SQLite now read file records directly. Lists and statistics reflect uploads, moves and deletions without an index rebuild
 - KV skips unrelated index chunks when filtering by folder. The current index stays available until the new one is ready
 - Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
@@ -24,6 +25,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
 - Fixed the file count sometimes showing zero when the KV index was temporarily unavailable and incorrect totals after moving or deleting files during a rebuild
 - Fixed files uploaded at the same time being skipped or repeated across pages after editing tags or descriptions
 - Fixed missing results for folder names or search terms containing `+`, `#`, `&` or `%`
@@ -34,6 +36,16 @@ Fix Bugs:
 - Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 
 Upgrade note: After updating an existing D1 deployment, run the [database migration](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/migrations/v2.8.0_use_native_file_indexes.sql) to update file indexes and remove old index data. Node / Docker migrates SQLite automatically at startup. KV requires no action.
+
+## 2026.12.26
+
+Optimization:
+
+- Adjusted text size and spacing on mobile login forms and aligned the footers on the login and upload pages
+
+Fix Bugs:
+
+- Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
 
 ## 2026.12.25
 
