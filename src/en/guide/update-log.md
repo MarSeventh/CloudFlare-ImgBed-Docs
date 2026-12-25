@@ -16,7 +16,8 @@ Add Features:
 Optimization:
 
 - Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
-- Forms in System Settings stay in place as values load, reducing layout shifts
+- System Settings reserves space for forms, cards, and charts as they load, reducing layout shifts and repeated animations
+- In File Management, click or tap the blank area outside an image to close the preview
 - You can now scroll through long lists of upload formats without scrolling the page
 - Notifications take up less space, and the count on grouped notifications is easier to read in dark mode
 - Use the new toolbox in File Details to manage tags, rename files, and update access lists
@@ -30,6 +31,8 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed an issue on mobile where pressing and holding an image to view details could open the system menu or trigger a preview on release
+- Fixed the announcement editor appearing too short on some phones
 - Fixed the alignment of the count badge in grouped notifications
 - Fixed an issue where false merge conflicts could prevent forks from syncing automatically with the upstream repository [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
@@ -51,9 +54,15 @@ Add Features:
 Optimization:
 
 - Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
-- Forms in System Settings stay in place as values load, reducing layout shifts
+- System Settings reserves space for forms, cards, and charts as they load, reducing layout shifts and repeated animations
+- In File Management, click or tap the blank area outside an image to close the preview
 - You can now scroll through long lists of upload formats without scrolling the page
 - Notifications take up less space, and the count on grouped notifications is easier to read in dark mode
+
+Fix Bugs:
+
+- Fixed an issue on mobile where pressing and holding an image to view details could open the system menu or trigger a preview on release
+- Fixed the announcement editor appearing too short on some phones
 
 ## 2026.12.24
 
