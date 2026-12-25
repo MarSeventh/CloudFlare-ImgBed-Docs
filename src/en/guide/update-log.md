@@ -4,65 +4,63 @@
 
 Add Features:
 
+- CloudFlare ImgBed has been updated to `2.8.0`. In fullscreen preview, use the arrow keys and mouse wheel to switch images and zoom, or swipe and pinch on mobile. You can rotate images and click or tap outside the image to close the preview
 - Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
 - Enable image descriptions and text recognition in [AI Settings](../config/ai). Generate descriptions on upload or in File Details, where you can also extract text
 - In File Management, choose the title or image description as alt text when copying Markdown and HTML links. The title is the default
 - Set a default model in AI Settings or choose a separate model for each feature
 - [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
-- CloudFlare ImgBed has been updated to `2.7.10`. Enable the frontend asset CDN in Page Settings to speed up the upload page and admin panel. If a resource fails to load from the CDN, the browser retries it from your site. Uploaded files and their links are unaffected [#812](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/812)
-- In Security Settings, open [Upload IP Management](../config/security#upload-ip) and turn off **Record Upload IP** to stop saving IP addresses and locations for new uploads. Existing records and IP blocks are unaffected [#813](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/813)
-- The new [Move API](../api/move) moves multiple files or an entire folder. You can move or [delete](../api/delete) large folders in batches
 
 Optimization:
 
+- D1 and SQLite now read file records directly. Lists and statistics reflect uploads, moves and deletions without an index rebuild
+- KV skips unrelated index chunks when filtering by folder. The current index stays available until the new one is ready
 - Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
 - System Settings reserves space for forms, cards, and charts as they load, reducing layout shifts and repeated animations
-- In File Management, click or tap the blank area outside an image to close the preview
-- You can now scroll through long lists of upload formats without scrolling the page
-- Notifications take up less space, and the count on grouped notifications is easier to read in dark mode
 - Use the new toolbox in File Details to manage tags, rename files, and update access lists
-- Provider cards show the protocol, API domain and number of models. Click a card to edit the provider and its models
-- Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
 - Search by provider name or model ID when choosing a model. Set the output token limit and structured output mode for all models under **Advanced settings**
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
 - After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
-- When adding or editing an upload channel, the form now explains which characters are allowed in a channel name and keeps your changes if saving fails [#819](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/819)
-- The admin panel distinguishes expired sessions from rate limits and temporary service outages. Rate limits no longer prompt you to sign in again
 
 Fix Bugs:
 
+- Fixed the file count sometimes showing zero when the KV index was temporarily unavailable and incorrect totals after moving or deleting files during a rebuild
+- Fixed files uploaded at the same time being skipped or repeated across pages after editing tags or descriptions
+- Fixed missing results for folder names or search terms containing `+`, `#`, `&` or `%`
+- Fixed storage usage being combined across different channel types that share a name
 - Fixed an issue on mobile where pressing and holding an image to view details could open the system menu or trigger a preview on release
 - Fixed the announcement editor appearing too short on some phones
-- Fixed the alignment of the count badge in grouped notifications
 - Fixed an issue where false merge conflicts could prevent forks from syncing automatically with the upstream repository [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
 - Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
-- Fixed files being skipped in nested folders and partial moves or deletions being reported as successful. If a file with the same name already exists at the destination, both files are kept [#818](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/818)
-- Fixed the file count sometimes showing zero on the first request while the index was updating
-- Fixed intermittent HTTP 500 errors when seeking in videos or resuming downloads from S3-compatible storage such as Backblaze B2 [#817](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/817)
-- Fixed API token permission checks. Rebuilding the index and clearing pending changes require management permission. File deletion can no longer remove system settings
-- WebDAV clients running in a browser can now check whether a file exists during sync. On D1, clients can also move files with long paths [#802](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/802)
-- Deleting a file stored in chunks on Discord now removes the messages holding its parts, both for manual deletion and expiry cleanup [#810](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/810)
-- On Docker, the resource proxy now rejects domains that resolve to private network addresses, including redirect destinations [#784](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/784)
-- The resource proxy now blocks requests to private IPv4 addresses even when they are written as IPv4-mapped IPv6 addresses [#746](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/746)
+
+Upgrade note: After updating an existing D1 deployment, run the [database migration](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/migrations/v2.8.0_use_native_file_indexes.sql) to update file indexes and remove old index data. Node / Docker migrates SQLite automatically at startup. KV requires no action.
 
 ## 2026.12.25
 
 Add Features:
 
+- CloudFlare ImgBed has been updated to `2.8.0`. In fullscreen preview, use the arrow keys and mouse wheel to switch images and zoom, or swipe and pinch on mobile. You can rotate images and click or tap outside the image to close the preview
 - Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
 
 Optimization:
 
+- D1 and SQLite now read file records directly. Lists and statistics reflect uploads, moves and deletions without an index rebuild
+- KV skips unrelated index chunks when filtering by folder. The current index stays available until the new one is ready
 - Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
 - System Settings reserves space for forms, cards, and charts as they load, reducing layout shifts and repeated animations
-- In File Management, click or tap the blank area outside an image to close the preview
 - You can now scroll through long lists of upload formats without scrolling the page
 - Notifications take up less space, and the count on grouped notifications is easier to read in dark mode
 
 Fix Bugs:
 
+- Fixed the file count sometimes showing zero when the KV index was temporarily unavailable and incorrect totals after moving or deleting files during a rebuild
+- Fixed files uploaded at the same time being skipped or repeated across pages after editing tags or descriptions
+- Fixed missing results for folder names or search terms containing `+`, `#`, `&` or `%`
+- Fixed storage usage being combined across different channel types that share a name
 - Fixed an issue on mobile where pressing and holding an image to view details could open the system menu or trigger a preview on release
 - Fixed the announcement editor appearing too short on some phones
+
+Upgrade note: After updating an existing D1 deployment, run the [database migration](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/migrations/v2.8.0_use_native_file_indexes.sql) to update file indexes and remove old index data. Node / Docker migrates SQLite automatically at startup. KV requires no action.
 
 ## 2026.12.24
 

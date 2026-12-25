@@ -134,7 +134,7 @@ In **File Management → Link Format**, choose the title (file name) or image de
 - **Tag Management**: Add and manage tags for files with autocomplete
 - **Metadata Editing**: Edit file names, file types, and image descriptions, or rename file IDs
 - **Backup & Restore**: Supports batch backup and restore of file data
-- **Index Rebuild**: Supports batch index rebuild to avoid CPU time limits
+- **File indexing**: KV supports rebuilding the index in batches. D1 and SQLite query file records directly.
 - **Public Browsing**: Expose selected directories for visitor browsing
 
 ### User Management

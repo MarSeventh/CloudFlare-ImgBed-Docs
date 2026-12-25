@@ -128,6 +128,8 @@ Returns: whitelist + images + Telegram channel + normal access status files
 
 ### Special Operations
 
+All databases support `info`. The other index operations apply only to KV. D1 and SQLite query file records directly.
+
 | `action` | Purpose | Required permission |
 | --- | --- | --- |
 | `info` | View index status and file statistics | `list` |
