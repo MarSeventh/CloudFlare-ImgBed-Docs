@@ -119,7 +119,7 @@ Hugging Face supports **Storage Buckets** and **Dataset** repositories. Select t
 
 For **Storage Buckets**, choose **Generate S3 credentials** in the token menu and save the Access Key ID and Secret Access Key because the secret is shown only once. Enable Quota Limit to pause uploads at the configured threshold.
 
-For **Dataset**, large files upload through LFS. **Current file total** in Channel Details shows the total size of files currently on the `main` branch by path.
+For **Dataset**, large files upload through LFS. **File total** in Channel Details shows the total size of files currently on the `main` branch by path.
 
 ::: warning Clear history
 Previous versions can still take up space after deletion. **Clear history** in Channel Details keeps the current files and removes the history on `main`. Other branches may still use storage, and usage statistics update with a delay.

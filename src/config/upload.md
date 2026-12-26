@@ -119,7 +119,7 @@ Hugging Face 支持 **Storage Bucket** 和 **Dataset** 两种存储类型。添�
 
 **Storage Bucket** 还需要在 Token 菜单选择 **Generate S3 credentials**，保存只显示一次的 Access Key ID 和 Secret Access Key。启用容量限制后，达到阈值会暂停上传。
 
-**Dataset** 使用 LFS 直传大文件。渠道详情中的 **当前文件总大小**统计 `main` 分支当前路径下的文件总大小。
+**Dataset** 使用 LFS 直传大文件。渠道详情中的 **文件总大小**统计 `main` 分支当前路径下的文件总大小。
 
 ::: warning 清理历史记录
 删除文件后，旧版本仍可能占用空间。渠道详情中的 **清理历史记录** 会保留当前文件，清理 `main` 分支的历史版本。其他分支仍可能占用空间，用量统计会延迟更新。
