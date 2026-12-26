@@ -12,7 +12,7 @@ outline: [2, 3]
 
 Telegram 适合免费存储图片和小型文件。先通过 [@BotFather](https://t.me/BotFather) 创建 Bot，再准备一个用于存储文件的频道。
 
-#### 需要准备
+#### 准备并配置
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
@@ -21,19 +21,40 @@ Telegram 适合免费存储图片和小型文件。先通过 [@BotFather](https:
 | Chat ID | 创建频道并将 Bot 设为管理员。发送测试消息后转发给 [@VersaToolsBot](https://t.me/VersaToolsBot) 获取，例如 `-1001234567890` |
 | 代理 URL | 可选。服务器无法访问 Telegram API 时填写代理地址 |
 
-#### 配置步骤
-
 在上传设置中添加 **Telegram** 渠道，填写上表信息并保存。频道 ID 前的 `-` 号必须保留，Bot 需要有发布消息权限。
 
 ::: tip 关于代理配置
 可以使用 Cloudflare Worker 转发 Telegram API。部署代理 Worker 后，将 Worker 地址填入 **代理 URL**。
+
+<details>
+<summary>查看 Cloudflare Worker 代理示例</summary>
+
+```javascript
+export default {
+    async fetch(request) {
+        const url = new URL(request.url);
+        const target = `https://api.telegram.org${url.pathname}${url.search}`;
+        const response = await fetch(target, {
+            method: request.method,
+            headers: request.headers,
+            body: request.body,
+            redirect: 'follow'
+        });
+        return new Response(response.body, {
+            status: response.status,
+            headers: response.headers
+        });
+    }
+};
+```
+</details>
 :::
 
 ### 🪣 配置 R2 渠道 {#r2}
 
 Cloudflare Pages 和 Workers 使用 Cloudflare R2，Docker 和手动部署使用本地 R2 目录。
 
-#### 需要准备
+#### 准备并配置
 
 | 部署方式 | 准备内容 |
 | --- | --- |
@@ -46,16 +67,14 @@ Cloudflare Pages 和 Workers 使用 Cloudflare R2，Docker 和手动部署使用
 需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再把完整公开地址填入渠道详情。
 
 ::: tip 提示
-使用量超出 Cloudflare R2 免费额度后可能产生费用。
-
-![Cloudflare R2 免费额度](/images/deployment/r2-free-tier.png)
+超出 Cloudflare R2 免费额度后将按官方定价计费。
 :::
 
 ### 🔗 配置 S3 渠道 {#s3}
 
 S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存储服务。
 
-#### 需要准备
+#### 准备并配置
 
 | 字段 | 填写说明 |
 | --- | --- |
@@ -86,7 +105,7 @@ S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存
 
 Discord 适合存储小型文件。先在 [Discord Developer Portal](https://discord.com/developers/applications) 创建应用和 Bot，并将 Bot 邀请到目标服务器。
 
-#### 需要准备
+#### 准备并配置
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
@@ -95,8 +114,6 @@ Discord 适合存储小型文件。先在 [Discord Developer Portal](https://dis
 | Channel ID | 开启 Discord **用户设置 → 高级 → 开发者模式**，右键目标频道并选择 **复制频道 ID** |
 | Is Nitro | Nitro 用户单文件限制为 25MB，普通用户为 10MB |
 | 代理 URL | 可选。自定义代理地址 |
-
-#### 配置步骤
 
 将 Bot 邀请到服务器，并授予发送消息和附件的权限。
 
@@ -108,7 +125,7 @@ Discord 有接口频率限制，不建议用于大规模并发上传。
 
 Hugging Face 支持 **Storage Bucket** 和 **Dataset** 两种存储类型。添加渠道时选择类型，保存后不能直接切换类型。
 
-#### 需要准备
+#### 准备并配置
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
@@ -129,7 +146,7 @@ Hugging Face 支持 **Storage Bucket** 和 **Dataset** 两种存储类型。添�
 
 WebDAV 适合已有 Nextcloud、Alist、坚果云等 WebDAV 服务的用户。
 
-#### 需要准备
+#### 准备并配置
 
 | 字段 | 填写说明 |
 | --- | --- |

@@ -12,7 +12,7 @@ Go to **System Settings → Upload Settings** to add storage channels, restrict 
 
 Telegram is suitable for free storage of images and small files. Create a Bot through [@BotFather](https://t.me/BotFather), then prepare a channel for storing files.
 
-#### Required information
+#### Prepare and configure
 
 | Field | How to get it or what to enter |
 | --- | --- |
@@ -21,19 +21,40 @@ Telegram is suitable for free storage of images and small files. Create a Bot th
 | Chat ID | Make the Bot an administrator of the target channel, forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot), and copy the returned ID, such as `-1001234567890` |
 | Proxy URL | Optional. Use it when the server cannot reach the Telegram API |
 
-#### Configure the channel
-
 Add a **Telegram** channel in Upload Settings, enter the values above and save it. Keep the `-` sign before the Chat ID and grant the Bot permission to post messages.
 
 ::: tip Proxy configuration
 You can use a Cloudflare Worker to proxy the Telegram API. Enter the Worker URL as **Proxy URL** after deployment.
+
+<details>
+<summary>View a Cloudflare Worker proxy example</summary>
+
+```javascript
+export default {
+    async fetch(request) {
+        const url = new URL(request.url);
+        const target = `https://api.telegram.org${url.pathname}${url.search}`;
+        const response = await fetch(target, {
+            method: request.method,
+            headers: request.headers,
+            body: request.body,
+            redirect: 'follow'
+        });
+        return new Response(response.body, {
+            status: response.status,
+            headers: response.headers
+        });
+    }
+};
+```
+</details>
 :::
 
 ### 🪣 Configure R2 Channel {#r2}
 
 Cloudflare Pages and Workers use Cloudflare R2. Docker and manual deployments use the local R2 directory.
 
-#### Required information
+#### Prepare and configure
 
 | Deployment | What to prepare |
 | --- | --- |
@@ -46,16 +67,14 @@ Cloudflare Pages and Workers use Cloudflare R2. Docker and manual deployments us
 To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the public URL in Channel Details.
 
 ::: tip Note
-Cloudflare may charge for R2 usage beyond the free tier.
-
-![Cloudflare R2 free tier](/images/deployment/r2-free-tier.png)
+Usage beyond the Cloudflare R2 free tier is billed at the current official rates.
 :::
 
 ### 🔗 Configure S3 Channel {#s3}
 
 Use the S3 channel with services compatible with the S3 protocol, such as Amazon S3, Backblaze B2 and Qiniu Cloud.
 
-#### Required information
+#### Prepare and configure
 
 | Field | What to enter |
 | --- | --- |
@@ -86,7 +105,7 @@ The providers above have been tested by the project. Other S3-compatible provide
 
 Discord is suitable for small files. Create an application and Bot in the [Discord Developer Portal](https://discord.com/developers/applications), then invite the Bot to the target server.
 
-#### Required information
+#### Prepare and configure
 
 | Field | How to get it or what to enter |
 | --- | --- |
@@ -95,8 +114,6 @@ Discord is suitable for small files. Create an application and Bot in the [Disco
 | Channel ID | Enable **User Settings → Advanced → Developer Mode**, right-click the target channel and choose **Copy Channel ID** |
 | Is Nitro | Nitro users have a 25MB single-file limit, regular users have 10MB |
 | Proxy URL | Optional. Custom proxy address |
-
-#### Configure the channel
 
 Invite the Bot to the server and grant permission to send messages and attachments.
 
@@ -108,7 +125,7 @@ Discord API rate limits make this channel unsuitable for high-concurrency upload
 
 Hugging Face supports **Storage Buckets** and **Dataset** repositories. Select the type when adding a channel. The type cannot be changed after saving.
 
-#### Required information
+#### Prepare and configure
 
 | Field | How to get it or what to enter |
 | --- | --- |
@@ -129,7 +146,7 @@ Previous versions can still take up space after deletion. **Clear history** in C
 
 WebDAV is suitable for existing services such as Nextcloud, Alist and Nutstore.
 
-#### Required information
+#### Prepare and configure
 
 | Field | What to enter |
 | --- | --- |
