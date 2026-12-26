@@ -4,6 +4,7 @@
 
 Add Features:
 
+- Upload Settings now includes setup steps, credential instructions and provider information for Telegram, R2, S3, Discord, Hugging Face and WebDAV
 - CloudFlare ImgBed has been updated to `2.8.0`. In fullscreen preview, use the arrow keys and mouse wheel to switch images and zoom, or swipe and pinch on mobile. You can rotate images and click or tap outside the image to close the preview
 - Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
 - Enable image descriptions and text recognition in [AI Settings](../config/ai). Generate descriptions on upload or in File Details, where you can also extract text
@@ -46,6 +47,7 @@ Upgrade note: After updating an existing D1 deployment, run the [database migrat
 
 Add Features:
 
+- Upload Settings now includes setup steps, credential instructions and provider information for each storage channel
 - Hugging Face channels support Storage Buckets and Dataset repositories. Storage Buckets use S3 credentials, while Datasets support direct LFS uploads for large files
 - Channel Details can refresh Hugging Face visibility and active storage usage
 

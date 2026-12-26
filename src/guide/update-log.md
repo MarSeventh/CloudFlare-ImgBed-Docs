@@ -4,6 +4,7 @@
 
 Add Features:
 
+- 上传设置补充 Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 的创建步骤、凭据获取方式及服务商说明
 - 图床已更新到 `2.8.0`。全屏预览支持旋转图片、点击空白处关闭。桌面端可用方向键切换图片、滚轮缩放，移动端可左右滑动切换、双指缩放
 - 系统设置支持搜索并跳转到对应设置项。在系统设置和文件管理中，按 `Ctrl + K` 或 `⌘ + K` 可快速聚焦搜索框
 - [智能设置](../config/ai)新增图片描述和文字识别。支持上传后自动生成描述，也可在文件详情中手动生成描述或提取文字
@@ -46,6 +47,7 @@ Fix Bugs:
 
 Add Features:
 
+- 上传设置补充各存储渠道的创建步骤、凭据获取方式及服务商说明
 - Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型。Storage Bucket 使用 S3 密钥读写，Dataset 支持大文件 LFS 直传
 - 渠道详情可刷新 Hugging Face 的可见性和有效文件占用
 

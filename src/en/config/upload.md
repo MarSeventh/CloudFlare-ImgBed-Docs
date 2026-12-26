@@ -10,7 +10,34 @@ Go to **System Settings → Upload Settings** to add storage channels, restrict 
 
 ### Configure Telegram Channel {#telegram}
 
-Create a Bot through Telegram **@BotFather** and prepare a channel first. Make the Bot a channel administrator with permission to post messages, then prepare the Bot Token and Chat ID.
+Create a Bot through Telegram [@BotFather](https://t.me/BotFather), then prepare a channel for storing files.
+
+#### Get the Bot Token
+
+1. Search for **@BotFather** in Telegram.
+2. Send `/newbot` and follow the prompts to enter a Bot name and username.
+3. Save the Bot Token returned by BotFather. It looks like `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`.
+
+![Create Telegram Bot](/images/deployment/telegram-bot-creation.png)
+
+#### Get the Chat ID
+
+1. Create a Telegram channel, add the Bot as an administrator and grant it permission to post messages.
+2. Send a test message in the channel and forward it to [@VersaToolsBot](https://t.me/VersaToolsBot).
+3. Save the channel ID, for example `-1001234567890`.
+
+<div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+    <img src="/images/deployment/telegram-channel-management.png" alt="Telegram channel management" width="25%">
+    <img src="/images/deployment/telegram-channel-management-1.png" alt="Telegram channel management" width="25%">
+    <img src="/images/deployment/telegram-channel-management-2.png" alt="Telegram channel management" width="48%">
+</div>
+
+![Get Channel ID](/images/deployment/telegram-channel-id.png)
+
+::: warning Note
+- Keep the `-` sign before the channel ID.
+- The Bot must have channel administrator permissions.
+:::
 
 1. Under **Telegram**, click **Add Channel**.
 2. Enter a channel name, the **Bot Token** from @BotFather and the **Chat ID** of your channel. Keep the leading minus sign if present.
@@ -47,6 +74,15 @@ Cloudflare Pages and Workers require an R2 bucket to be created and bound first.
 
 Choose the instructions for your deployment.
 
+#### Create a Cloudflare R2 bucket
+
+1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
+2. Open **R2 Object Storage** and click **Create bucket**.
+3. Enter a bucket name, choose a storage region and create the bucket.
+
+![Create R2 Bucket](/images/deployment/r2-bucket-creation.png)
+![Create R2 Bucket](/images/deployment/r2-bucket-creation-1.png)
+
 - **Cloudflare Pages** — Open **Settings → Bindings** in your project, add an R2 bucket binding named `img_r2`, select your bucket and redeploy.
 - **Cloudflare Workers** — If you use the project's deployment workflow, set `R2_BUCKET_NAME` to your bucket name in [GitHub Secrets](/en/deployment/worker#github-secrets) and rerun the workflow.
 - **Docker and manual deployments** — The built-in R2 channel stores files locally in `data/r2`. You can use it without a Cloudflare bucket.
@@ -54,6 +90,12 @@ Choose the instructions for your deployment.
 ![Configure R2 Channel](/images/deployment/r2-config.png)
 
 After deployment, check the R2 channel in **Upload Settings**. To use [Image Review](./security#image-review), edit the channel and enter its public R2 URL.
+
+#### Configure public access
+
+To enable Image Review, open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, and enter the complete public URL in the channel settings.
+
+![Configure R2 Bucket Public Access](/images/deployment/r2-public-access.png)
 
 ::: tip Note
 Cloudflare may charge for R2 usage beyond the free tier.
@@ -64,6 +106,21 @@ Cloudflare may charge for R2 usage beyond the free tier.
 ### Configure S3 Channel {#s3}
 
 Prepare an S3-compatible bucket and access credentials first. You need the Access Key ID, Secret Access Key, Bucket Name and Endpoint. Enter the Region if your provider requires it.
+
+#### Supported providers
+
+| Provider | Region | Features |
+| --- | --- | --- |
+| Amazon S3 | Global | Native S3 service |
+| Qiniu Cloud | China | Fast domestic access |
+| Upyun | China | CDN acceleration |
+| Backblaze B2 | USA | Lower pricing |
+| Cloudflare R2 | Global | Cloudflare ecosystem integration |
+| MinIO | Global | Open-source S3-compatible storage |
+
+::: tip Note
+The providers above have been tested by the project. Other S3-compatible providers may have interface differences. Confirm that they support object reads, writes and multipart uploads before use.
+:::
 
 - **Access Key ID**: Access key ID
 - **Secret Access Key**: Secret access key
@@ -77,6 +134,22 @@ Prepare an S3-compatible bucket and access credentials first. You need the Acces
 
 Create an application and Bot in the [Discord Developer Portal](https://discord.com/developers/applications), invite the Bot to the target server and copy the Channel ID with Developer Mode enabled.
 
+#### Create a Discord Bot
+
+1. Open Discord Developer Portal and click **New Application**.
+2. Open the **Bot** page, click **Add Bot** and copy the Bot Token.
+
+#### Get the Channel ID
+
+1. Enable **Developer Mode** under **User Settings → Advanced** in Discord.
+2. Create a channel for storing files, right-click it and select **Copy Channel ID**.
+3. Invite the Bot to the server and grant permission to send messages and attachments.
+
+::: warning Note
+- The single-file limit is 10MB for regular users and 25MB for Nitro users.
+- Discord API rate limits make this channel unsuitable for high-concurrency uploads.
+:::
+
 - **Channel Name**: Custom name
 - **Bot Token**: Discord Bot Token
 - **Channel ID**: Discord Channel ID
@@ -85,7 +158,7 @@ Create an application and Bot in the [Discord Developer Portal](https://discord.
 
 ### Configure a Hugging Face Channel {#huggingface}
 
-Prepare a [Hugging Face Access Token](https://huggingface.co/settings/tokens) with write access first. Storage Buckets also require S3 credentials generated from the token menu. Save the Secret Access Key because it is shown only once.
+Create a [Hugging Face](https://huggingface.co/) account and generate an Access Token with write access in [Access Tokens](https://huggingface.co/settings/tokens). Storage Buckets also require **Generate S3 credentials** from the token menu. Save the Secret Access Key because it is shown only once.
 
 Choose the storage type when adding a **HuggingFace** channel. To switch types later, add a new channel.
 
@@ -110,7 +183,7 @@ Previous versions can still take up space after you delete a file. **Clear histo
 
 ### Configure WebDAV Channel {#webdav-channel}
 
-Prepare an accessible WebDAV service URL and the username and password it requires. If files should be accessed directly, also prepare a public HTTP/CDN URL.
+WebDAV works with services such as Nextcloud, Alist and Nutstore. Prepare an accessible WebDAV service URL and the username and password it requires. If files should be accessed directly, also prepare a public HTTP/CDN URL.
 
 - **Channel Name**: Custom name
 - **WebDAV Base URL**: Full URL of the WebDAV service (e.g., `https://dav.example.com/remote.php/dav/files/user/imgbed/`)
@@ -119,6 +192,10 @@ Prepare an accessible WebDAV service URL and the username and password it requir
 - **Public Access URL**: (Optional) Public HTTP/CDN address. When configured, the server can read files directly from this URL
 - **Custom Headers**: (Optional) Additional HTTP headers in JSON object format (e.g., `{"X-Api-Key":"value"}`)
 - **Auto Create Directory**: Automatically create parent directories before uploading files, enabled by default
+
+::: tip Note
+If your WebDAV service provides a separate public HTTP/CDN URL, enter it as **Public Access URL**. Otherwise, the image bed reads files through the WebDAV URL, and external access depends on the provider's permissions.
+:::
 
 ## Upload Format Restrictions {#upload-formats}
 

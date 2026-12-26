@@ -10,7 +10,34 @@ outline: [2, 3]
 
 ### 配置 Telegram 渠道 {#telegram}
 
-先通过 Telegram 的 **@BotFather** 创建 Bot，并准备一个频道。将 Bot 设为频道管理员并授予发布消息权限，然后准备 Bot Token 和 Chat ID。
+先通过 Telegram 的 [@BotFather](https://t.me/BotFather) 创建 Bot，再准备一个用于存储文件的频道。
+
+#### 获取 Bot Token
+
+1. 在 Telegram 中搜索 **@BotFather**。
+2. 发送 `/newbot`，按提示输入 Bot 名称和用户名。
+3. 保存 BotFather 返回的 Bot Token，格式类似 `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`。
+
+![创建 Telegram Bot](/images/deployment/telegram-bot-creation.png)
+
+#### 获取 Chat ID
+
+1. 创建一个 Telegram 频道，将 Bot 添加为频道管理员并授予发布消息权限。
+2. 在频道中发送一条测试消息，并将消息转发给 [@VersaToolsBot](https://t.me/VersaToolsBot)。
+3. 保存返回的频道 ID，例如 `-1001234567890`。
+
+<div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+    <img src="/images/deployment/telegram-channel-management.png" alt="Telegram 频道管理" width="25%">
+    <img src="/images/deployment/telegram-channel-management-1.png" alt="Telegram 频道管理" width="25%">
+    <img src="/images/deployment/telegram-channel-management-2.png" alt="Telegram 频道管理" width="48%">
+</div>
+
+![获取频道 ID](/images/deployment/telegram-channel-id.png)
+
+::: warning 注意
+- 频道 ID 前的 `-` 号必须保留。
+- Bot 必须具有频道管理员权限。
+:::
 
 1. 在 **Telegram** 渠道下点击 **添加渠道**。
 2. 填写渠道名称、从 @BotFather 获取的 **Bot Token** 和频道的 **Chat ID**。如果 ID 以负号开头，请保留负号。
@@ -47,6 +74,15 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 根据部署方式选择对应的配置方法。
 
+#### 创建 Cloudflare R2 存储桶
+
+1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
+2. 进入 **R2 对象存储**，点击 **创建存储桶**。
+3. 输入存储桶名称并选择存储区域，然后完成创建。
+
+![创建 R2 存储桶](/images/deployment/r2-bucket-creation.png)
+![创建 R2 存储桶](/images/deployment/r2-bucket-creation-1.png)
+
 - **Cloudflare Pages**：进入项目的 **设置 → 绑定**，添加 R2 存储桶，变量名称填写 `img_r2`，选择已创建的存储桶后重新部署。
 - **Cloudflare Workers**：使用项目的部署工作流时，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，重新运行部署工作流。
 - **Docker 和手动部署**：内置 R2 渠道将文件保存在本地的 `data/r2` 目录，无需绑定 Cloudflare 存储桶。
@@ -54,6 +90,12 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 ![配置 R2 渠道](/images/deployment/r2-config.png)
 
 部署完成后，在 **上传设置** 中查看 R2 渠道。如需使用[图像审查](./security#image-review)，编辑渠道并填写 R2 公开访问链接。
+
+#### 配置公开访问
+
+如果要启用图像审查，进入 R2 存储桶的 **Settings → Public access**，启用 **Allow Access** 或配置自定义域名，然后将完整公开访问地址填入渠道配置。
+
+![配置 R2 存储桶公开访问](/images/deployment/r2-public-access.png)
 
 ::: tip 提示
 使用量超出 Cloudflare R2 免费额度后可能产生费用。
@@ -64,6 +106,21 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 ### 配置 S3 渠道 {#s3}
 
 先准备一个 S3 兼容存储桶和访问密钥。需要准备 Access Key ID、Secret Access Key、Bucket Name 和 Endpoint，Region 按服务商要求填写。
+
+#### 支持的服务商
+
+| 服务商 | 地区 | 特点 |
+| --- | --- | --- |
+| Amazon S3 | 全球 | 原生 S3 服务 |
+| 七牛云 | 中国 | 国内访问速度快 |
+| 又拍云 | 中国 | 支持 CDN 加速 |
+| Backblaze B2 | 美国 | 价格较低 |
+| Cloudflare R2 | 全球 | 与 Cloudflare 生态集成 |
+| MinIO | 全球 | 开源 S3 兼容存储 |
+
+::: tip 提示
+以上服务商经过项目测试。其他 S3 兼容服务商可能存在接口差异，请先确认其支持 S3 的对象读写和分片上传。
+:::
 
 - **Access Key ID**：访问密钥 ID
 - **Secret Access Key**：机密访问密钥
@@ -77,6 +134,22 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 先在 [Discord Developer Portal](https://discord.com/developers/applications) 创建应用和 Bot，将 Bot 邀请到目标服务器，并准备启用开发者模式后复制的 Channel ID。
 
+#### 创建 Discord Bot
+
+1. 打开 Discord Developer Portal，点击 **New Application** 创建应用。
+2. 进入 **Bot** 页面，点击 **Add Bot** 并复制 Bot Token。
+
+#### 获取 Channel ID
+
+1. 在 Discord 客户端的 **用户设置 → 高级** 中开启 **开发者模式**。
+2. 创建用于存储文件的频道，右键点击频道并选择 **复制频道 ID**。
+3. 将 Bot 邀请到服务器，并授予发送消息和附件的权限。
+
+::: warning 注意
+- 普通用户单文件限制为 10MB，Nitro 用户为 25MB。
+- Discord 有接口频率限制，不建议用于大规模并发上传。
+:::
+
 - **渠道名称**：自定义名称
 - **Bot Token**：Discord Bot Token
 - **Channel ID**：Discord 频道 ID
@@ -85,7 +158,7 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 ### 配置 Hugging Face 渠道 {#huggingface}
 
-先准备一个有写入权限的 [Hugging Face Access Token](https://huggingface.co/settings/tokens)。Storage Bucket 还需要在 Token 菜单中生成 S3 凭据，并保存只显示一次的 Secret Access Key。
+先注册 [Hugging Face](https://huggingface.co/) 账号，并在 [Access Tokens](https://huggingface.co/settings/tokens) 中创建有写入权限的 Access Token。Storage Bucket 还需要在 Token 菜单中选择 **Generate S3 credentials**，并保存只显示一次的 Secret Access Key。
 
 添加 **HuggingFace** 渠道时选择存储类型。保存后如需切换类型，请另建渠道。
 
@@ -110,7 +183,7 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 ### 配置 WebDAV 渠道 {#webdav-channel}
 
-先准备一个可访问的 WebDAV 服务地址，以及服务要求的用户名和密码。如果需要直接访问公开文件，再准备对应的公开 HTTP/CDN 地址。
+WebDAV 可使用 Nextcloud、Alist、坚果云等支持 WebDAV 的服务。先准备一个可访问的 WebDAV 服务地址，以及服务要求的用户名和密码。如果需要直接访问公开文件，再准备对应的公开 HTTP/CDN 地址。
 
 - **渠道名称**：自定义名称
 - **WebDAV 基础地址**：WebDAV 服务的完整 URL（如 `https://dav.example.com/remote.php/dav/files/user/imgbed/`）
@@ -119,6 +192,10 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 - **公开访问链接**：（可选）公开 HTTP/CDN 地址，配置后服务端支持直接从该地址读取文件
 - **自定义请求头**：（可选）额外的 HTTP 请求头，JSON 对象格式（如 `{"X-Api-Key":"value"}`）
 - **自动创建目录**：上传文件前自动创建父级目录，默认开启
+
+::: tip 提示
+如果 WebDAV 服务有单独的公开 HTTP/CDN 地址，请填写到 **公开访问链接**。否则图床会通过 WebDAV 地址读取文件，外链访问效果取决于服务商的权限设置。
+:::
 
 ## 上传格式限制 {#upload-formats}
 
