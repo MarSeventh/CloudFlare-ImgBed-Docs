@@ -1,11 +1,11 @@
 # Environment Variables
 
-Most settings are available under **System Settings** in the admin panel. Use the deployment environment for the AI encryption secret, scheduled file cleanup and server options.
+Most settings are available under **System Settings** in the admin panel. Use the deployment environment for the AI encryption secret, scheduled maintenance and server options.
 
 ## Where to set variables
 
 - **Cloudflare Pages** — Open **Settings → Variables and Secrets** in your project. Choose the production or preview environment, then redeploy.
-- **Cloudflare Workers** — When deploying with GitHub Actions, add runtime variables to the [`WORKER_VARS` secret](/en/deployment/worker#worker-vars). Set the cleanup schedule separately in `EXPIRY_CLEANUP_CRON`, then run the deployment workflow again.
+- **Cloudflare Workers** — When deploying with GitHub Actions, add runtime variables to the [`WORKER_VARS` secret](/en/deployment/worker#worker-vars). Set the maintenance schedule separately, then run the deployment workflow again.
 - **Docker** — Add variables to the service's `environment` section in `docker-compose.yml` and recreate the container.
 - **Manual deployment** — Set variables in the environment that starts the Node.js process, then restart it.
 
@@ -20,9 +20,11 @@ Keep secrets out of source control. On Pages, use the secret type. In `WORKER_VA
 | `PORT` | Node.js and Docker | Listening port, default `8080`. If you change it in Docker, update the container port mapping too. |
 | `sampleRate` | Deployments with telemetry enabled | Fraction of requests sampled for performance tracing, from `0` to `1`. Missing or invalid values default to `1`. |
 
-## Workers cleanup schedule
+## Scheduled maintenance on Workers
 
-Set `EXPIRY_CLEANUP_CRON` as a separate [GitHub Actions secret](/en/deployment/worker#github-secrets) to schedule [file cleanup](./upload#expiry-cleanup). For example, `*/30 * * * *` runs every 30 minutes. Pages has no scheduled cleanup task.
+Add `MAINTENANCE_CRON` as a [GitHub Actions secret](/en/deployment/worker#github-secrets) to schedule [expired file cleanup](./upload#expiry-cleanup). If you use KV, the same task also updates the file index. We recommend `*/30 * * * *` to run every 30 minutes.
+
+If `MAINTENANCE_CRON` is unset, Workers keep using the existing `EXPIRY_CLEANUP_CRON` schedule.
 
 ## Settings from earlier versions
 

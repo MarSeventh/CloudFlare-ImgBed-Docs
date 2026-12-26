@@ -124,7 +124,7 @@ Files become eligible for cleanup 5 minutes after expiry. Click "Clean up now" t
 
 | Deployment | Automatic cleanup setup |
 | --- | --- |
-| Workers | Set the `EXPIRY_CLEANUP_CRON` repository secret, for example `*/30 * * * *` for every 30 minutes, then redeploy |
+| Workers | Set the `MAINTENANCE_CRON` repository secret, for example `*/30 * * * *` for every 30 minutes, then redeploy |
 | Node / Docker | Runs every 10 minutes by default; set `EXPIRY_CLEANUP_INTERVAL_MINUTES` to change the interval in minutes, or `0` to disable it |
 | Pages | Opening file management triggers cleanup while file expiry is enabled; there is no scheduled task, and "Clean up now" is also available |
 

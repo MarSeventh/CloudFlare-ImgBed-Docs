@@ -13,6 +13,8 @@ Add Features:
 
 Optimization:
 
+- You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
+- Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
 - Adjusted text size and spacing on mobile login forms and aligned the footers on the login and upload pages
 - D1 and SQLite now read file records directly. Lists and statistics reflect uploads, moves and deletions without an index rebuild
 - KV skips unrelated index chunks when filtering by folder. The current index stays available until the new one is ready
@@ -41,6 +43,8 @@ Upgrade note: After updating an existing D1 deployment, run the [database migrat
 
 Optimization:
 
+- You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
+- Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
 - Adjusted text size and spacing on mobile login forms and aligned the footers on the login and upload pages
 
 Fix Bugs:

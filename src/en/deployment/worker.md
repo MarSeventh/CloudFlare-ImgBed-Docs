@@ -70,7 +70,7 @@ In your forked repository, go to **Settings → Secrets and variables → Action
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
 | `WORKER_VARS` | [Worker environment variables](#worker-vars), such as the AI encryption key | Optional |
 | `WRANGLER_CONFIG` | [Additional Wrangler settings](#wrangler-config), such as logging | Optional |
-| `EXPIRY_CLEANUP_CRON` | Cron expression for file expiry cleanup (e.g. `*/30 * * * *`); set it when using [File Expiry](/en/config/upload#expiry-cleanup) | Optional |
+| `MAINTENANCE_CRON` | Schedule [expired file cleanup](/en/config/upload#expiry-cleanup) and KV index updates. For example, `*/30 * * * *` runs every 30 minutes. | Optional |
 
 ### WORKER_VARS Format {#worker-vars}
 

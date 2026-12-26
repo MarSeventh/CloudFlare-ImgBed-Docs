@@ -1,11 +1,11 @@
 # 环境变量
 
-大部分功能可以在管理后台的 **系统设置** 中配置。AI 密钥、文件到期清理计划和服务端口等参数需要在部署时设置。
+大部分功能可以在管理后台的 **系统设置** 中配置。AI 密钥、定时维护计划和服务端口等参数需要在部署时设置。
 
 ## 在哪里设置
 
 - **Cloudflare Pages**：进入项目的 **设置 → 变量和机密**，选择生产或预览环境，保存后重新部署。
-- **Cloudflare Workers**：通过 GitHub Actions 部署时，在仓库的 [`WORKER_VARS` 机密](/deployment/worker#worker-vars) 中填写运行时变量。到期清理计划单独设置，修改后重新运行部署工作流。
+- **Cloudflare Workers**：通过 GitHub Actions 部署时，在仓库的 [`WORKER_VARS` 机密](/deployment/worker#worker-vars) 中填写运行时变量。定时维护计划单独设置，修改后重新运行部署工作流。
 - **Docker**：在 `docker-compose.yml` 对应服务的 `environment` 中填写变量，然后重新创建容器。
 - **手动部署**：在启动 Node.js 的环境中设置变量，然后重启服务。
 
@@ -20,9 +20,11 @@
 | `PORT` | Node.js、Docker | 服务监听端口，默认 `8080`。在 Docker 中修改时，请同步调整容器端口映射。 |
 | `sampleRate` | 已启用远端遥测的站点 | 性能追踪采样率，取值范围为 `0` 到 `1`。未设置或填写无效值时使用 `1`。 |
 
-## Workers 到期清理计划
+## Workers 定时维护
 
-在 [GitHub Actions 的仓库机密](/deployment/worker#github-secrets) 中单独添加 `EXPIRY_CLEANUP_CRON`，设置[到期清理](./upload#expiry-cleanup)的执行时间。例如，`*/30 * * * *` 表示每 30 分钟执行一次。Pages 没有定时清理任务。
+在 [GitHub Actions 的仓库机密](/deployment/worker#github-secrets) 中添加 `MAINTENANCE_CRON`，定时[清理到期文件](./upload#expiry-cleanup)。使用 KV 时，还会合并文件索引。推荐设为 `*/30 * * * *`，每 30 分钟执行一次。
+
+未设置 `MAINTENANCE_CRON` 时，沿用已有的 `EXPIRY_CLEANUP_CRON` 计划。
 
 ## 旧版配置对照
 

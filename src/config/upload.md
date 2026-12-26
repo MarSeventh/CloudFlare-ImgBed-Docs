@@ -124,7 +124,7 @@ HuggingFace 渠道支持大文件直传，适合上传超过 20MB 的文件。�
 
 | 部署方式 | 自动清理设置 |
 | --- | --- |
-| Workers | 在仓库 Secrets 中设置 `EXPIRY_CLEANUP_CRON`，例如 `*/30 * * * *` 表示每 30 分钟清理一次，保存后重新部署 |
+| Workers | 在仓库 Secrets 中设置 `MAINTENANCE_CRON`，例如 `*/30 * * * *` 表示每 30 分钟清理一次，保存后重新部署 |
 | Node / Docker | 默认每 10 分钟清理一次；通过环境变量 `EXPIRY_CLEANUP_INTERVAL_MINUTES` 调整间隔，单位为分钟，设为 `0` 关闭 |
 | Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
 

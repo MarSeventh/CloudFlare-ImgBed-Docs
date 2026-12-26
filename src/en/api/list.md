@@ -17,6 +17,7 @@ The List API supports retrieving file lists from CloudFlare ImgBed.
 |-----------|------|----------|---------|-------------|
 | `start` | number | No | `0` | Starting position for pagination |
 | `count` | number | No | `50` | Number of items to return, `-1` means no limit |
+| `fast` | string | No | `false` | Fast first-page queries on KV. Accepts `true` or `sync` when `start=0` and `count>0`. |
 | `sum` | boolean | No | `false` | Whether to return only total count statistics (effective when count is -1) |
 | `recursive` | boolean | No | `false` | Whether to recursively get files in subdirectories |
 | `dir` | string | No | `""` | Specify directory path |
@@ -35,6 +36,8 @@ The List API supports retrieving file lists from CloudFlare ImgBed.
 
 ### Regular File List Query
 Retrieve lists of files and subdirectories in the specified directory, with support for pagination, search, and filtering.
+
+On KV, use `fast=true` to read the latest available index snapshot. If the response includes `indexSyncing: true`, recent changes may be missing. Repeat the same query with `fast=sync` to receive only `{"indexSyncing":true}` while the index is updating and the refreshed list once it is ready.
 
 ### Statistics Query
 When `count=-1` and `sum=true`, only returns total file count statistics (for the specified directory and subdirectories).
