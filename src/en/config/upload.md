@@ -8,7 +8,9 @@ Go to **System Settings → Upload Settings** to manage storage channels, restri
 
 ## Upload Channel Management
 
-Channel names link uploaded files to their storage channel and cannot be changed after creation. Names must be unique within each channel type and may contain Chinese characters, English letters, digits, underscores and hyphens, but no spaces. Telegram, S3, Discord, Hugging Face and WebDAV support load balancing. When enabled, uploads without a specified channel are distributed across enabled channels. When disabled, the first channel is used. The first activation of Quota Limit calculates existing file sizes.
+- **Channel name** — Links uploaded files to their storage channel and cannot be changed after creation. Names must be unique within each channel type and may contain Chinese characters, English letters, digits, underscores and hyphens, but no spaces
+- **Load balancing** — Supported by Telegram, S3, Discord, Hugging Face and WebDAV. When enabled, uploads without a specified channel are distributed across enabled channels. When disabled, the first channel is used
+- **Quota Limit** — The first activation on a supported channel calculates existing file sizes
 
 ### ✈️ Configure Telegram Channel {#telegram}
 
