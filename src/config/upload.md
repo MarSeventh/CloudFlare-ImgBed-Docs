@@ -79,6 +79,8 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 ::: tip 提示
 使用量超出 Cloudflare R2 免费额度后可能产生费用。
+
+![Cloudflare R2 免费额度](/images/deployment/r2-free-tier.png)
 :::
 
 ### 🔗 配置 S3 渠道 {#s3}

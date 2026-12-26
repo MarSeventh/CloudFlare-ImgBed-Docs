@@ -79,6 +79,8 @@ To enable Image Review, open **Settings → Public access** for the R2 bucket, e
 
 ::: tip Note
 Cloudflare may charge for R2 usage beyond the free tier.
+
+![Cloudflare R2 free tier](/images/deployment/r2-free-tier.png)
 :::
 
 ### 🔗 Configure S3 Channel {#s3}
