@@ -143,10 +143,8 @@ Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 | Create as private | Enabled by default. Disable it for an existing public repository |
 | Private | Editing this setting also updates repository visibility on Hugging Face |
 
-Dataset uploads large files through LFS. **File total** in Channel Details shows the total size of files currently on the `main` branch by path.
-
 ::: warning Clear history
-Previous versions can still take up space after deletion. **Clear history** in Channel Details keeps the current files and removes the history on `main`. Other branches may still use storage, and usage statistics update with a delay.
+For Dataset storage, previous versions can still take up space after deletion. **Clear history** in Channel Details keeps the current files and removes the history on `main`. Other branches may still use storage, and usage statistics update with a delay.
 :::
 
 ### 🌐 Configure WebDAV Channel {#webdav-channel}
