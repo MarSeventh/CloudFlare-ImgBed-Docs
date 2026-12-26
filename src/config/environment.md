@@ -16,15 +16,13 @@
 | 变量名 | 适用范围 | 用途 |
 | --- | --- | --- |
 | `AI_CONFIG_SECRET` | 所有部署方式 | 用于加密模型供应商的 API Key，需使用至少 32 个字符的随机密钥。更换前请查看[智能设置](./ai#ai-secret)中的注意事项。 |
-| `EXPIRY_CLEANUP_INTERVAL_MINUTES` | Node.js、Docker | [到期清理](./upload#expiry-cleanup)的间隔，单位为分钟，默认 `10`，设为 `0` 可关闭定时清理。 |
+| `MAINTENANCE_CRON` | Workers、Node.js、Docker | [定时维护](./upload#expiry-cleanup)计划，使用五段式 Cron 表达式，同时处理到期清理和索引维护。Node.js 和 Docker 未设置时默认每 10 分钟执行一次，设为 `off` 可关闭；Workers 未设置时不创建定时触发器。 |
 | `PORT` | Node.js、Docker | 服务监听端口，默认 `8080`。在 Docker 中修改时，请同步调整容器端口映射。 |
 | `sampleRate` | 已启用远端遥测的站点 | 性能追踪采样率，取值范围为 `0` 到 `1`。未设置或填写无效值时使用 `1`。 |
 
-## Workers 定时维护
+## 定时维护
 
-在 [GitHub Actions 的仓库机密](/deployment/worker#github-secrets) 中添加 `MAINTENANCE_CRON`，定时[清理到期文件](./upload#expiry-cleanup)。使用 KV 时，还会合并文件索引。推荐设为 `*/30 * * * *`，每 30 分钟执行一次。
-
-未设置 `MAINTENANCE_CRON` 时，沿用已有的 `EXPIRY_CLEANUP_CRON` 计划。
+Workers 在 [GitHub Actions 的仓库机密](/deployment/worker#github-secrets) 中设置 `MAINTENANCE_CRON`，Node.js 和 Docker 在运行环境中设置同名变量。计划同时[清理到期文件](./upload#expiry-cleanup)并维护 KV 文件索引，推荐设为 `*/30 * * * *`，每 30 分钟执行一次。
 
 ## 旧版配置对照
 

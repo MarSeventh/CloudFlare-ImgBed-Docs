@@ -16,15 +16,13 @@ Keep secrets out of source control. On Pages, use the secret type. In `WORKER_VA
 | Variable | Applies to | Purpose |
 | --- | --- | --- |
 | `AI_CONFIG_SECRET` | All deployments | A random secret of at least 32 characters for encrypting provider API keys. See [AI Settings](./ai#ai-secret) before changing it. |
-| `EXPIRY_CLEANUP_INTERVAL_MINUTES` | Node.js and Docker | Interval between [file cleanup runs](./upload#expiry-cleanup), in minutes. Defaults to `10`. Use `0` to disable scheduled cleanup. |
+| `MAINTENANCE_CRON` | Workers, Node.js and Docker | Five-field [maintenance schedule](./upload#expiry-cleanup) for expiry cleanup and index maintenance. Node.js and Docker run every 10 minutes by default when unset. Use `off` to disable it. Workers create no trigger when it is unset. |
 | `PORT` | Node.js and Docker | Listening port, default `8080`. If you change it in Docker, update the container port mapping too. |
 | `sampleRate` | Deployments with telemetry enabled | Fraction of requests sampled for performance tracing, from `0` to `1`. Missing or invalid values default to `1`. |
 
-## Scheduled maintenance on Workers
+## Scheduled maintenance
 
-Add `MAINTENANCE_CRON` as a [GitHub Actions secret](/en/deployment/worker#github-secrets) to schedule [expired file cleanup](./upload#expiry-cleanup). If you use KV, the same task also updates the file index. We recommend `*/30 * * * *` to run every 30 minutes.
-
-If `MAINTENANCE_CRON` is unset, Workers keep using the existing `EXPIRY_CLEANUP_CRON` schedule.
+Set `MAINTENANCE_CRON` as a [GitHub Actions secret](/en/deployment/worker#github-secrets) for Workers, or as a runtime variable for Node.js and Docker. The same schedule runs [expired file cleanup](./upload#expiry-cleanup) and maintains the KV file index. We recommend `*/30 * * * *` to run every 30 minutes.
 
 ## Settings from earlier versions
 

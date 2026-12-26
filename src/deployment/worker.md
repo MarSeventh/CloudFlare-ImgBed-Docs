@@ -70,7 +70,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 | `WORKER_NAME` | Worker 名称（默认 `cloudflare-imgbed`） | 可选 |
 | `WORKER_VARS` | [Worker 环境变量](#worker-vars)，如 AI 加密密钥 | 可选 |
 | `WRANGLER_CONFIG` | [额外的 Wrangler 配置](#wrangler-config)，如日志设置 | 可选 |
-| `MAINTENANCE_CRON` | 定时[清理到期文件](/config/upload#expiry-cleanup)并合并 KV 文件索引，例如 `*/30 * * * *` 表示每 30 分钟执行一次 | 可选 |
+| `MAINTENANCE_CRON` | 定时[清理到期文件](/config/upload#expiry-cleanup)并合并 KV 文件索引，例如 `*/30 * * * *` 表示每 30 分钟执行一次，填写 `off` 可关闭 | 可选 |
 
 ### WORKER_VARS 格式说明 {#worker-vars}
 

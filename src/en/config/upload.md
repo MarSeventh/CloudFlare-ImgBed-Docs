@@ -60,7 +60,11 @@ Cloudflare R2 is Cloudflare's object storage service.
 To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then edit the channel and enter the complete public URL under **Public Access URL**.
 :::
 
-::: tip Note
+::: tip Quota limit
+When editing an R2 channel, you can enable Quota Limit and set a quota and disable threshold. Uploads are disabled when the threshold is reached.
+:::
+
+::: warning Free tier
 Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (writes, lists and deletes) and 10 million Class B operations (reads) each month at no charge. Egress is free.
 :::
 
@@ -79,9 +83,9 @@ Use the S3 channel with services compatible with the S3 protocol, such as Amazon
 | Access Key ID | Access key ID from the provider |
 | Secret Access Key | Secret access key from the provider |
 | PathStyle | Enable it for some older or self-hosted S3 services |
-| Quota Limit | Optional. Enable it to set a quota and pause threshold |
+| Quota Limit | Optional. Enable it to set a quota and disable threshold |
 | Quota Limit (GB) | Enter it when Quota Limit is enabled |
-| Pause Threshold | Enter it when Quota Limit is enabled. Uploads pause at this percentage |
+| Disable Threshold | Enter it when Quota Limit is enabled. Uploads are disabled at this percentage |
 
 #### Supported providers
 
@@ -129,9 +133,9 @@ Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 | Secret Access Key | Generated with the Access Key ID and shown only once |
 | Create as private | Enabled by default. Disable it for an existing public resource |
 | Private | Editing this setting also updates visibility on Hugging Face |
-| Quota Limit | Optional. Enable it to set a quota and pause threshold |
+| Quota Limit | Optional. Enable it to set a quota and disable threshold |
 | Quota Limit (GB) | Enter it when Quota Limit is enabled |
-| Pause Threshold | Enter it when Quota Limit is enabled. Uploads pause at this percentage |
+| Disable Threshold | Enter it when Quota Limit is enabled. Uploads are disabled at this percentage |
 
 #### Dataset
 
@@ -160,9 +164,9 @@ WebDAV is suitable for existing services such as Nextcloud, Alist and Nutstore.
 | Public Access URL | Optional. Public HTTP/CDN URL for direct file reads |
 | Custom Headers | Optional JSON object, such as `{"X-Api-Key":"value"}` |
 | Auto Create Directory | Creates parent directories before upload, enabled by default |
-| Quota Limit | Optional. Enable it to set a quota and pause threshold |
+| Quota Limit | Optional. Enable it to set a quota and disable threshold |
 | Quota Limit (GB) | Enter it when Quota Limit is enabled |
-| Pause Threshold | Enter it when Quota Limit is enabled. Uploads pause at this percentage |
+| Disable Threshold | Enter it when Quota Limit is enabled. Uploads are disabled at this percentage |
 
 ::: tip Note
 If your WebDAV service provides a separate public HTTP/CDN URL, enter it as **Public Access URL**. Otherwise, files are read through WebDAV and external access depends on the provider's permissions.
@@ -196,8 +200,8 @@ Files become eligible for cleanup 5 minutes after expiry. Click "Clean up now" t
 
 | Deployment | Automatic cleanup setup |
 | --- | --- |
-| Workers | Set the `MAINTENANCE_CRON` repository secret, for example `*/30 * * * *` for every 30 minutes, then redeploy |
-| Node / Docker | Runs every 10 minutes by default; set `EXPIRY_CLEANUP_INTERVAL_MINUTES` to change the interval in minutes, or `0` to disable it |
+| Workers | Set the `MAINTENANCE_CRON` repository secret, for example `*/30 * * * *` to run maintenance every 30 minutes, then redeploy |
+| Node / Docker | Set the five-field `MAINTENANCE_CRON` expression, such as `*/30 * * * *`; it runs every 10 minutes by default when unset, and `off` disables it |
 | Pages | Opening file management triggers cleanup while file expiry is enabled; there is no scheduled task, and "Clean up now" is also available |
 
 ::: tip Usage notes
