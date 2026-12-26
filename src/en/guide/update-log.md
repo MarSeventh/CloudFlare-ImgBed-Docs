@@ -17,7 +17,7 @@ Add Features:
 
 Optimization:
 
-- Upload Settings now uses icons for channel headings and shorter preparation steps, while keeping credential and permission details
+- Upload Settings now uses icons and consistent tables for channel fields, setup steps and permissions, with duplicate screenshots removed
 - Deployment guides now cover platform preparation only. Channel requirements for Telegram, R2, S3, Discord, Hugging Face and WebDAV are in the corresponding Upload Settings sections
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
 - Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
@@ -56,7 +56,7 @@ Add Features:
 
 Optimization:
 
-- Upload Settings now uses icons for channel headings and shorter preparation steps, while keeping credential and permission details
+- Upload Settings now uses icons and consistent tables for channel fields, setup steps and permissions, with duplicate screenshots removed
 - Deployment guides now cover platform preparation only. Channel accounts, credentials and permissions are documented in the corresponding Upload Settings sections
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
 - Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
