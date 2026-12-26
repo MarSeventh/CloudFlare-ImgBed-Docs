@@ -8,7 +8,7 @@ Go to **System Settings → Upload Settings** to add storage channels, restrict 
 
 ## Upload Channel Management
 
-### Configure Telegram Channel {#telegram}
+### ✈️ Configure Telegram Channel {#telegram}
 
 Create a Bot through Telegram [@BotFather](https://t.me/BotFather), then prepare a channel for storing files.
 
@@ -18,31 +18,18 @@ Create a Bot through Telegram [@BotFather](https://t.me/BotFather), then prepare
 2. Send `/newbot` and follow the prompts to enter a Bot name and username.
 3. Save the Bot Token returned by BotFather. It looks like `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`.
 
-![Create Telegram Bot](/images/deployment/telegram-bot-creation.png)
-
 #### Get the Chat ID
 
 1. Create a Telegram channel, add the Bot as an administrator and grant it permission to post messages.
 2. Send a test message in the channel and forward it to [@VersaToolsBot](https://t.me/VersaToolsBot).
 3. Save the channel ID, for example `-1001234567890`.
 
-<div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
-    <img src="/images/deployment/telegram-channel-management.png" alt="Telegram channel management" width="25%">
-    <img src="/images/deployment/telegram-channel-management-1.png" alt="Telegram channel management" width="25%">
-    <img src="/images/deployment/telegram-channel-management-2.png" alt="Telegram channel management" width="48%">
-</div>
-
-![Get Channel ID](/images/deployment/telegram-channel-id.png)
-
 ::: warning Note
 - Keep the `-` sign before the channel ID.
 - The Bot must have channel administrator permissions.
 :::
 
-1. Under **Telegram**, click **Add Channel**.
-2. Enter a channel name, the **Bot Token** from @BotFather and the **Chat ID** of your channel. Keep the leading minus sign if present.
-3. If your server needs a proxy to reach the Telegram API, enter the **Proxy URL**.
-4. Enable the channel and click **Save**.
+Add a **Telegram** channel in Upload Settings and enter the channel name, Bot Token and Chat ID. Add a Proxy URL only if the server cannot reach the Telegram API directly.
 
 ::: tip About Proxy Configuration
 If your server cannot directly access the Telegram API, you can configure a proxy URL. You can use Cloudflare Worker to set up a simple proxy service:
@@ -68,7 +55,7 @@ export default {
 After deploying this Worker, fill in the Worker address in the Proxy URL field.
 :::
 
-### Configure R2 Channel {#r2}
+### 🪣 Configure R2 Channel {#r2}
 
 Cloudflare Pages and Workers require an R2 bucket to be created and bound first. Docker and manual deployments use the local R2 channel and do not require a Cloudflare bucket.
 
@@ -80,14 +67,9 @@ Choose the instructions for your deployment.
 2. Open **R2 Object Storage** and click **Create bucket**.
 3. Enter a bucket name, choose a storage region and create the bucket.
 
-![Create R2 Bucket](/images/deployment/r2-bucket-creation.png)
-![Create R2 Bucket](/images/deployment/r2-bucket-creation-1.png)
-
 - **Cloudflare Pages** — Open **Settings → Bindings** in your project, add an R2 bucket binding named `img_r2`, select your bucket and redeploy.
 - **Cloudflare Workers** — If you use the project's deployment workflow, set `R2_BUCKET_NAME` to your bucket name in [GitHub Secrets](/en/deployment/worker#github-secrets) and rerun the workflow.
 - **Docker and manual deployments** — The built-in R2 channel stores files locally in `data/r2`. You can use it without a Cloudflare bucket.
-
-![Configure R2 Channel](/images/deployment/r2-config.png)
 
 After deployment, check the R2 channel in **Upload Settings**. To use [Image Review](./security#image-review), edit the channel and enter its public R2 URL.
 
@@ -95,15 +77,11 @@ After deployment, check the R2 channel in **Upload Settings**. To use [Image Rev
 
 To enable Image Review, open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, and enter the complete public URL in the channel settings.
 
-![Configure R2 Bucket Public Access](/images/deployment/r2-public-access.png)
-
 ::: tip Note
 Cloudflare may charge for R2 usage beyond the free tier.
-
-![Cloudflare R2 free tier](/images/deployment/r2-free-tier.png)
 :::
 
-### Configure S3 Channel {#s3}
+### 🔗 Configure S3 Channel {#s3}
 
 Prepare an S3-compatible bucket and access credentials first. You need the Access Key ID, Secret Access Key, Bucket Name and Endpoint. Enter the Region if your provider requires it.
 
@@ -130,7 +108,7 @@ The providers above have been tested by the project. Other S3-compatible provide
 - **Region**: Storage region (optional)
 - **CDN Domain**: (Optional) Custom CDN acceleration domain. When set, the server tries the CDN first when reading files.
 
-### Configure Discord Channel {#discord}
+### 💬 Configure Discord Channel {#discord}
 
 Create an application and Bot in the [Discord Developer Portal](https://discord.com/developers/applications), invite the Bot to the target server and copy the Channel ID with Developer Mode enabled.
 
@@ -156,7 +134,7 @@ Create an application and Bot in the [Discord Developer Portal](https://discord.
 - **Is Nitro**: Whether the account is Nitro (Nitro users have 25MB single file limit, regular users have 10MB)
 - **Proxy URL**: (Optional) Custom proxy address
 
-### Configure a Hugging Face Channel {#huggingface}
+### 🤗 Configure a Hugging Face Channel {#huggingface}
 
 Create a [Hugging Face](https://huggingface.co/) account and generate an Access Token with write access in [Access Tokens](https://huggingface.co/settings/tokens). Storage Buckets also require **Generate S3 credentials** from the token menu. Save the Secret Access Key because it is shown only once.
 
@@ -175,13 +153,17 @@ For file transfers, enter the S3 credentials generated on Hugging Face (**Access
 
 #### Dataset
 
-Large files upload directly via LFS. **Active files** in Channel Details shows the total size of the files currently on the `main` branch.
+Large files upload directly via LFS. **Current file total** in Channel Details shows the total size of files currently on the `main` branch by path.
+
+::: tip Storage statistics
+**Storage used** is Hugging Face's storage accounting. It includes previous versions and deduplicates stored objects. **Current file total** adds file sizes by path, so the values can differ and the current file total can be larger.
+:::
 
 ::: warning Clear history
 Previous versions can still take up space after you delete a file. **Clear history** in the channel details keeps the current files and permanently removes all previous versions on the repository’s `main` branch. Other branches may still use storage. [Storage usage](https://huggingface.co/docs/hub/storage-limits) updates within 36 hours.
 :::
 
-### Configure WebDAV Channel {#webdav-channel}
+### 🌐 Configure WebDAV Channel {#webdav-channel}
 
 WebDAV works with services such as Nextcloud, Alist and Nutstore. Prepare an accessible WebDAV service URL and the username and password it requires. If files should be accessed directly, also prepare a public HTTP/CDN URL.
 

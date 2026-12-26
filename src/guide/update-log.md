@@ -4,6 +4,7 @@
 
 Add Features:
 
+- Hugging Face Dataset 详情将当前分支文件大小与实际存储用量分开显示，并说明两者的统计差异
 - 上传设置补充 Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 的创建步骤、凭据获取方式及服务商说明
 - 图床已更新到 `2.8.0`。全屏预览支持旋转图片、点击空白处关闭。桌面端可用方向键切换图片、滚轮缩放，移动端可左右滑动切换、双指缩放
 - 系统设置支持搜索并跳转到对应设置项。在系统设置和文件管理中，按 `Ctrl + K` 或 `⌘ + K` 可快速聚焦搜索框
@@ -16,6 +17,7 @@ Add Features:
 
 Optimization:
 
+- 上传设置按渠道标题显示图标，删除重复截图并压缩准备步骤，保留凭据获取和关键权限说明
 - 部署指南只保留平台相关准备，Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 的配置要求统一放在上传设置对应渠道下
 - KV 索引同步期间可先浏览文件，同步完成后列表自动刷新
 - Cloudflare Workers 支持按同一计划清理到期文件和更新 KV 文件索引
@@ -47,12 +49,14 @@ Fix Bugs:
 
 Add Features:
 
+- Hugging Face Dataset 详情将当前分支文件大小与实际存储用量分开显示，并说明两者的统计差异
 - 上传设置补充各存储渠道的创建步骤、凭据获取方式及服务商说明
 - Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型。Storage Bucket 使用 S3 密钥读写，Dataset 支持大文件 LFS 直传
 - 渠道详情可刷新 Hugging Face 的可见性和有效文件占用
 
 Optimization:
 
+- 上传设置按渠道标题显示图标，删除重复截图并压缩准备步骤，保留凭据获取和关键权限说明
 - 部署指南只保留平台相关准备，渠道所需的账号、密钥和权限已整合到上传设置对应章节
 - KV 索引同步期间可先浏览文件，同步完成后列表自动刷新
 - Cloudflare Workers 支持按同一计划清理到期文件和更新 KV 文件索引

@@ -8,7 +8,7 @@ outline: [2, 3]
 
 ## 上传渠道管理
 
-### 配置 Telegram 渠道 {#telegram}
+### ✈️ 配置 Telegram 渠道 {#telegram}
 
 先通过 Telegram 的 [@BotFather](https://t.me/BotFather) 创建 Bot，再准备一个用于存储文件的频道。
 
@@ -18,31 +18,18 @@ outline: [2, 3]
 2. 发送 `/newbot`，按提示输入 Bot 名称和用户名。
 3. 保存 BotFather 返回的 Bot Token，格式类似 `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`。
 
-![创建 Telegram Bot](/images/deployment/telegram-bot-creation.png)
-
 #### 获取 Chat ID
 
 1. 创建一个 Telegram 频道，将 Bot 添加为频道管理员并授予发布消息权限。
 2. 在频道中发送一条测试消息，并将消息转发给 [@VersaToolsBot](https://t.me/VersaToolsBot)。
 3. 保存返回的频道 ID，例如 `-1001234567890`。
 
-<div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
-    <img src="/images/deployment/telegram-channel-management.png" alt="Telegram 频道管理" width="25%">
-    <img src="/images/deployment/telegram-channel-management-1.png" alt="Telegram 频道管理" width="25%">
-    <img src="/images/deployment/telegram-channel-management-2.png" alt="Telegram 频道管理" width="48%">
-</div>
-
-![获取频道 ID](/images/deployment/telegram-channel-id.png)
-
 ::: warning 注意
 - 频道 ID 前的 `-` 号必须保留。
 - Bot 必须具有频道管理员权限。
 :::
 
-1. 在 **Telegram** 渠道下点击 **添加渠道**。
-2. 填写渠道名称、从 @BotFather 获取的 **Bot Token** 和频道的 **Chat ID**。如果 ID 以负号开头，请保留负号。
-3. 如果服务器需要通过代理访问 Telegram API，填写 **代理 URL**。
-4. 启用渠道并点击 **保存**。
+在上传设置中添加 **Telegram** 渠道，填写渠道名称、Bot Token 和 Chat ID。如果服务器无法访问 Telegram API，再填写代理 URL。
 
 ::: tip 关于代理配置
 如果您的服务器无法直接访问 Telegram API，可以配置代理 URL。您可以使用 Cloudflare Worker 搭建简单的代理服务：
@@ -68,7 +55,7 @@ export default {
 部署此 Worker 后，将 Worker 地址填入代理 URL 字段即可。
 :::
 
-### 配置 R2 渠道 {#r2}
+### 🪣 配置 R2 渠道 {#r2}
 
 Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docker 和手动部署使用本地 R2，无需创建 Cloudflare 存储桶。
 
@@ -80,14 +67,9 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 2. 进入 **R2 对象存储**，点击 **创建存储桶**。
 3. 输入存储桶名称并选择存储区域，然后完成创建。
 
-![创建 R2 存储桶](/images/deployment/r2-bucket-creation.png)
-![创建 R2 存储桶](/images/deployment/r2-bucket-creation-1.png)
-
 - **Cloudflare Pages**：进入项目的 **设置 → 绑定**，添加 R2 存储桶，变量名称填写 `img_r2`，选择已创建的存储桶后重新部署。
 - **Cloudflare Workers**：使用项目的部署工作流时，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，重新运行部署工作流。
 - **Docker 和手动部署**：内置 R2 渠道将文件保存在本地的 `data/r2` 目录，无需绑定 Cloudflare 存储桶。
-
-![配置 R2 渠道](/images/deployment/r2-config.png)
 
 部署完成后，在 **上传设置** 中查看 R2 渠道。如需使用[图像审查](./security#image-review)，编辑渠道并填写 R2 公开访问链接。
 
@@ -95,15 +77,11 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 如果要启用图像审查，进入 R2 存储桶的 **Settings → Public access**，启用 **Allow Access** 或配置自定义域名，然后将完整公开访问地址填入渠道配置。
 
-![配置 R2 存储桶公开访问](/images/deployment/r2-public-access.png)
-
 ::: tip 提示
 使用量超出 Cloudflare R2 免费额度后可能产生费用。
-
-![Cloudflare R2 免费额度](/images/deployment/r2-free-tier.png)
 :::
 
-### 配置 S3 渠道 {#s3}
+### 🔗 配置 S3 渠道 {#s3}
 
 先准备一个 S3 兼容存储桶和访问密钥。需要准备 Access Key ID、Secret Access Key、Bucket Name 和 Endpoint，Region 按服务商要求填写。
 
@@ -130,7 +108,7 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 - **Region**：存储区域（可选）
 - **CDN 域名**：（可选）自定义 CDN 加速域名，设置后优先通过 CDN 读取文件
 
-### 配置 Discord 渠道 {#discord}
+### 💬 配置 Discord 渠道 {#discord}
 
 先在 [Discord Developer Portal](https://discord.com/developers/applications) 创建应用和 Bot，将 Bot 邀请到目标服务器，并准备启用开发者模式后复制的 Channel ID。
 
@@ -156,7 +134,7 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 - **Is Nitro**：是否为 Nitro 用户（Nitro 用户单文件限制为 25MB，普通用户为 10MB）
 - **代理 URL**：（可选）自定义代理地址
 
-### 配置 Hugging Face 渠道 {#huggingface}
+### 🤗 配置 Hugging Face 渠道 {#huggingface}
 
 先注册 [Hugging Face](https://huggingface.co/) 账号，并在 [Access Tokens](https://huggingface.co/settings/tokens) 中创建有写入权限的 Access Token。Storage Bucket 还需要在 Token 菜单中选择 **Generate S3 credentials**，并保存只显示一次的 Secret Access Key。
 
@@ -175,13 +153,17 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 #### Dataset 仓库
 
-大文件通过 LFS 直传。渠道详情中的 **有效文件占用** 只统计 `main` 分支的现有文件。
+大文件通过 LFS 直传。渠道详情中的 **当前文件总大小** 统计 `main` 分支当前路径下的文件总大小。
+
+::: tip 存储统计
+**存储用量**是 Hugging Face 按实际存储对象统计的用量，包含历史版本并对重复内容去重。**当前文件总大小**按文件路径累加，因此两者可能不同，当前文件总大小也可能更大。
+:::
 
 ::: warning 清理历史记录
 删除文件后，旧版本仍可能占用空间。渠道详情中的 **清理历史记录** 会保留当前文件，永久清除整个仓库 `main` 分支的历史版本。其他分支仍可能占用空间，[用量统计](https://huggingface.co/docs/hub/storage-limits)会在 36 小时内更新。
 :::
 
-### 配置 WebDAV 渠道 {#webdav-channel}
+### 🌐 配置 WebDAV 渠道 {#webdav-channel}
 
 WebDAV 可使用 Nextcloud、Alist、坚果云等支持 WebDAV 的服务。先准备一个可访问的 WebDAV 服务地址，以及服务要求的用户名和密码。如果需要直接访问公开文件，再准备对应的公开 HTTP/CDN 地址。
 

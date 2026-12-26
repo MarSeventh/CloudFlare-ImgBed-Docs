@@ -4,6 +4,7 @@
 
 Add Features:
 
+- Hugging Face Dataset details now distinguish the current branch file total from actual storage usage and explain why they can differ
 - Upload Settings now includes setup steps, credential instructions and provider information for Telegram, R2, S3, Discord, Hugging Face and WebDAV
 - CloudFlare ImgBed has been updated to `2.8.0`. In fullscreen preview, use the arrow keys and mouse wheel to switch images and zoom, or swipe and pinch on mobile. You can rotate images and click or tap outside the image to close the preview
 - Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
@@ -16,6 +17,7 @@ Add Features:
 
 Optimization:
 
+- Upload Settings now uses icons for channel headings and shorter preparation steps, while keeping credential and permission details
 - Deployment guides now cover platform preparation only. Channel requirements for Telegram, R2, S3, Discord, Hugging Face and WebDAV are in the corresponding Upload Settings sections
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
 - Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
@@ -47,12 +49,14 @@ Upgrade note: After updating an existing D1 deployment, run the [database migrat
 
 Add Features:
 
+- Hugging Face Dataset details now distinguish the current branch file total from actual storage usage and explain why they can differ
 - Upload Settings now includes setup steps, credential instructions and provider information for each storage channel
 - Hugging Face channels support Storage Buckets and Dataset repositories. Storage Buckets use S3 credentials, while Datasets support direct LFS uploads for large files
 - Channel Details can refresh Hugging Face visibility and active storage usage
 
 Optimization:
 
+- Upload Settings now uses icons for channel headings and shorter preparation steps, while keeping credential and permission details
 - Deployment guides now cover platform preparation only. Channel accounts, credentials and permissions are documented in the corresponding Upload Settings sections
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
 - Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
