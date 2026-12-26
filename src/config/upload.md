@@ -50,12 +50,15 @@ export default {
 
 Cloudflare R2 是 Cloudflare 提供的对象存储服务。
 
-| 配置项 | 填写说明 |
+| 部署方式 | 配置说明 |
 | --- | --- |
-| 公开访问链接 | 可选。需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再将完整公开地址填入此字段 |
 | Cloudflare Pages | 在 [Cloudflare Dashboard](https://dash.cloudflare.com/) 创建 R2 存储桶，并在项目 **设置 → 绑定** 中绑定，变量名称为 `img_r2` |
 | Cloudflare Workers | 创建 R2 存储桶，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，然后重新部署 |
 | Docker / 手动部署 | 无需创建 Cloudflare 存储桶，文件保存在本地 `data/r2` 目录 |
+
+::: tip 公开访问链接
+需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再将完整公开地址填入渠道详情中的 **公开访问链接**。
+:::
 
 ::: tip 提示
 Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作（写入、列出和删除）和 1000 万次 Class B 操作（读取），出站流量免费。

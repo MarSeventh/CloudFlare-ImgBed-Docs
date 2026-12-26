@@ -50,12 +50,15 @@ export default {
 
 Cloudflare R2 is Cloudflare's object storage service.
 
-| Configuration | What to enter or prepare |
+| Deployment | Configuration |
 | --- | --- |
-| Public Access URL | Optional. To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the complete public URL here |
 | Cloudflare Pages | Create an R2 bucket in the [Cloudflare Dashboard](https://dash.cloudflare.com/) and bind it under **Settings → Bindings** with the variable name `img_r2` |
 | Cloudflare Workers | Create an R2 bucket, set `R2_BUCKET_NAME` to its name in [GitHub Secrets](/en/deployment/worker#github-secrets), then redeploy |
 | Docker / manual deployment | No Cloudflare bucket is required. Files are stored in the local `data/r2` directory |
+
+::: tip Public access URL
+To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the complete public URL in the channel details under **Public Access URL**.
+:::
 
 ::: tip Note
 Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (writes, lists and deletes) and 10 million Class B operations (reads) each month at no charge. Egress is free.
