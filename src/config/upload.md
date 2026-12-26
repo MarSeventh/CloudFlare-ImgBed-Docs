@@ -10,6 +10,8 @@ outline: [2, 3]
 
 ### 配置 Telegram 渠道 {#telegram}
 
+先通过 Telegram 的 **@BotFather** 创建 Bot，并准备一个频道。将 Bot 设为频道管理员并授予发布消息权限，然后准备 Bot Token 和 Chat ID。
+
 1. 在 **Telegram** 渠道下点击 **添加渠道**。
 2. 填写渠道名称、从 @BotFather 获取的 **Bot Token** 和频道的 **Chat ID**。如果 ID 以负号开头，请保留负号。
 3. 如果服务器需要通过代理访问 Telegram API，填写 **代理 URL**。
@@ -41,6 +43,8 @@ export default {
 
 ### 配置 R2 渠道 {#r2}
 
+Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docker 和手动部署使用本地 R2，无需创建 Cloudflare 存储桶。
+
 根据部署方式选择对应的配置方法。
 
 - **Cloudflare Pages**：进入项目的 **设置 → 绑定**，添加 R2 存储桶，变量名称填写 `img_r2`，选择已创建的存储桶后重新部署。
@@ -59,6 +63,8 @@ export default {
 
 ### 配置 S3 渠道 {#s3}
 
+先准备一个 S3 兼容存储桶和访问密钥。需要准备 Access Key ID、Secret Access Key、Bucket Name 和 Endpoint，Region 按服务商要求填写。
+
 - **Access Key ID**：访问密钥 ID
 - **Secret Access Key**：机密访问密钥
 - **Bucket Name**：存储桶名称
@@ -69,6 +75,8 @@ export default {
 
 ### 配置 Discord 渠道 {#discord}
 
+先在 [Discord Developer Portal](https://discord.com/developers/applications) 创建应用和 Bot，将 Bot 邀请到目标服务器，并准备启用开发者模式后复制的 Channel ID。
+
 - **渠道名称**：自定义名称
 - **Bot Token**：Discord Bot Token
 - **Channel ID**：Discord 频道 ID
@@ -76,6 +84,8 @@ export default {
 - **代理 URL**：（可选）自定义代理地址
 
 ### 配置 Hugging Face 渠道 {#huggingface}
+
+先准备一个有写入权限的 [Hugging Face Access Token](https://huggingface.co/settings/tokens)。Storage Bucket 还需要在 Token 菜单中生成 S3 凭据，并保存只显示一次的 Secret Access Key。
 
 添加 **HuggingFace** 渠道时选择存储类型。保存后如需切换类型，请另建渠道。
 
@@ -88,7 +98,7 @@ export default {
 
 #### Storage Bucket（推荐）
 
-还需填写在 Hugging Face 上生成的 [S3 密钥](/deployment/prerequisites#hf-bucket)（Access Key ID 和 Secret Access Key），用于读写文件。启用 **容量限制** 后，该渠道的用量达到设定阈值时会暂停上传。
+还需填写在 Hugging Face 上生成的 S3 密钥（Access Key ID 和 Secret Access Key），用于读写文件。启用 **容量限制** 后，该渠道的用量达到设定阈值时会暂停上传。
 
 #### Dataset 仓库
 
@@ -99,6 +109,8 @@ export default {
 :::
 
 ### 配置 WebDAV 渠道 {#webdav-channel}
+
+先准备一个可访问的 WebDAV 服务地址，以及服务要求的用户名和密码。如果需要直接访问公开文件，再准备对应的公开 HTTP/CDN 地址。
 
 - **渠道名称**：自定义名称
 - **WebDAV 基础地址**：WebDAV 服务的完整 URL（如 `https://dav.example.com/remote.php/dav/files/user/imgbed/`）

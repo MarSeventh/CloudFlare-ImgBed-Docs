@@ -44,7 +44,6 @@ export default defineConfig({
             text: 'Deployment',
             collapsed: false,
             items: [
-              { text: 'Prerequisites', link: '/en/deployment/prerequisites' },
               { text: 'Cloudflare Pages Deployment', link: '/en/deployment/pages' },
               { text: 'Cloudflare Workers Deployment', link: '/en/deployment/worker' },
               { text: 'Docker Deployment', link: '/en/deployment/docker' },
@@ -138,7 +137,6 @@ export default defineConfig({
         text: '部署指南',
         collapsed: false,
         items: [
-          { text: '前期准备', link: '/deployment/prerequisites' },
           { text: 'Cloudflare Pages 部署', link: '/deployment/pages' },
           { text: 'Cloudflare Workers 部署', link: '/deployment/worker' },
           { text: 'Docker 部署', link: '/deployment/docker' },

@@ -35,9 +35,9 @@ CloudFlare ImgBed 支持多种部署方式：
 
 ## 🚀 部署指南
 
-### 前期准备
+### 部署准备
 
-无论您选择哪种部署方式，都需要按照所需存储渠道进行一些必要配置，参见 [前期准备](/deployment/prerequisites)。
+先阅读对应的部署指南完成部署。部署完成后，在[上传设置](/config/upload)中按渠道说明准备并添加存储渠道。
 
 ### Cloudflare Pages 部署
 

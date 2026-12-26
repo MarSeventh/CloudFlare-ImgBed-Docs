@@ -35,9 +35,9 @@ CloudFlare ImgBed supports multiple deployment methods:
 
 ## 🚀 Deployment Guide
 
-### Prerequisites
+### Deployment preparation
 
-Regardless of which deployment method you choose, you need to configure some necessary settings according to your desired storage channels. See [Prerequisites](/en/deployment/prerequisites).
+Follow the guide for your deployment method first. After deployment, prepare and add storage channels in [Upload Settings](/en/config/upload) using the instructions for each channel.
 
 ### Cloudflare Pages Deployment
 

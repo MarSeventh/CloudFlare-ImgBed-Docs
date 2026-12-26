@@ -10,6 +10,8 @@ Go to **System Settings → Upload Settings** to add storage channels, restrict 
 
 ### Configure Telegram Channel {#telegram}
 
+Create a Bot through Telegram **@BotFather** and prepare a channel first. Make the Bot a channel administrator with permission to post messages, then prepare the Bot Token and Chat ID.
+
 1. Under **Telegram**, click **Add Channel**.
 2. Enter a channel name, the **Bot Token** from @BotFather and the **Chat ID** of your channel. Keep the leading minus sign if present.
 3. If your server needs a proxy to reach the Telegram API, enter the **Proxy URL**.
@@ -41,6 +43,8 @@ After deploying this Worker, fill in the Worker address in the Proxy URL field.
 
 ### Configure R2 Channel {#r2}
 
+Cloudflare Pages and Workers require an R2 bucket to be created and bound first. Docker and manual deployments use the local R2 channel and do not require a Cloudflare bucket.
+
 Choose the instructions for your deployment.
 
 - **Cloudflare Pages** — Open **Settings → Bindings** in your project, add an R2 bucket binding named `img_r2`, select your bucket and redeploy.
@@ -59,6 +63,8 @@ Cloudflare may charge for R2 usage beyond the free tier.
 
 ### Configure S3 Channel {#s3}
 
+Prepare an S3-compatible bucket and access credentials first. You need the Access Key ID, Secret Access Key, Bucket Name and Endpoint. Enter the Region if your provider requires it.
+
 - **Access Key ID**: Access key ID
 - **Secret Access Key**: Secret access key
 - **Bucket Name**: Bucket name
@@ -69,6 +75,8 @@ Cloudflare may charge for R2 usage beyond the free tier.
 
 ### Configure Discord Channel {#discord}
 
+Create an application and Bot in the [Discord Developer Portal](https://discord.com/developers/applications), invite the Bot to the target server and copy the Channel ID with Developer Mode enabled.
+
 - **Channel Name**: Custom name
 - **Bot Token**: Discord Bot Token
 - **Channel ID**: Discord Channel ID
@@ -76,6 +84,8 @@ Cloudflare may charge for R2 usage beyond the free tier.
 - **Proxy URL**: (Optional) Custom proxy address
 
 ### Configure a Hugging Face Channel {#huggingface}
+
+Prepare a [Hugging Face Access Token](https://huggingface.co/settings/tokens) with write access first. Storage Buckets also require S3 credentials generated from the token menu. Save the Secret Access Key because it is shown only once.
 
 Choose the storage type when adding a **HuggingFace** channel. To switch types later, add a new channel.
 
@@ -88,7 +98,7 @@ Refresh **Channel Details** to sync visibility and storage usage with Hugging Fa
 
 #### Storage Bucket (recommended)
 
-For file transfers, enter the [S3 credentials](/en/deployment/prerequisites#hf-bucket) generated on Hugging Face (**Access Key ID** and **Secret Access Key**). Enable **Quota Limit** to pause uploads when this channel reaches the configured threshold.
+For file transfers, enter the S3 credentials generated on Hugging Face (**Access Key ID** and **Secret Access Key**). Enable **Quota Limit** to pause uploads when this channel reaches the configured threshold.
 
 #### Dataset
 
@@ -99,6 +109,8 @@ Previous versions can still take up space after you delete a file. **Clear histo
 :::
 
 ### Configure WebDAV Channel {#webdav-channel}
+
+Prepare an accessible WebDAV service URL and the username and password it requires. If files should be accessed directly, also prepare a public HTTP/CDN URL.
 
 - **Channel Name**: Custom name
 - **WebDAV Base URL**: Full URL of the WebDAV service (e.g., `https://dav.example.com/remote.php/dav/files/user/imgbed/`)

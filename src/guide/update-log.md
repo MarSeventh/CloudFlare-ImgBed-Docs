@@ -15,6 +15,7 @@ Add Features:
 
 Optimization:
 
+- 部署指南只保留平台相关准备，Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 的配置要求统一放在上传设置对应渠道下
 - KV 索引同步期间可先浏览文件，同步完成后列表自动刷新
 - Cloudflare Workers 支持按同一计划清理到期文件和更新 KV 文件索引
 - 调整移动端登录卡片的字号和间距，统一登录页和上传页的页脚位置
@@ -50,6 +51,7 @@ Add Features:
 
 Optimization:
 
+- 部署指南只保留平台相关准备，渠道所需的账号、密钥和权限已整合到上传设置对应章节
 - KV 索引同步期间可先浏览文件，同步完成后列表自动刷新
 - Cloudflare Workers 支持按同一计划清理到期文件和更新 KV 文件索引
 - 调整移动端登录卡片的字号和间距，统一登录页和上传页的页脚位置
