@@ -10,7 +10,7 @@ outline: [2, 3]
 
 ### ✈️ 配置 Telegram 渠道 {#telegram}
 
-Telegram 适合免费存储图片和小型文件。先通过 [@BotFather](https://t.me/BotFather) 创建 Bot，再准备一个用于存储文件的频道。
+Telegram 适合免费存储图片和小型文件。
 
 #### 准备并配置
 
@@ -18,10 +18,9 @@ Telegram 适合免费存储图片和小型文件。先通过 [@BotFather](https:
 | --- | --- |
 | 渠道名称 | 自定义名称 |
 | Bot Token | 在 Telegram 搜索 **@BotFather**，发送 `/newbot`，按提示创建 Bot 后获取 |
-| Chat ID | 创建频道并将 Bot 设为管理员。发送测试消息后转发给 [@VersaToolsBot](https://t.me/VersaToolsBot) 获取，例如 `-1001234567890` |
+| Chat ID | 创建频道并将 Bot 设为管理员，发送测试消息后转发给 [@VersaToolsBot](https://t.me/VersaToolsBot) 获取。填写时保留 ID 前的 `-`，例如 `-1001234567890` |
+| Bot 权限 | Bot 需要具备发布消息权限 |
 | 代理 URL | 可选。服务器无法访问 Telegram API 时填写代理地址 |
-
-在上传设置中添加 **Telegram** 渠道，填写上表信息并保存。频道 ID 前的 `-` 号必须保留，Bot 需要有发布消息权限。
 
 ::: tip 关于代理配置
 可以使用 Cloudflare Worker 转发 Telegram API。部署代理 Worker 后，将 Worker 地址填入 **代理 URL**。
@@ -52,7 +51,7 @@ export default {
 
 ### 🪣 配置 R2 渠道 {#r2}
 
-Cloudflare Pages 和 Workers 使用 Cloudflare R2，Docker 和手动部署使用本地 R2 目录。
+Cloudflare R2 是 Cloudflare 提供的对象存储服务。
 
 #### 准备并配置
 
@@ -67,7 +66,7 @@ Cloudflare Pages 和 Workers 使用 Cloudflare R2，Docker 和手动部署使用
 需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再把完整公开地址填入渠道详情。
 
 ::: tip 提示
-超出 Cloudflare R2 免费额度后将按官方定价计费。
+Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作和 1000 万次 Class B 操作，出站流量免费。
 :::
 
 ### 🔗 配置 S3 渠道 {#s3}
@@ -103,7 +102,7 @@ S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存
 
 ### 💬 配置 Discord 渠道 {#discord}
 
-Discord 适合存储小型文件。先在 [Discord Developer Portal](https://discord.com/developers/applications) 创建应用和 Bot，并将 Bot 邀请到目标服务器。
+Discord 适合存储小型文件。
 
 #### 准备并配置
 
@@ -112,10 +111,9 @@ Discord 适合存储小型文件。先在 [Discord Developer Portal](https://dis
 | 渠道名称 | 自定义名称 |
 | Bot Token | 在 Developer Portal 的 **Bot → Add Bot** 中创建并复制 |
 | Channel ID | 开启 Discord **用户设置 → 高级 → 开发者模式**，右键目标频道并选择 **复制频道 ID** |
+| Bot 权限 | 将 Bot 邀请到目标服务器，并授予查看频道、发送消息和上传附件的权限 |
 | Is Nitro | Nitro 用户单文件限制为 25MB，普通用户为 10MB |
 | 代理 URL | 可选。自定义代理地址 |
-
-将 Bot 邀请到服务器，并授予发送消息和附件的权限。
 
 ::: warning 注意
 Discord 有接口频率限制，不建议用于大规模并发上传。
@@ -123,7 +121,7 @@ Discord 有接口频率限制，不建议用于大规模并发上传。
 
 ### 🤗 配置 Hugging Face 渠道 {#huggingface}
 
-Hugging Face 支持 **Storage Bucket** 和 **Dataset** 两种存储类型。添加渠道时选择类型，保存后不能直接切换类型。
+Hugging Face 提供 **Storage Bucket** 和 **Dataset** 两种存储类型。
 
 #### 准备并配置
 

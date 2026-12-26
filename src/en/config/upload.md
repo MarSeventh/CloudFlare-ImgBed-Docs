@@ -10,7 +10,7 @@ Go to **System Settings → Upload Settings** to add storage channels, restrict 
 
 ### ✈️ Configure Telegram Channel {#telegram}
 
-Telegram is suitable for free storage of images and small files. Create a Bot through [@BotFather](https://t.me/BotFather), then prepare a channel for storing files.
+Telegram is suitable for free storage of images and small files.
 
 #### Prepare and configure
 
@@ -18,10 +18,9 @@ Telegram is suitable for free storage of images and small files. Create a Bot th
 | --- | --- |
 | Channel Name | A name of your choice |
 | Bot Token | Search for **@BotFather**, send `/newbot` and follow the prompts |
-| Chat ID | Make the Bot an administrator of the target channel, forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot), and copy the returned ID, such as `-1001234567890` |
+| Chat ID | Make the Bot an administrator of the target channel, forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot), and copy the returned ID. Keep the `-` before the ID, such as `-1001234567890` |
+| Bot permissions | The Bot must be allowed to post messages |
 | Proxy URL | Optional. Use it when the server cannot reach the Telegram API |
-
-Add a **Telegram** channel in Upload Settings, enter the values above and save it. Keep the `-` sign before the Chat ID and grant the Bot permission to post messages.
 
 ::: tip Proxy configuration
 You can use a Cloudflare Worker to proxy the Telegram API. Enter the Worker URL as **Proxy URL** after deployment.
@@ -52,7 +51,7 @@ export default {
 
 ### 🪣 Configure R2 Channel {#r2}
 
-Cloudflare Pages and Workers use Cloudflare R2. Docker and manual deployments use the local R2 directory.
+Cloudflare R2 is Cloudflare's object storage service.
 
 #### Prepare and configure
 
@@ -67,7 +66,7 @@ Cloudflare Pages and Workers use Cloudflare R2. Docker and manual deployments us
 To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the public URL in Channel Details.
 
 ::: tip Note
-Usage beyond the Cloudflare R2 free tier is billed at the current official rates.
+Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations and 10 million Class B operations each month at no charge. Egress is free.
 :::
 
 ### 🔗 Configure S3 Channel {#s3}
@@ -103,7 +102,7 @@ The providers above have been tested by the project. Other S3-compatible provide
 
 ### 💬 Configure Discord Channel {#discord}
 
-Discord is suitable for small files. Create an application and Bot in the [Discord Developer Portal](https://discord.com/developers/applications), then invite the Bot to the target server.
+Discord is suitable for small files.
 
 #### Prepare and configure
 
@@ -112,10 +111,9 @@ Discord is suitable for small files. Create an application and Bot in the [Disco
 | Channel Name | A name of your choice |
 | Bot Token | Create the Bot under **Bot → Add Bot** in Developer Portal and copy the token |
 | Channel ID | Enable **User Settings → Advanced → Developer Mode**, right-click the target channel and choose **Copy Channel ID** |
+| Bot permissions | Invite the Bot to the target server and grant access to view channels, send messages and attach files |
 | Is Nitro | Nitro users have a 25MB single-file limit, regular users have 10MB |
 | Proxy URL | Optional. Custom proxy address |
-
-Invite the Bot to the server and grant permission to send messages and attachments.
 
 ::: warning Note
 Discord API rate limits make this channel unsuitable for high-concurrency uploads.
@@ -123,7 +121,7 @@ Discord API rate limits make this channel unsuitable for high-concurrency upload
 
 ### 🤗 Configure a Hugging Face Channel {#huggingface}
 
-Hugging Face supports **Storage Buckets** and **Dataset** repositories. Select the type when adding a channel. The type cannot be changed after saving.
+Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 
 #### Prepare and configure
 
