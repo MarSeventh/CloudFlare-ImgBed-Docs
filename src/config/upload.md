@@ -12,14 +12,11 @@ outline: [2, 3]
 
 Telegram 适合免费存储图片和小型文件。
 
-#### 准备并配置
-
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
 | 渠道名称 | 自定义名称 |
-| Bot Token | 在 Telegram 搜索 **@BotFather**，发送 `/newbot`，按提示创建 Bot 后获取 |
-| Chat ID | 创建频道并将 Bot 设为管理员，发送测试消息后转发给 [@VersaToolsBot](https://t.me/VersaToolsBot) 获取。填写时保留 ID 前的 `-`，例如 `-1001234567890` |
-| Bot 权限 | Bot 需要具备发布消息权限 |
+| Bot Token | 在 Telegram 搜索 [**@BotFather**](https://t.me/BotFather)，发送 `/newbot`，按提示创建 Bot 后获取 |
+| Chat ID | 创建频道并将 Bot 设为管理员，赋予 Bot 发布消息的权限。发送测试消息后转发给 [@VersaToolsBot](https://t.me/VersaToolsBot) 获取。填写时保留 ID 前的 `-`，例如 `-1001234567890` |
 | 代理 URL | 可选。服务器无法访问 Telegram API 时填写代理地址 |
 
 ::: tip 关于代理配置
@@ -53,17 +50,12 @@ export default {
 
 Cloudflare R2 是 Cloudflare 提供的对象存储服务。
 
-#### 准备并配置
-
-| 部署方式 | 准备内容 |
+| 配置项 | 填写说明 |
 | --- | --- |
-| Cloudflare Pages | 在 Cloudflare Dashboard 创建 R2 存储桶，并在项目 **设置 → 绑定** 中绑定，变量名称为 `img_r2` |
+| 公开访问链接 | 可选。需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再将完整公开地址填入此字段 |
+| Cloudflare Pages | 在 [Cloudflare Dashboard](https://dash.cloudflare.com/) 创建 R2 存储桶，并在项目 **设置 → 绑定** 中绑定，变量名称为 `img_r2` |
 | Cloudflare Workers | 创建 R2 存储桶，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，然后重新部署 |
 | Docker / 手动部署 | 无需创建 Cloudflare 存储桶，文件保存在本地 `data/r2` 目录 |
-
-#### 公开访问
-
-需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再把完整公开地址填入渠道详情。
 
 ::: tip 提示
 Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作（写入、列出和删除）和 1000 万次 Class B 操作（读取），出站流量免费。
@@ -73,17 +65,20 @@ Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作�
 
 S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存储服务。
 
-#### 准备并配置
-
 | 字段 | 填写说明 |
 | --- | --- |
+| 渠道名称 | 自定义名称 |
+| Endpoint | 服务端点完整 URL，例如 `https://s3.us-east-005.backblazeb2.com` |
+| CDN 域名 | 可选。设置后优先通过该域名读取文件 |
+| User-Agent | 可选。服务商要求特定 User-Agent 时填写 |
+| Bucket Name | 存储桶名称 |
+| Region | 存储区域，按服务商要求填写，可选 |
 | Access Key ID | 服务商提供的访问密钥 ID |
 | Secret Access Key | 服务商提供的机密访问密钥 |
-| Bucket Name | 存储桶名称 |
-| Endpoint | 服务端点完整 URL，例如 `https://s3.us-east-005.backblazeb2.com` |
 | PathStyle | 某些旧版或自建 S3 服务需要开启 |
-| Region | 存储区域，按服务商要求填写，可选 |
-| CDN 域名 | 可选。设置后优先通过该域名读取文件 |
+| 容量限制 | 可选。启用后填写容量上限和暂停阈值 |
+| 容量上限（GB） | 启用容量限制后填写 |
+| 暂停阈值 | 启用容量限制后填写，达到该比例时暂停上传 |
 
 #### 支持的服务商
 
@@ -104,14 +99,11 @@ S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存
 
 Discord 适合存储小型文件。
 
-#### 准备并配置
-
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
 | 渠道名称 | 自定义名称 |
-| Bot Token | 在 Developer Portal 的 **Bot → Add Bot** 中创建并复制 |
-| Channel ID | 开启 Discord **用户设置 → 高级 → 开发者模式**，右键目标频道并选择 **复制频道 ID** |
-| Bot 权限 | 将 Bot 邀请到目标服务器，并授予查看频道、发送消息和上传附件的权限 |
+| Bot Token | 在 [Discord Developer Portal](https://discord.com/developers/applications) 的 **Bot → Add Bot** 中创建并复制 |
+| Channel ID | 开启 Discord **用户设置 → 高级 → 开发者模式**，右键目标频道并选择 **复制频道 ID**，再将 Bot 邀请到目标服务器并授予查看频道、发送消息和上传附件的权限 |
 | Is Nitro | Nitro 用户单文件限制为 25MB，普通用户为 10MB |
 | 代理 URL | 可选。自定义代理地址 |
 
@@ -123,18 +115,32 @@ Discord 有接口频率限制，不建议用于大规模并发上传。
 
 Hugging Face 提供 **Storage Bucket** 和 **Dataset** 两种存储类型。
 
-#### 准备并配置
+#### Storage Bucket（推荐）
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
-| 存储桶名称 / 仓库名 | 填写完整名称，例如 `username/photos`，组织账号使用组织名 |
+| 存储类型 | 添加渠道时选择 **Storage Bucket**，保存后不能切换类型 |
+| 存储桶名称 | 填写完整名称，例如 `username/photos`，组织账号使用组织名 |
 | Access Token | 在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌 |
+| Access Key ID | 在 Hugging Face 的 Token 菜单选择 **Generate S3 credentials** 后获取 |
+| Secret Access Key | 与 Access Key ID 同时生成，密钥只显示一次 |
 | 新建为私有 | 默认开启。接入已有公开资源时关闭 |
 | 私有 | 编辑渠道时同步修改 Hugging Face 资源可见性 |
+| 容量限制 | 可选。启用后填写容量上限和暂停阈值 |
+| 容量上限（GB） | 启用容量限制后填写 |
+| 暂停阈值 | 启用容量限制后填写，达到该比例时暂停上传 |
 
-**Storage Bucket** 还需要在 Token 菜单选择 **Generate S3 credentials**，保存只显示一次的 Access Key ID 和 Secret Access Key。启用容量限制后，达到阈值会暂停上传。
+#### Dataset
 
-**Dataset** 使用 LFS 直传大文件。渠道详情中的 **文件总大小**统计 `main` 分支当前路径下的文件总大小。
+| 字段 | 获取方式或填写说明 |
+| --- | --- |
+| 存储类型 | 添加渠道时选择 **Dataset**，保存后不能切换类型 |
+| 仓库名 | 在 [Hugging Face](https://huggingface.co/) 创建或选择仓库，填写完整名称，例如 `username/photos` |
+| Access Token | 在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌 |
+| 新建为私有 | 默认开启。接入已有公开仓库时关闭 |
+| 私有 | 编辑渠道时同步修改 Hugging Face 仓库可见性 |
+
+Dataset 使用 LFS 直传大文件。渠道详情中的 **文件总大小**统计 `main` 分支当前路径下的文件总大小。
 
 ::: warning 清理历史记录
 删除文件后，旧版本仍可能占用空间。渠道详情中的 **清理历史记录** 会保留当前文件，清理 `main` 分支的历史版本。其他分支仍可能占用空间，用量统计会延迟更新。
@@ -144,16 +150,18 @@ Hugging Face 提供 **Storage Bucket** 和 **Dataset** 两种存储类型。
 
 WebDAV 适合已有 Nextcloud、Alist、坚果云等 WebDAV 服务的用户。
 
-#### 准备并配置
-
 | 字段 | 填写说明 |
 | --- | --- |
 | 渠道名称 | 自定义名称 |
 | WebDAV 基础地址 | WebDAV 服务完整 URL，例如 `https://dav.example.com/remote.php/dav/files/user/imgbed/` |
-| 用户名 / 密码 | 服务要求的认证信息，可选 |
+| 用户名 | 服务要求的认证用户名，可选 |
+| 密码 | 服务要求的认证密码，可选 |
 | 公开访问链接 | 可选。公开 HTTP/CDN 地址，设置后可直接读取文件 |
 | 自定义请求头 | 可选，JSON 对象格式，例如 `{"X-Api-Key":"value"}` |
 | 自动创建目录 | 上传前自动创建父级目录，默认开启 |
+| 容量限制 | 可选。启用后填写容量上限和暂停阈值 |
+| 容量上限（GB） | 启用容量限制后填写 |
+| 暂停阈值 | 启用容量限制后填写，达到该比例时暂停上传 |
 
 ::: tip 提示
 如果 WebDAV 服务有单独的公开 HTTP/CDN 地址，请填写到 **公开访问链接**。否则图床会通过 WebDAV 地址读取文件，外链访问效果取决于服务商权限。

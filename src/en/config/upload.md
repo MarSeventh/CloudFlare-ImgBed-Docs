@@ -12,14 +12,11 @@ Go to **System Settings → Upload Settings** to add storage channels, restrict 
 
 Telegram is suitable for free storage of images and small files.
 
-#### Prepare and configure
-
 | Field | How to get it or what to enter |
 | --- | --- |
 | Channel Name | A name of your choice |
-| Bot Token | Search for **@BotFather**, send `/newbot` and follow the prompts |
-| Chat ID | Make the Bot an administrator of the target channel, forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot), and copy the returned ID. Keep the `-` before the ID, such as `-1001234567890` |
-| Bot permissions | The Bot must be allowed to post messages |
+| Bot Token | Search for [**@BotFather**](https://t.me/BotFather), send `/newbot` and follow the prompts |
+| Chat ID | Make the Bot an administrator of the target channel and grant it permission to post messages. Forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot) and copy the returned ID. Keep the `-` before the ID, such as `-1001234567890` |
 | Proxy URL | Optional. Use it when the server cannot reach the Telegram API |
 
 ::: tip Proxy configuration
@@ -53,17 +50,12 @@ export default {
 
 Cloudflare R2 is Cloudflare's object storage service.
 
-#### Prepare and configure
-
-| Deployment | What to prepare |
+| Configuration | What to enter or prepare |
 | --- | --- |
-| Cloudflare Pages | Create an R2 bucket in the Cloudflare Dashboard and bind it under **Settings → Bindings** with the variable name `img_r2` |
+| Public Access URL | Optional. To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the complete public URL here |
+| Cloudflare Pages | Create an R2 bucket in the [Cloudflare Dashboard](https://dash.cloudflare.com/) and bind it under **Settings → Bindings** with the variable name `img_r2` |
 | Cloudflare Workers | Create an R2 bucket, set `R2_BUCKET_NAME` to its name in [GitHub Secrets](/en/deployment/worker#github-secrets), then redeploy |
 | Docker / manual deployment | No Cloudflare bucket is required. Files are stored in the local `data/r2` directory |
-
-#### Public access
-
-To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the public URL in Channel Details.
 
 ::: tip Note
 Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (writes, lists and deletes) and 10 million Class B operations (reads) each month at no charge. Egress is free.
@@ -73,17 +65,20 @@ Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (
 
 Use the S3 channel with services compatible with the S3 protocol, such as Amazon S3, Backblaze B2 and Qiniu Cloud.
 
-#### Prepare and configure
-
 | Field | What to enter |
 | --- | --- |
+| Channel Name | A name of your choice |
+| Endpoint | Complete service URL, such as `https://s3.us-east-005.backblazeb2.com` |
+| CDN Domain | Optional. Files are read through this domain first |
+| User-Agent | Optional. Enter one when required by the provider |
+| Bucket Name | Bucket name |
+| Region | Storage region, if required by the provider |
 | Access Key ID | Access key ID from the provider |
 | Secret Access Key | Secret access key from the provider |
-| Bucket Name | Bucket name |
-| Endpoint | Complete service URL, such as `https://s3.us-east-005.backblazeb2.com` |
 | PathStyle | Enable it for some older or self-hosted S3 services |
-| Region | Storage region, if required by the provider |
-| CDN Domain | Optional. Files are read through this domain first |
+| Quota Limit | Optional. Enable it to set a quota and pause threshold |
+| Quota Limit (GB) | Enter it when Quota Limit is enabled |
+| Pause Threshold | Enter it when Quota Limit is enabled. Uploads pause at this percentage |
 
 #### Supported providers
 
@@ -104,14 +99,11 @@ The providers above have been tested by the project. Other S3-compatible provide
 
 Discord is suitable for small files.
 
-#### Prepare and configure
-
 | Field | How to get it or what to enter |
 | --- | --- |
 | Channel Name | A name of your choice |
-| Bot Token | Create the Bot under **Bot → Add Bot** in Developer Portal and copy the token |
-| Channel ID | Enable **User Settings → Advanced → Developer Mode**, right-click the target channel and choose **Copy Channel ID** |
-| Bot permissions | Invite the Bot to the target server and grant access to view channels, send messages and attach files |
+| Bot Token | Create the Bot under **Bot → Add Bot** in the [Discord Developer Portal](https://discord.com/developers/applications) and copy the token |
+| Channel ID | Enable **User Settings → Advanced → Developer Mode**, right-click the target channel and choose **Copy Channel ID**, then invite the Bot to the target server and grant access to view channels, send messages and attach files |
 | Is Nitro | Nitro users have a 25MB single-file limit, regular users have 10MB |
 | Proxy URL | Optional. Custom proxy address |
 
@@ -123,18 +115,32 @@ Discord API rate limits make this channel unsuitable for high-concurrency upload
 
 Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 
-#### Prepare and configure
+#### Storage Bucket (recommended)
 
 | Field | How to get it or what to enter |
 | --- | --- |
-| Bucket Name / Repository Name | Enter the full name, such as `username/photos`. Use the organization name for an organization resource |
+| Storage Type | Select **Storage Bucket** when adding the channel. The type cannot be changed after saving |
+| Bucket Name | Enter the full name, such as `username/photos`. Use the organization name for an organization resource |
 | Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
+| Access Key ID | Choose **Generate S3 credentials** from the Hugging Face token menu |
+| Secret Access Key | Generated with the Access Key ID and shown only once |
 | Create as private | Enabled by default. Disable it for an existing public resource |
 | Private | Editing this setting also updates visibility on Hugging Face |
+| Quota Limit | Optional. Enable it to set a quota and pause threshold |
+| Quota Limit (GB) | Enter it when Quota Limit is enabled |
+| Pause Threshold | Enter it when Quota Limit is enabled. Uploads pause at this percentage |
 
-For **Storage Buckets**, choose **Generate S3 credentials** in the token menu and save the Access Key ID and Secret Access Key because the secret is shown only once. Enable Quota Limit to pause uploads at the configured threshold.
+#### Dataset
 
-For **Dataset**, large files upload through LFS. **File total** in Channel Details shows the total size of files currently on the `main` branch by path.
+| Field | How to get it or what to enter |
+| --- | --- |
+| Storage Type | Select **Dataset** when adding the channel. The type cannot be changed after saving |
+| Repository Name | Create or select a repository on [Hugging Face](https://huggingface.co/) and enter its full name, such as `username/photos` |
+| Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
+| Create as private | Enabled by default. Disable it for an existing public repository |
+| Private | Editing this setting also updates repository visibility on Hugging Face |
+
+Dataset uploads large files through LFS. **File total** in Channel Details shows the total size of files currently on the `main` branch by path.
 
 ::: warning Clear history
 Previous versions can still take up space after deletion. **Clear history** in Channel Details keeps the current files and removes the history on `main`. Other branches may still use storage, and usage statistics update with a delay.
@@ -144,16 +150,18 @@ Previous versions can still take up space after deletion. **Clear history** in C
 
 WebDAV is suitable for existing services such as Nextcloud, Alist and Nutstore.
 
-#### Prepare and configure
-
 | Field | What to enter |
 | --- | --- |
 | Channel Name | A name of your choice |
 | WebDAV Base URL | Full service URL, such as `https://dav.example.com/remote.php/dav/files/user/imgbed/` |
-| Username / Password | Service credentials, if required |
+| Username | Service username, if required |
+| Password | Service password, if required |
 | Public Access URL | Optional. Public HTTP/CDN URL for direct file reads |
 | Custom Headers | Optional JSON object, such as `{"X-Api-Key":"value"}` |
 | Auto Create Directory | Creates parent directories before upload, enabled by default |
+| Quota Limit | Optional. Enable it to set a quota and pause threshold |
+| Quota Limit (GB) | Enter it when Quota Limit is enabled |
+| Pause Threshold | Enter it when Quota Limit is enabled. Uploads pause at this percentage |
 
 ::: tip Note
 If your WebDAV service provides a separate public HTTP/CDN URL, enter it as **Public Access URL**. Otherwise, files are read through WebDAV and external access depends on the provider's permissions.
