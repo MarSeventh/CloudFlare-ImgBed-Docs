@@ -66,7 +66,7 @@ Cloudflare R2 是 Cloudflare 提供的对象存储服务。
 需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再把完整公开地址填入渠道详情。
 
 ::: tip 提示
-Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作和 1000 万次 Class B 操作，出站流量免费。
+Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作（写入、列出和删除）和 1000 万次 Class B 操作（读取），出站流量免费。
 :::
 
 ### 🔗 配置 S3 渠道 {#s3}

@@ -66,7 +66,7 @@ Cloudflare R2 is Cloudflare's object storage service.
 To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the public URL in Channel Details.
 
 ::: tip Note
-Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations and 10 million Class B operations each month at no charge. Egress is free.
+Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (writes, lists and deletes) and 10 million Class B operations (reads) each month at no charge. Egress is free.
 :::
 
 ### 🔗 Configure S3 Channel {#s3}
