@@ -9,6 +9,8 @@ Add Features:
 - Enable image descriptions and text recognition in [AI Settings](../config/ai). Generate descriptions on upload or in File Details, where you can also extract text
 - In File Management, choose the title or image description as alt text when copying Markdown and HTML links. The title is the default
 - Set a default model in AI Settings or choose a separate model for each feature
+- Hugging Face channels support Storage Buckets and Dataset repositories, using S3 credentials and LFS for their respective file workflows
+- Hugging Face Channel Details can sync resource visibility and active storage usage
 - [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
 
 Optimization:
@@ -41,11 +43,17 @@ Upgrade note: After updating an existing D1 deployment, run the [database migrat
 
 ## 2026.12.26
 
+Add Features:
+
+- Hugging Face channels support Storage Buckets and Dataset repositories. Storage Buckets use S3 credentials, while Datasets support direct LFS uploads for large files
+- Channel Details can refresh Hugging Face visibility and active storage usage
+
 Optimization:
 
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
 - Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
 - Adjusted text size and spacing on mobile login forms and aligned the footers on the login and upload pages
+- Segmented controls now keep their labels aligned and skip repositioning animation when a dialog or menu opens
 
 Fix Bugs:
 

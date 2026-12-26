@@ -34,6 +34,7 @@
 | --- | --- |
 | `BASIC_USER`、`BASIC_PASS`、`AUTH_CODE` | [认证管理](./security#auth) |
 | `TG_BOT_TOKEN`、`TG_CHAT_ID`、`TG_PROXY_URL` | [Telegram 渠道](./upload#telegram) |
+| `HF_TOKEN`、`HF_REPO`、`HF_PRIVATE` | [Hugging Face 渠道](./upload#huggingface)（仅适用于 Dataset） |
 | `ALLOWED_DOMAINS`、`WhiteList_Mode` | [访问管理](./security#access) |
 | `ModerateContentApiKey` | [图像审查](./security#image-review) |
 | `AllowRandom` | [随机图像 API](./other#random) |

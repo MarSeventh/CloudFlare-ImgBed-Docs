@@ -9,6 +9,8 @@ Add Features:
 - [智能设置](../config/ai)新增图片描述和文字识别。支持上传后自动生成描述，也可在文件详情中手动生成描述或提取文字
 - 文件管理新增「描述内容偏好」，复制 Markdown 和 HTML 链接时可选择标题或图片描述，默认使用标题
 - 智能设置新增默认模型，各项功能可跟随默认模型或单独选择模型
+- Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型，分别使用 S3 密钥和 LFS 处理文件
+- Hugging Face 渠道详情可同步资源可见性和有效文件占用
 - [智能设置](../config/ai)新增 OpenAI Responses 和 Anthropic Messages 协议，支持从供应商拉取模型列表，搜索并批量添加模型
 
 Optimization:
@@ -41,11 +43,17 @@ Fix Bugs:
 
 ## 2026.12.26
 
+Add Features:
+
+- Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型。Storage Bucket 使用 S3 密钥读写，Dataset 支持大文件 LFS 直传
+- 渠道详情可刷新 Hugging Face 的可见性和有效文件占用
+
 Optimization:
 
 - KV 索引同步期间可先浏览文件，同步完成后列表自动刷新
 - Cloudflare Workers 支持按同一计划清理到期文件和更新 KV 文件索引
 - 调整移动端登录卡片的字号和间距，统一登录页和上传页的页脚位置
+- 统一选择控件的文字对齐和切换反馈，打开弹窗或菜单时不再播放选项重定位动画
 
 Fix Bugs:
 

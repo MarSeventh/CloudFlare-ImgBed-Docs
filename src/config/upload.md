@@ -75,15 +75,27 @@ export default {
 - **Is Nitro**：是否为 Nitro 用户（Nitro 用户单文件限制为 25MB，普通用户为 10MB）
 - **代理 URL**：（可选）自定义代理地址
 
-### 配置 HuggingFace 渠道 {#huggingface}
+### 配置 Hugging Face 渠道 {#huggingface}
 
-- **渠道名称**：自定义名称
-- **Token**：HuggingFace Access Token（从 https://huggingface.co/settings/tokens 获取）
-- **Repo**：仓库名称（格式：username/repo-name，用户名须填写正确，会自动创建 dataset 类型仓库）
-- **Is Private**：是否为私有仓库
+添加 **HuggingFace** 渠道时选择存储类型。保存后如需切换类型，请另建渠道。
 
-::: tip 提示
-HuggingFace 渠道支持大文件直传，适合上传超过 20MB 的文件。对于大文件，系统会自动使用 LFS 协议进行分片上传。
+- **存储桶名称**或**仓库名**：填写完整名称，如 `username/photos`。使用组织账号时，将 `username` 换成组织名
+- **Access Token**：两种类型都需要有写入权限的[访问令牌](https://huggingface.co/settings/tokens)，用于创建和管理存储桶或仓库
+- **新建为私有**：默认开启，首次上传时自动创建私有存储桶或仓库。接入已有的公开存储桶或仓库时，请关闭此项
+- **私有**：编辑渠道时修改此项会同步更改 Hugging Face 上的可见性。图床外链的访问权限由[安全设置](./security)控制
+
+在 **渠道详情** 中刷新可同步 Hugging Face 上的可见性和已用空间。
+
+#### Storage Bucket（推荐）
+
+还需填写在 Hugging Face 上生成的 [S3 密钥](/deployment/prerequisites#hf-bucket)（Access Key ID 和 Secret Access Key），用于读写文件。启用 **容量限制** 后，该渠道的用量达到设定阈值时会暂停上传。
+
+#### Dataset 仓库
+
+大文件通过 LFS 直传。渠道详情中的 **有效文件占用** 只统计 `main` 分支的现有文件。
+
+::: warning 清理历史记录
+删除文件后，旧版本仍可能占用空间。渠道详情中的 **清理历史记录** 会保留当前文件，永久清除整个仓库 `main` 分支的历史版本。其他分支仍可能占用空间，[用量统计](https://huggingface.co/docs/hub/storage-limits)会在 36 小时内更新。
 :::
 
 ### 配置 WebDAV 渠道 {#webdav-channel}

@@ -83,23 +83,19 @@ curl -X POST 'https://your.domain/upload?authCode=YOUR_CODE&uploadChannel=telegr
 - **Cloudflare Pages 部署**：单次请求体上限 **100MB**
 - **Telegram 渠道**：单文件上限 **20MB**（超过自动服务端分片）
 - **Discord 渠道**：免费 **10MB** / Nitro **25MB**
-- **HuggingFace 渠道**：普通上传走后端代理，受 CF Workers CPU 时间限制，建议大文件使用直传方式（见下文）
+- **HuggingFace 渠道**：上传大文件时，Storage Bucket 使用分块上传，Dataset 使用[大文件直传](#huggingface-大文件直传)。
 :::
 
-## 分块上传（Telegram / R2 / S3 / Discord）
+## 分块上传
 
-当文件较大时，客户端可将文件切分为多个分块，逐块上传后由服务端合并。适用于 `telegram`、`cfr2`、`s3`、`discord` 四个渠道。
-
-::: warning HuggingFace 渠道不支持分块上传
-HuggingFace 渠道有独立的大文件直传流程，请参考下方 [HuggingFace 大文件直传](#huggingface-大文件直传) 章节。
-:::
+客户端将文件切分为多个分块，逐块上传后由服务端合并。
 
 ### 推荐分块大小
 
 | 渠道 | 推荐分块大小 | 说明 |
 |------|-------------|------|
 | `telegram` | **16MB** | Telegram Bot getFile 下载限制 20MB，留 4MB 安全余量 |
-| `cfr2` / `s3` | **5MB - 20MB** | 遵循 S3 Multipart Upload 规范，最小 5MB |
+| `cfr2` / `s3` / `huggingface` (Storage Bucket) | **5MB - 20MB** | 遵循 S3 Multipart Upload 规范，最小 5MB |
 | `discord` | **8MB** | 免费用户 10MB 限制，留余量 |
 
 ### 上传流程
@@ -110,6 +106,8 @@ HuggingFace 渠道有独立的大文件直传流程，请参考下方 [HuggingFa
 
 创建上传会话，获取 `uploadId`。
 
+当 `uploadChannel=huggingface` 时，Storage Bucket 会返回 `uploadId`。如果响应中包含 `storageType: "dataset"`，请使用返回的 `channelName` 进行[大文件直传](#huggingface-大文件直传)。
+
 **Query 参数：**
 
 | 参数名 | 类型 | 必需 | 说明 |
@@ -117,7 +115,7 @@ HuggingFace 渠道有独立的大文件直传流程，请参考下方 [HuggingFa
 | `authCode` | string | 否 | 上传认证码 |
 | `initChunked` | boolean | 是 | 固定为 `true` |
 | `expire` | string | 否 | 文件有效期，规则同普通上传；初始化时校验，合并请求需携带相同的值 |
-| `uploadChannel` | string | 否 | 上传渠道：`telegram`、`cfr2`、`s3`、`discord` |
+| `uploadChannel` | string | 否 | 上传渠道：`telegram`、`cfr2`、`s3`、`discord`、`huggingface` |
 | `channelName` | string | 否 | 指定渠道名称（多渠道场景），可通过 `/api/channels` 获取可用列表 |
 
 **Body 参数（FormData）：**
@@ -165,7 +163,7 @@ FormData:
 |--------|------|------|------|
 | `authCode` | string | 否 | 上传认证码 |
 | `chunked` | boolean | 是 | 固定为 `true` |
-| `uploadChannel` | string | 否 | 上传渠道：`telegram`、`cfr2`、`s3`、`discord` |
+| `uploadChannel` | string | 否 | 上传渠道：`telegram`、`cfr2`、`s3`、`discord`、`huggingface` |
 | `channelName` | string | 否 | 指定渠道名称（多渠道场景），可通过 `/api/channels` 获取可用列表 |
 
 **Body 参数（FormData）：**
@@ -221,7 +219,7 @@ FormData:
 | `chunked` | boolean | 是 | 固定为 `true` |
 | `merge` | boolean | 是 | 固定为 `true` |
 | `expire` | string | 否 | 文件有效期，需与初始化时相同 |
-| `uploadChannel` | string | 否 | 上传渠道：`telegram`、`cfr2`、`s3`、`discord` |
+| `uploadChannel` | string | 否 | 上传渠道：`telegram`、`cfr2`、`s3`、`discord`、`huggingface` |
 | `channelName` | string | 否 | 指定渠道名称（多渠道场景），可通过 `/api/channels` 获取可用列表 |
 | `returnFormat` | string | 否 | 链接格式：`default`（`/file/id`）、`full`（完整链接） |
 | `responseFormat` | string | 否 | JSON 结构：`array`（默认数组）、`object`（单文件对象） |
@@ -283,14 +281,7 @@ POST /upload?authCode=YOUR_CODE&cleanup=true&uploadId=xxx&totalChunks=5
 
 ## HuggingFace 大文件直传
 
-HuggingFace 渠道采用独立的上传流程，**文件由客户端直接上传到 HuggingFace LFS 存储**，CF Workers 仅负责签名和提交，从而绕过 Cloudflare 的 100MB 请求体限制和 CPU 时间限制。
-
-### 上传方式选择
-
-| 场景 | 方式 | 说明 |
-|------|------|------|
-| 小文件（< 20MB） | 普通上传 `/upload?uploadChannel=huggingface` | 文件经由后端代理上传 |
-| 大文件（≥ 20MB） | 直传流程（三步） | 客户端直传 HuggingFace S3，后端只做签名和提交 |
+直传适用于 **Dataset**。网页端对小于 20 MB 的文件使用普通上传，达到 20 MB 时将文件直接上传到 Hugging Face LFS，再向服务端提交文件引用。
 
 ### 直传流程
 
@@ -315,7 +306,7 @@ HuggingFace 渠道采用独立的上传流程，**文件由客户端直接上传
 | `fileSize` | integer | 是 | 文件大小（字节） |
 | `sha256` | string | 是 | 文件 SHA-256 哈希（hex） |
 | `fileSample` | string | 是 | 文件前 512 字节的 Base64 |
-| `channelName` | string | 否 | 指定渠道名称（多渠道场景），可通过 `/api/channels` 获取可用列表 |
+| `channelName` | string | 否 | Dataset 渠道名称。若已初始化分块上传，使用初始化响应中的 `channelName` |
 | `uploadNameType` | string | 否 | 命名方式：`default`（前缀_原名）、`index`（仅前缀）、`origin`（仅原名）、`short`（短链接） |
 | `uploadFolder` | string | 否 | 上传目录，相对路径，如 `img/test` |
 
@@ -352,19 +343,19 @@ Authorization: Bearer <API_TOKEN>
   "oid": "e3b0c44298fc1c149afbf4c8996fb924...",
   "uploadAction": {
     "href": "https://s3.amazonaws.com/...",
-    "header": { ... }
+    "header": {}
   }
 }
 ```
 
 **关键字段说明：**
-- `needsLfs: false`：文件无需 LFS（极小的文本文件），直接跳到第三步提交
-- `alreadyExists: true`：文件已存在于 LFS，跳过第二步直接提交
-- `uploadAction.header.chunk_size`：如果存在此字段，说明 HuggingFace 要求分片上传，`header` 中的零填充数字键（`"00001"`, `"00002"`, ...）为各分片的预签名上传 URL
+- `needsLfs: false`：请改用普通上传，传入 `uploadChannel=huggingface` 和返回的 `channelName`。
+- `alreadyExists: true`：文件已存在于 LFS，跳到第三步提交。
+- `uploadAction.header.chunk_size`：分片上传时每个分片的大小，单位为字节。
 
-#### 第二步：上传文件到 HuggingFace S3
+#### 第二步：上传文件
 
-根据 `uploadAction` 返回的信息，客户端直接上传到 HuggingFace 的 S3 存储。
+使用 `uploadAction` 返回的地址和请求头，将文件直接上传到 Hugging Face LFS。图床的 API 令牌只用于请求图床接口。
 
 **基本上传**（无 `chunk_size`）：
 
@@ -376,10 +367,11 @@ Body: <文件二进制内容>
 
 **分片上传**（有 `chunk_size`）：
 
-将文件按 `chunk_size` 切分，依次 PUT 到 `header["00001"]`、`header["00002"]` ... 对应的 URL，收集每个响应的 `ETag`。全部上传完成后，POST 到 `uploadAction.href` 完成合并：
+将文件按 `chunk_size` 切分，依次 PUT 到 `header["00001"]`、`header["00002"]` ... 对应的 URL，收集每个响应的 `ETag`。全部上传完成后，使用与第一步相同的认证方式向图床提交合并请求。
 
 ```
 POST <uploadAction.href>
+Authorization: Bearer <API_TOKEN>
 Content-Type: application/vnd.git-lfs+json
 
 {
@@ -405,7 +397,7 @@ Content-Type: application/vnd.git-lfs+json
 | `fileSize` | integer | 是 | 文件大小（字节） |
 | `fileName` | string | 否 | 文件名 |
 | `fileType` | string | 否 | 文件 MIME 类型 |
-| `channelName` | string | 否 | 指定渠道名称（多渠道场景），可通过 `/api/channels` 获取可用列表 |
+| `channelName` | string | 否 | 使用第一步返回的 `channelName`，确保提交到同一 Dataset 仓库 |
 
 **请求示例：**
 

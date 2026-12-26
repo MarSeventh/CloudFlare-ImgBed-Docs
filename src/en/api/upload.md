@@ -83,23 +83,19 @@ curl -X POST 'https://your.domain/upload?authCode=YOUR_CODE&uploadChannel=telegr
 - **Cloudflare Pages deployment**: max request body **100MB**
 - **Telegram channel**: single file max **20MB** (auto server-side chunking beyond this)
 - **Discord channel**: free **10MB** / Nitro **25MB**
-- **HuggingFace channel**: basic upload proxied through backend, limited by CF Workers CPU time. Use direct upload for large files (see below)
+- **HuggingFace**: For large files, use chunked uploads for Storage Buckets and [direct uploads](#huggingface-direct-upload) for Datasets.
 :::
 
-## Chunked Upload (Telegram / R2 / S3 / Discord)
+## Chunked Upload
 
-For large files, the client splits the file into chunks, uploads them individually, then requests the server to merge. Supported for `telegram`, `cfr2`, `s3`, and `discord` channels.
-
-::: warning HuggingFace does NOT support chunked upload
-HuggingFace has its own direct upload flow for large files. See [HuggingFace Direct Upload](#huggingface-direct-upload) below.
-:::
+Split the file into chunks, upload each chunk, then ask the server to merge them.
 
 ### Recommended Chunk Sizes
 
 | Channel | Recommended Size | Notes |
 |---------|-----------------|-------|
 | `telegram` | **16MB** | Telegram Bot getFile download limit is 20MB, 4MB safety margin |
-| `cfr2` / `s3` | **5MB - 20MB** | Follows S3 Multipart Upload spec, minimum 5MB |
+| `cfr2` / `s3` / `huggingface` (Storage Bucket) | **5MB - 20MB** | Follows S3 Multipart Upload spec, minimum 5MB |
 | `discord` | **8MB** | Free user limit is 10MB, leave margin |
 
 ### Upload Flow
@@ -110,6 +106,8 @@ Chunked upload has three steps: **Initialize → Upload Chunks → Merge**.
 
 Create an upload session and obtain an `uploadId`.
 
+For `uploadChannel=huggingface`, a Storage Bucket returns an `uploadId`. If the response contains `storageType: "dataset"`, use the returned `channelName` for [direct upload](#huggingface-direct-upload).
+
 **Query Parameters:**
 
 | Parameter | Type | Required | Description |
@@ -117,7 +115,7 @@ Create an upload session and obtain an `uploadId`.
 | `authCode` | string | No | Upload authentication code |
 | `initChunked` | boolean | Yes | Set to `true` |
 | `expire` | string | No | File expiry, same rules as a basic upload; validated at initialization, and the merge request must send the same value |
-| `uploadChannel` | string | No | Storage channel: `telegram`, `cfr2`, `s3`, `discord` |
+| `uploadChannel` | string | No | Storage channel: `telegram`, `cfr2`, `s3`, `discord`, `huggingface` |
 | `channelName` | string | No | Specific channel name (multi-channel scenarios). Get available list via `/api/channels` |
 
 **Body Parameters (FormData):**
@@ -165,7 +163,7 @@ Split the file by the recommended chunk size and upload each chunk. Each request
 |-----------|------|----------|-------------|
 | `authCode` | string | No | Upload authentication code |
 | `chunked` | boolean | Yes | Set to `true` |
-| `uploadChannel` | string | No | Storage channel: `telegram`, `cfr2`, `s3`, `discord` |
+| `uploadChannel` | string | No | Storage channel: `telegram`, `cfr2`, `s3`, `discord`, `huggingface` |
 | `channelName` | string | No | Specific channel name (multi-channel scenarios). Get available list via `/api/channels` |
 
 **Body Parameters (FormData):**
@@ -221,7 +219,7 @@ After all chunks are uploaded, request a merge. The merge process is **synchrono
 | `chunked` | boolean | Yes | Set to `true` |
 | `merge` | boolean | Yes | Set to `true` |
 | `expire` | string | No | File expiry, same value as at initialization |
-| `uploadChannel` | string | No | Storage channel: `telegram`, `cfr2`, `s3`, `discord` |
+| `uploadChannel` | string | No | Storage channel: `telegram`, `cfr2`, `s3`, `discord`, `huggingface` |
 | `channelName` | string | No | Specific channel name (multi-channel scenarios). Get available list via `/api/channels` |
 | `returnFormat` | string | No | Link format: `default` (`/file/id`), `full` (full URL) |
 | `responseFormat` | string | No | JSON shape: `array` (default), `object` (single file object) |
@@ -283,14 +281,7 @@ POST /upload?authCode=YOUR_CODE&cleanup=true&uploadId=xxx&totalChunks=5
 
 ## HuggingFace Direct Upload
 
-The HuggingFace channel uses a dedicated upload flow where **the client uploads directly to HuggingFace LFS storage**. CF Workers only handle signing and committing, bypassing Cloudflare's 100MB request body limit and CPU time constraints.
-
-### Choosing Upload Method
-
-| Scenario | Method | Notes |
-|----------|--------|-------|
-| Small files (< 20MB) | Basic upload `/upload?uploadChannel=huggingface` | File proxied through backend |
-| Large files (≥ 20MB) | Direct upload (3 steps) | Client uploads directly to HuggingFace S3 |
+This flow applies to **Datasets**. The web client uses a basic upload for files under 20 MB. For files of 20 MB or more, it uploads the content directly to Hugging Face LFS and submits the file reference to the server.
 
 ### Direct Upload Flow
 
@@ -315,7 +306,7 @@ The client must pre-compute:
 | `fileSize` | integer | Yes | File size in bytes |
 | `sha256` | string | Yes | File SHA-256 hash (hex) |
 | `fileSample` | string | Yes | Base64 of first 512 bytes |
-| `channelName` | string | No | Specific channel name (multi-channel scenarios). Get available list via `/api/channels` |
+| `channelName` | string | No | Name of the Dataset channel. If you initialized a chunked upload, use the returned `channelName`. |
 | `uploadNameType` | string | No | Naming: `default` (prefix_original), `index` (prefix only), `origin` (original only), `short` (short link) |
 | `uploadFolder` | string | No | Upload directory, relative path, e.g. `img/test` |
 
@@ -352,19 +343,19 @@ Authorization: Bearer <API_TOKEN>
   "oid": "e3b0c44298fc1c149afbf4c8996fb924...",
   "uploadAction": {
     "href": "https://s3.amazonaws.com/...",
-    "header": { ... }
+    "header": {}
   }
 }
 ```
 
 **Key fields:**
-- `needsLfs: false` — file doesn't need LFS (tiny text files), skip to Step 3
-- `alreadyExists: true` — file already in LFS, skip Step 2 and go to Step 3
-- `uploadAction.header.chunk_size` — if present, HuggingFace requires multipart upload; zoro-padding numeric keys (`"00001"`, `"00002"`, ...) in `header` are pre-signed URLs for each part
+- `needsLfs: false` — Use a basic upload with `uploadChannel=huggingface` and the returned `channelName`.
+- `alreadyExists: true` — The file is already in LFS. Skip to Step 3.
+- `uploadAction.header.chunk_size` — For multipart uploads, this gives the size of each part in bytes.
 
-#### Step 2: Upload File to HuggingFace S3
+#### Step 2: Upload the file
 
-Upload directly to HuggingFace S3 storage using the `uploadAction` info.
+Use the URL and headers in `uploadAction` to upload directly to Hugging Face LFS. Only send your ImgBed API token to your ImgBed server.
 
 **Basic upload** (no `chunk_size`):
 
@@ -376,10 +367,11 @@ Body: <file binary content>
 
 **Multipart upload** (has `chunk_size`):
 
-Split the file by `chunk_size`, PUT each part to `header["00001"]`, `header["00002"]`, etc., collecting the `ETag` from each response. After all parts are uploaded, complete the upload:
+Split the file by `chunk_size`, PUT each part to `header["00001"]`, `header["00002"]`, etc., collecting the `ETag` from each response. Send the completion request to ImgBed with the same authentication used in Step 1.
 
 ```
 POST <uploadAction.href>
+Authorization: Bearer <API_TOKEN>
 Content-Type: application/vnd.git-lfs+json
 
 {
@@ -405,7 +397,7 @@ After upload, call the commit endpoint to register the file in the system databa
 | `fileSize` | integer | Yes | File size in bytes |
 | `fileName` | string | No | File name |
 | `fileType` | string | No | File MIME type |
-| `channelName` | string | No | Specific channel name (multi-channel scenarios). Get available list via `/api/channels` |
+| `channelName` | string | No | Use the `channelName` returned in Step 1 to commit to the same Dataset. |
 
 **Request Example:**
 

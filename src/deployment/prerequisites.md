@@ -11,7 +11,7 @@
 | Cloudflare R2 | 无文件大小限制、企业级性能 | 超出10G免费额度后收费，需要绑定支付方式 |
 | S3 兼容存储 | 选择多样、价格灵活 | 根据服务商定价 |
 | Discord | 完全免费、简单易用 | 大于10MB文件需分片存储 |
-| HuggingFace | 完全免费、支持大文件直传 | 需要 HuggingFace 账号 |
+| Hugging Face | 可选 Storage Bucket 或 Dataset 仓库 | 存储额度取决于账号套餐 |
 | WebDAV | 兼容性广、支持自建存储 | 根据服务商定价 |
 
 ## 2. Telegram Bot 渠道
@@ -100,7 +100,7 @@
 - `S3_ENDPOINT`：服务端点 URL
 - `S3_REGION`：存储区域（可选）
 
-## 5. Discord 渠道（由 _[@林酱](https://github.com/lintonxue00)_ 佬贡献）
+## 5. Discord 渠道
 
 ### 5.1 创建 Discord Bot
 
@@ -123,22 +123,17 @@
 - Discord 官方有接口频率限制，不建议将此渠道用作大规模并发场景
 :::
 
-## 6. HuggingFace 渠道（由 _[@林酱](https://github.com/lintonxue00)_ 佬贡献）
+## 6. Hugging Face 渠道
 
-### 6.1 创建 HuggingFace 账号
+注册 [Hugging Face](https://huggingface.co/) 账号，在 [Access Tokens](https://huggingface.co/settings/tokens) 中创建有写入权限的令牌。在[上传设置](/config/upload#huggingface)中添加 **HuggingFace** 渠道，选择以下一种存储类型。
 
-- 访问 [HuggingFace](https://huggingface.co/) 并注册账号
+### 6.1 Storage Bucket（推荐） {#hf-bucket}
 
-### 6.2 获取 Access Token
+[存储桶](https://huggingface.co/docs/hub/storage-buckets)通过 S3 协议读写文件。在令牌菜单中选择 **Generate S3 credentials**，保存 **Access Key ID** 和 **Secret Access Key**。机密访问密钥仅显示一次。
 
-- 登录后访问 [Token 设置页面](https://huggingface.co/settings/tokens)
-- 点击 "New token" 创建新 Token
-- 选择 "Write" 权限
-- 复制生成的 Token
+### 6.2 Dataset 仓库
 
-::: tip 提示
-HuggingFace 渠道支持大文件直传，推荐用于上传超过 20MB 的文件。
-:::
+Dataset 仓库保留文件的历史版本，只需准备 Access Token。
 
 ## 7. WebDAV 渠道
 

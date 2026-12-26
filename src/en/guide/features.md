@@ -15,7 +15,7 @@ CloudFlare ImgBed provides rich features to meet the needs of different users.
   - Recursive folder upload while preserving relative directory structure
 - **Real-time Progress Display**: Shows real-time progress during upload
 - **Optional Image Optimization**: Compress images or convert them to WebP before upload
-- **Large File Support**: Chunked uploads for Telegram, R2, S3, and Discord, plus Hugging Face LFS direct upload
+- **Large File Support**: Chunked uploads for Telegram, R2, S3, and Discord, plus multipart uploads to Hugging Face buckets and direct LFS uploads to datasets
 - **Upload Retry**: Automatically switch to another available channel when an upload fails
 
 ### Storage Channels
@@ -26,7 +26,7 @@ CloudFlare ImgBed provides rich features to meet the needs of different users.
 | Cloudflare R2 | Subject to Cloudflare plan, request-body, and object limits | Integrated with Cloudflare deployments and supports chunked uploads |
 | S3-compatible Storage | Depends on the provider | Supports many object storage services, custom endpoints, and CDNs |
 | Discord | Usually 10 MB per part or 25 MB with Nitro; larger files can be chunked | Simple setup for lightweight use |
-| Hugging Face | Subject to platform policies | LFS large-file direct upload and private dataset repositories |
+| Hugging Face | Subject to platform policies | S3-compatible Storage Buckets (recommended) or direct LFS uploads to Dataset repositories |
 | WebDAV | Depends on the provider | Connect self-hosted or third-party WebDAV services |
 
 Exact limits and costs depend on the current policies of the selected provider and deployment platform.

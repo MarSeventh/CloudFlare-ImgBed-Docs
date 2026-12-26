@@ -13,7 +13,7 @@ The project supports different storage channels as backend storage. Each channel
 | Cloudflare R2 | No file size limit, enterprise-grade performance | Charges after 10GB free quota, requires payment method |
 | S3 Compatible Storage | Diverse options, flexible pricing | Pricing varies by provider |
 | Discord | Completely free, simple and easy to use | Files larger than 10MB need to be stored in chunks |
-| HuggingFace | Completely free, supports large file direct upload | Requires HuggingFace account |
+| Hugging Face | Storage Buckets or Dataset repositories | Storage allowance depends on the account plan |
 | WebDAV | Wide compatibility, supports self-hosted storage | Pricing varies by provider |
 
 ## 2. Telegram Bot Channel
@@ -96,7 +96,7 @@ The above are tested S3 compatible storage providers. Other S3 compatible provid
 - `S3_ENDPOINT`: Service endpoint URL
 - `S3_REGION`: Storage region (optional)
 
-## 5. Discord Channel (by _[@林酱](https://github.com/lintonxue00)_)
+## 5. Discord Channel
 
 ### 5.1 Create Discord Bot
 
@@ -119,22 +119,17 @@ The above are tested S3 compatible storage providers. Other S3 compatible provid
 - Discord has API rate limits, not recommended for high-concurrency scenarios
 :::
 
-## 6. HuggingFace Channel (by _[@林酱](https://github.com/lintonxue00)_)
+## 6. Hugging Face Channel
 
-### 6.1 Create HuggingFace Account
+Create a [Hugging Face](https://huggingface.co/) account and generate an [Access Token](https://huggingface.co/settings/tokens) with write access. In [Upload Settings](/en/config/upload#huggingface), add a **HuggingFace** channel and select one of the following storage types.
 
-- Visit [HuggingFace](https://huggingface.co/) and register an account
+### 6.1 Storage Bucket (recommended) {#hf-bucket}
 
-### 6.2 Get Access Token
+[Storage Buckets](https://huggingface.co/docs/hub/storage-buckets) use S3 for file transfers. Open the token menu, select **Generate S3 credentials** and save the **Access Key ID** and **Secret Access Key**. The secret is shown only once.
 
-- After logging in, visit [Token Settings Page](https://huggingface.co/settings/tokens)
-- Click "New token" to create a new Token
-- Select "Write" permission
-- Copy the generated Token
+### 6.2 Dataset
 
-::: tip Note
-HuggingFace channel supports large file direct upload, recommended for uploading files larger than 20MB.
-:::
+A Dataset repository keeps a version history and only requires the Access Token.
 
 ## 7. WebDAV Channel
 

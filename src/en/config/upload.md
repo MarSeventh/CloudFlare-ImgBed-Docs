@@ -75,15 +75,27 @@ Cloudflare may charge for R2 usage beyond the free tier.
 - **Is Nitro**: Whether the account is Nitro (Nitro users have 25MB single file limit, regular users have 10MB)
 - **Proxy URL**: (Optional) Custom proxy address
 
-### Configure HuggingFace Channel {#huggingface}
+### Configure a Hugging Face Channel {#huggingface}
 
-- **Channel Name**: Custom name
-- **Token**: HuggingFace Access Token (obtain from https://huggingface.co/settings/tokens)
-- **Repo**: Repository name (format: username/repo-name, username must be filled correctly, it will automatically create a dataset type repository)
-- **Is Private**: Whether the repository is private
+Choose the storage type when adding a **HuggingFace** channel. To switch types later, add a new channel.
 
-::: tip Note
-HuggingFace channel supports large file direct upload, suitable for uploading files larger than 20MB. For large files, the system will automatically use LFS protocol for chunked uploads.
+- **Bucket Name** or **Repository Name**: Enter `owner/name`, where `owner` is your username or organization, e.g. `username/photos`.
+- **Access Token**: Both types require a [token with write access](https://huggingface.co/settings/tokens) to create and manage buckets or repositories.
+- **Create as private**: Enabled by default. The first upload creates the bucket or repository if needed. When connecting an existing public resource, turn this option off.
+- **Private**: Changing this setting updates visibility on Hugging Face. [Security settings](./security) control access to ImgBed links.
+
+Refresh **Channel Details** to sync visibility and storage usage with Hugging Face.
+
+#### Storage Bucket (recommended)
+
+For file transfers, enter the [S3 credentials](/en/deployment/prerequisites#hf-bucket) generated on Hugging Face (**Access Key ID** and **Secret Access Key**). Enable **Quota Limit** to pause uploads when this channel reaches the configured threshold.
+
+#### Dataset
+
+Large files upload directly via LFS. **Active files** in Channel Details shows the total size of the files currently on the `main` branch.
+
+::: warning Clear history
+Previous versions can still take up space after you delete a file. **Clear history** in the channel details keeps the current files and permanently removes all previous versions on the repository’s `main` branch. Other branches may still use storage. [Storage usage](https://huggingface.co/docs/hub/storage-limits) updates within 36 hours.
 :::
 
 ### Configure WebDAV Channel {#webdav-channel}

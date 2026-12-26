@@ -15,7 +15,7 @@ CloudFlare ImgBed 提供了丰富的功能特性，满足不同用户的需求�
   - 递归文件夹上传，并保留相对目录结构
 - **实时进度显示**：上传过程中显示实时进度
 - **可选图片优化**：支持上传前压缩图片或转换为 WebP
-- **大文件支持**：Telegram、R2、S3 和 Discord 支持分块上传，Hugging Face 支持 LFS 直传
+- **大文件支持**：Telegram、R2、S3 和 Discord 支持分块上传，Hugging Face 支持存储桶分块上传和 Dataset 仓库 LFS 直传
 - **失败重试**：可自动切换可用渠道重试上传
 
 ### 存储渠道
@@ -26,7 +26,7 @@ CloudFlare ImgBed 提供了丰富的功能特性，满足不同用户的需求�
 | Cloudflare R2 | 受 Cloudflare 套餐、请求体和对象限制 | 与 Cloudflare 部署集成，支持分块上传 |
 | S3 兼容存储 | 取决于服务商 | 可接入多种对象存储，支持自定义 Endpoint 与 CDN |
 | Discord | 单片通常为 10 MB，Nitro 通常为 25 MB，较大文件可分片 | 配置简单，适合轻量使用 |
-| Hugging Face | 受平台策略限制 | 支持 LFS 大文件直传和私有数据集仓库 |
+| Hugging Face | 受平台策略限制 | 推荐通过 S3 接入 Storage Bucket，Dataset 仓库支持 LFS 直传 |
 | WebDAV | 取决于服务商 | 可接入自建或第三方 WebDAV 服务 |
 
 具体限制和费用以所选服务商及部署平台的当前规则为准。

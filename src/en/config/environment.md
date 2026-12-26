@@ -34,6 +34,7 @@ For new deployments, configure these options in the admin panel. If you are migr
 | --- | --- |
 | `BASIC_USER`, `BASIC_PASS`, `AUTH_CODE` | [Authentication Management](./security#auth) |
 | `TG_BOT_TOKEN`, `TG_CHAT_ID`, `TG_PROXY_URL` | [Telegram channel](./upload#telegram) |
+| `HF_TOKEN`, `HF_REPO`, `HF_PRIVATE` | [Hugging Face channel](./upload#huggingface) (Dataset only) |
 | `ALLOWED_DOMAINS`, `WhiteList_Mode` | [Access Management](./security#access) |
 | `ModerateContentApiKey` | [Image Review](./security#image-review) |
 | `AllowRandom` | [Random Image API](./other#random) |
