@@ -57,7 +57,7 @@ Cloudflare R2 是 Cloudflare 提供的对象存储服务。
 | Docker / 手动部署 | 无需创建 Cloudflare 存储桶，文件保存在本地 `data/r2` 目录 |
 
 ::: tip 公开访问链接
-需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再将完整公开地址填入渠道详情中的 **公开访问链接**。
+需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再在编辑渠道时将完整公开地址填入 **公开访问链接**。
 :::
 
 ::: tip 提示

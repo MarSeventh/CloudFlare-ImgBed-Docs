@@ -57,7 +57,7 @@ Cloudflare R2 is Cloudflare's object storage service.
 | Docker / manual deployment | No Cloudflare bucket is required. Files are stored in the local `data/r2` directory |
 
 ::: tip Public access URL
-To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the complete public URL in the channel details under **Public Access URL**.
+To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then edit the channel and enter the complete public URL under **Public Access URL**.
 :::
 
 ::: tip Note
