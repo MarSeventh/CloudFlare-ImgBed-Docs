@@ -56,11 +56,9 @@ Cloudflare R2 是 Cloudflare 提供的对象存储服务。
 | Cloudflare Workers | 创建 R2 存储桶，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，然后重新部署 |
 | Docker / 手动部署 | 无需创建 Cloudflare 存储桶，文件保存在本地 `data/r2` 目录 |
 
-::: tip 公开访问链接
+::: tip R2 配置说明
 需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再在编辑渠道时将完整公开地址填入 **公开访问链接**。
-:::
 
-::: tip 容量限制
 编辑 R2 渠道时可以开启容量限制，设置容量上限和停用阈值。达到停用阈值后，渠道会停用上传。
 :::
 
@@ -99,7 +97,7 @@ S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存
 | MinIO | 全球 | 开源 S3 兼容存储 |
 
 ::: tip 提示
-以上服务商经过项目测试。其他 S3 兼容服务商可能存在接口差异，请先确认其支持对象读写和分片上传。
+其他 S3 兼容服务商不保证兼容。
 :::
 
 ### 💬 配置 Discord 渠道 {#discord}

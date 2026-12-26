@@ -56,11 +56,9 @@ Cloudflare R2 is Cloudflare's object storage service.
 | Cloudflare Workers | Create an R2 bucket, set `R2_BUCKET_NAME` to its name in [GitHub Secrets](/en/deployment/worker#github-secrets), then redeploy |
 | Docker / manual deployment | No Cloudflare bucket is required. Files are stored in the local `data/r2` directory |
 
-::: tip Public access URL
+::: tip R2 configuration
 To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then edit the channel and enter the complete public URL under **Public Access URL**.
-:::
 
-::: tip Quota limit
 When editing an R2 channel, you can enable Quota Limit and set a quota and disable threshold. Uploads are disabled when the threshold is reached.
 :::
 
@@ -99,7 +97,7 @@ Use the S3 channel with services compatible with the S3 protocol, such as Amazon
 | MinIO | Global | Open-source S3-compatible storage |
 
 ::: tip Note
-The providers above have been tested by the project. Other S3-compatible providers may have interface differences. Confirm that they support object reads, writes and multipart uploads before use.
+Compatibility with other S3-compatible providers is not guaranteed.
 :::
 
 ### 💬 Configure Discord Channel {#discord}
