@@ -76,7 +76,8 @@ export default defineConfig({
               { text: 'List API', link: '/en/api/list' },
               { text: 'Random Image API', link: '/en/api/random' },
               { text: 'Token Management API', link: '/en/api/token' },
-              { text: 'WebDAV', link: '/en/api/webdav' }
+              { text: 'WebDAV', link: '/en/api/webdav' },
+              { text: 'MCP Integration', link: '/en/mcp/' }
             ]
           },
           {
@@ -170,7 +171,8 @@ export default defineConfig({
           { text: '列出 API', link: '/api/list' },
           { text: '随机图 API', link: '/api/random' },
           { text: 'Token 管理 API', link: '/api/token' },
-          { text: 'WebDAV', link: '/api/webdav' }
+          { text: 'WebDAV', link: '/api/webdav' },
+          { text: 'MCP 接入', link: '/mcp/' }
         ]
       },
       {
