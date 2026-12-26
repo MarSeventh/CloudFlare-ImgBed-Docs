@@ -4,9 +4,11 @@ outline: [2, 3]
 
 # Upload Settings
 
-Go to **System Settings → Upload Settings** to add storage channels, restrict file formats and set file expiry.
+Go to **System Settings → Upload Settings** to manage storage channels, restrict file formats and set file expiry.
 
 ## Upload Channel Management
+
+Channel names link uploaded files to their storage channel and cannot be changed after creation. Names must be unique within each channel type and may contain Chinese characters, English letters, digits, underscores and hyphens, but no spaces. Telegram, S3, Discord, Hugging Face and WebDAV support load balancing. When enabled, uploads without a specified channel are distributed across enabled channels. When disabled, the first channel is used. The first activation of Quota Limit calculates existing file sizes.
 
 ### ✈️ Configure Telegram Channel {#telegram}
 
@@ -17,10 +19,10 @@ Telegram is suitable for free storage of images and small files.
 | Channel Name | A name of your choice |
 | Bot Token | Search for [**@BotFather**](https://t.me/BotFather), send `/newbot` and follow the prompts |
 | Chat ID | Make the Bot an administrator of the target channel and grant it permission to post messages. Forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot) and copy the returned ID. Keep the `-` before the ID, such as `-1001234567890` |
-| Proxy URL | Optional. Use it when the server cannot reach the Telegram API |
+| Proxy Domain | Optional. Enter the domain only, without a protocol, when the server cannot reach the Telegram API |
 
 ::: tip Proxy configuration
-You can use a Cloudflare Worker to proxy the Telegram API. Enter the Worker URL as **Proxy URL** after deployment.
+You can use a Cloudflare Worker to proxy the Telegram API. Enter the Worker domain as **Proxy Domain** after deployment.
 
 <details>
 <summary>View a Cloudflare Worker proxy example</summary>
@@ -50,6 +52,8 @@ export default {
 
 Cloudflare R2 is Cloudflare's object storage service.
 
+The R2 channel is provided automatically after the deployment binding is configured. It cannot be added manually in the admin panel.
+
 | Deployment | Configuration |
 | --- | --- |
 | Cloudflare Pages | Create an R2 bucket in the [Cloudflare Dashboard](https://dash.cloudflare.com/) and bind it under **Settings → Bindings** with the variable name `img_r2` |
@@ -57,7 +61,7 @@ Cloudflare R2 is Cloudflare's object storage service.
 | Docker / manual deployment | No Cloudflare bucket is required. Files are stored in the local `data/r2` directory |
 
 ::: tip R2 configuration
-To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then edit the channel and enter the complete public URL under **Public Access URL**.
+To access R2 files through a public URL, open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then edit the channel and enter the complete public URL under **Public Access URL**.
 
 When editing an R2 channel, you can enable Quota Limit and set a quota and disable threshold. Uploads are disabled when the threshold is reached.
 :::
@@ -77,7 +81,7 @@ Use the S3 channel with services compatible with the S3 protocol, such as Amazon
 | CDN Domain | Optional. Files are read through this domain first |
 | User-Agent | Optional. Enter one when required by the provider |
 | Bucket Name | Bucket name |
-| Region | Storage region, if required by the provider |
+| Region | Storage region required by the provider. Use `auto` if unsure |
 | Access Key ID | Access key ID from the provider |
 | Secret Access Key | Secret access key from the provider |
 | PathStyle | Enable it for some older or self-hosted S3 services |
@@ -110,7 +114,7 @@ Discord is suitable for small files.
 | Bot Token | Create the Bot under **Bot → Add Bot** in the [Discord Developer Portal](https://discord.com/developers/applications) and copy the token |
 | Channel ID | Enable **User Settings → Advanced → Developer Mode**, right-click the target channel and choose **Copy Channel ID**, then invite the Bot to the target server and grant access to view channels, send messages and attach files |
 | Is Nitro | Nitro users have a 25MB single-file limit, regular users have 10MB |
-| Proxy URL | Optional. Custom proxy address |
+| Proxy Domain | Optional. Enter the proxy domain only, without a protocol |
 
 ::: warning Note
 Discord API rate limits make this channel unsuitable for high-concurrency uploads.
@@ -126,9 +130,9 @@ Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 | --- | --- |
 | Storage Type | Select **Storage Bucket** when adding the channel. The type cannot be changed after saving |
 | Bucket Name | Enter the full name, such as `username/photos`. Use the organization name for an organization resource. A missing resource is created on the first upload |
-| Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
-| Access Key ID | S3 credentials are tied to an Access Token. On the [Access Tokens](https://huggingface.co/settings/tokens) page, open the edit menu on the right of the token entry and choose **Generate S3 credentials** |
-| Secret Access Key | Generated with the Access Key ID and shown only once |
+| Access Token | Used to create buckets, change visibility and query usage. Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
+| Access Key ID | S3 credentials are tied to an Access Token and are used to upload, read and delete files. On the [Access Tokens](https://huggingface.co/settings/tokens) page, open the edit menu on the right of the token entry and choose **Generate S3 credentials** |
+| Secret Access Key | Generated with the Access Key ID and shown only once. Used to upload, read and delete files |
 | Create as private | Enabled by default. Disable it for an existing public resource |
 | Private | Editing this setting also updates visibility on Hugging Face |
 | Quota Limit | Optional. Enable it to set a quota and disable threshold |
@@ -141,7 +145,7 @@ Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 | --- | --- |
 | Storage Type | Select **Dataset** when adding the channel. The type cannot be changed after saving |
 | Repository Name | Enter the full name, such as `username/photos`. A missing repository is created on the first upload |
-| Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
+| Access Token | Used to create repositories, change visibility and upload files. Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
 | Create as private | Enabled by default. Disable it for an existing public repository |
 | Private | Editing this setting also updates repository visibility on Hugging Face |
 
@@ -177,7 +181,7 @@ Enable this setting to control which file extensions can be uploaded. It is off 
 - **Whitelist**: allow only the selected formats; select at least one before enabling it.
 - **Blacklist**: block the selected formats.
 - **Formats**: select or enter extensions such as `jpg`, `pdf` or `tar.gz`. Letter case does not matter.
-- **Common format groups**: quickly add images, videos, audio, documents or archives, then add or remove individual formats.
+- **Common format groups**: quickly add images, videos, audio, documents or archives, then add or remove individual formats. Up to 200 extensions are supported.
 
 Click **Save** to apply your choices. Rejected uploads show a format-not-allowed message; the same rules apply to API uploads. Files without an extension are blocked in whitelist mode and allowed in blacklist mode. If the upload page converts a file to WebP, the `webp` rule applies. Existing files remain available and can still be renamed.
 
