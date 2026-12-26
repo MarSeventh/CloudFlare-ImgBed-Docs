@@ -35,10 +35,6 @@ CloudFlare ImgBed 支持多种部署方式：
 
 ## 🚀 部署指南
 
-### 部署准备
-
-先阅读对应的部署指南完成部署。部署完成后，在[上传设置](/config/upload)中按渠道说明准备并添加存储渠道。
-
 ### Cloudflare Pages 部署
 
 基于 Cloudflare Pages 的部署方式，无需服务器，通过 Dashboard 可视化操作，支持自动更新，适合大多数用户，参见 [Cloudflare Pages 部署指南](/deployment/pages)。
@@ -54,14 +50,3 @@ CloudFlare ImgBed 支持多种部署方式：
 ### 手动部署
 
 手动搭建项目环境并部署，适合有开发经验的用户，参见 [手动部署指南](/deployment/manual)。
-
-
-## 🎉 下一步
-
-恭喜！您已经成功部署了 CloudFlare ImgBed。现在可以：
-
-- [上传设置](/config/upload) - 添加存储渠道，设置上传格式和文件有效期
-- [网页设置](/config/page) - 自定义站点外观和上传页默认选项
-- [查看 API 文档](/api/upload) - 集成到您的应用
-- [了解功能特性](/guide/features) - 发掘更多可能性
-

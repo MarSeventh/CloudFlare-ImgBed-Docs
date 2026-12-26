@@ -35,10 +35,6 @@ CloudFlare ImgBed supports multiple deployment methods:
 
 ## 🚀 Deployment Guide
 
-### Deployment preparation
-
-Follow the guide for your deployment method first. After deployment, prepare and add storage channels in [Upload Settings](/en/config/upload) using the instructions for each channel.
-
 ### Cloudflare Pages Deployment
 
 Cloudflare Pages-based deployment requires no server, with visual Dashboard setup and automatic updates, suitable for most users. See [Cloudflare Pages Deployment Guide](/en/deployment/pages).
@@ -54,12 +50,3 @@ Docker-based deployment method is suitable for users with server resources. See 
 ### Manual Deployment
 
 Manually build the project environment and deploy, suitable for users with development experience. See [Manual Deployment Guide](/en/deployment/manual).
-
-## 🎉 Next Steps
-
-Congratulations! You have successfully deployed CloudFlare ImgBed. Now you can:
-
-- [Upload Settings](/en/config/upload) - Add storage channels, restrict file formats and set file expiry
-- [Page Settings](/en/config/page) - Customize the site appearance and upload defaults
-- [View API Documentation](/en/api/upload) - Integrate into your applications
-- [Learn About Features](/en/guide/features) - Discover more possibilities
