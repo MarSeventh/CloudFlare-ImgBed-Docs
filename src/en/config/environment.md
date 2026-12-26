@@ -1,8 +1,8 @@
 # Environment Variables
 
-Most settings are available under **System Settings** in the admin panel. Use the deployment environment for the AI encryption secret, scheduled maintenance and server options.
+Most settings are available under **System Settings** in the admin panel. Set the AI encryption secret, scheduled maintenance and server options through environment variables.
 
-## Runtime variables and scheduled maintenance
+## Where to set variables
 
 - **Cloudflare Pages** — Open **Settings → Variables and Secrets** in your project. Choose the production or preview environment, then redeploy.
 - **Cloudflare Workers** — When deploying with GitHub Actions, add runtime variables to the [`WORKER_VARS` secret](/en/deployment/worker#worker-vars). Set `MAINTENANCE_CRON` as a separate repository secret, then run the deployment workflow again.
@@ -10,6 +10,8 @@ Most settings are available under **System Settings** in the admin panel. Use th
 - **Manual deployment** — Set variables in the environment that starts the Node.js process, then restart it.
 
 Keep secrets out of source control. On Pages, use the secret type. In `WORKER_VARS`, set `type` to `"secret"` for sensitive values.
+
+## Available variables
 
 | Variable | Applies to | Purpose |
 | --- | --- | --- |
