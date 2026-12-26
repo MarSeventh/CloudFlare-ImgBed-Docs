@@ -2,25 +2,21 @@
 
 Most settings are available under **System Settings** in the admin panel. Use the deployment environment for the AI encryption secret, scheduled maintenance and server options.
 
-## Where to set variables
+## Runtime variables and scheduled maintenance
 
 - **Cloudflare Pages** — Open **Settings → Variables and Secrets** in your project. Choose the production or preview environment, then redeploy.
-- **Cloudflare Workers** — When deploying with GitHub Actions, add runtime variables to the [`WORKER_VARS` secret](/en/deployment/worker#worker-vars). Set the maintenance schedule separately, then run the deployment workflow again.
+- **Cloudflare Workers** — When deploying with GitHub Actions, add runtime variables to the [`WORKER_VARS` secret](/en/deployment/worker#worker-vars). Set `MAINTENANCE_CRON` as a separate repository secret, then run the deployment workflow again.
 - **Docker** — Add variables to the service's `environment` section in `docker-compose.yml` and recreate the container.
 - **Manual deployment** — Set variables in the environment that starts the Node.js process, then restart it.
 
 Keep secrets out of source control. On Pages, use the secret type. In `WORKER_VARS`, set `type` to `"secret"` for sensitive values.
-
-## Runtime settings
 
 | Variable | Applies to | Purpose |
 | --- | --- | --- |
 | `AI_CONFIG_SECRET` | All deployments | A random secret of at least 32 characters for encrypting provider API keys. See [AI Settings](./ai#ai-secret) before changing it. |
 | `MAINTENANCE_CRON` | Workers, Node.js and Docker | Five-field [maintenance schedule](./upload#expiry-cleanup) for expiry cleanup and index maintenance. Node.js and Docker run every 10 minutes by default when unset. Use `off` to disable it. Workers create no trigger when it is unset. |
 | `PORT` | Node.js and Docker | Listening port, default `8080`. If you change it in Docker, update the container port mapping too. |
-| `sampleRate` | Deployments with telemetry enabled | Fraction of requests sampled for performance tracing, from `0` to `1`. Missing or invalid values default to `1`. |
-
-## Scheduled maintenance
+| `sampleRate` | Pages, Workers, Node.js and Docker | Fraction of requests sampled for remote telemetry, from `0` to `1`. Missing or invalid values default to `1`. |
 
 Set `MAINTENANCE_CRON` as a [GitHub Actions secret](/en/deployment/worker#github-secrets) for Workers, or as a runtime variable for Node.js and Docker. The same schedule runs [expired file cleanup](./upload#expiry-cleanup) and maintains the KV file index. We recommend `*/30 * * * *` to run every 30 minutes.
 

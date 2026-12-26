@@ -127,7 +127,7 @@ Hugging Face 提供 **Storage Bucket** 和 **Dataset** 两种存储类型。
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
 | 存储类型 | 添加渠道时选择 **Storage Bucket**，保存后不能切换类型 |
-| 存储桶名称 | 填写完整名称，例如 `username/photos`，组织账号使用组织名 |
+| 存储桶名称 | 填写完整名称，例如 `username/photos`，组织账号使用组织名。资源不存在时会在首次上传时自动创建 |
 | Access Token | 在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌 |
 | Access Key ID | S3 凭据与 Access Token 绑定。在 [Access Tokens](https://huggingface.co/settings/tokens) 页面找到对应令牌，点击条目右侧的编辑菜单并选择 **Generate S3 credentials** 后获取 |
 | Secret Access Key | 与 Access Key ID 同时生成，密钥只显示一次 |
@@ -142,7 +142,7 @@ Hugging Face 提供 **Storage Bucket** 和 **Dataset** 两种存储类型。
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
 | 存储类型 | 添加渠道时选择 **Dataset**，保存后不能切换类型 |
-| 仓库名 | 在 [Hugging Face](https://huggingface.co/) 创建或选择仓库，填写完整名称，例如 `username/photos` |
+| 仓库名 | 填写完整名称，例如 `username/photos`。仓库不存在时会在首次上传时自动创建 |
 | Access Token | 在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌 |
 | 新建为私有 | 默认开启。接入已有公开仓库时关闭 |
 | 私有 | 编辑渠道时同步修改 Hugging Face 仓库可见性 |

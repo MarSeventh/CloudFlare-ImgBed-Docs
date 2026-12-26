@@ -127,7 +127,7 @@ Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 | Field | How to get it or what to enter |
 | --- | --- |
 | Storage Type | Select **Storage Bucket** when adding the channel. The type cannot be changed after saving |
-| Bucket Name | Enter the full name, such as `username/photos`. Use the organization name for an organization resource |
+| Bucket Name | Enter the full name, such as `username/photos`. Use the organization name for an organization resource. A missing resource is created on the first upload |
 | Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
 | Access Key ID | S3 credentials are tied to an Access Token. On the [Access Tokens](https://huggingface.co/settings/tokens) page, open the edit menu on the right of the token entry and choose **Generate S3 credentials** |
 | Secret Access Key | Generated with the Access Key ID and shown only once |
@@ -142,7 +142,7 @@ Hugging Face provides **Storage Buckets** and **Dataset** repositories.
 | Field | How to get it or what to enter |
 | --- | --- |
 | Storage Type | Select **Dataset** when adding the channel. The type cannot be changed after saving |
-| Repository Name | Create or select a repository on [Hugging Face](https://huggingface.co/) and enter its full name, such as `username/photos` |
+| Repository Name | Enter the full name, such as `username/photos`. A missing repository is created on the first upload |
 | Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
 | Create as private | Enabled by default. Disable it for an existing public repository |
 | Private | Editing this setting also updates repository visibility on Hugging Face |
