@@ -10,72 +10,40 @@ outline: [2, 3]
 
 ### ✈️ 配置 Telegram 渠道 {#telegram}
 
-先通过 Telegram 的 [@BotFather](https://t.me/BotFather) 创建 Bot，再准备一个用于存储文件的频道。
+Telegram 适合免费存储图片和小型文件。先通过 [@BotFather](https://t.me/BotFather) 创建 Bot，再准备一个用于存储文件的频道。
 
-#### 获取 Bot Token
+#### 需要准备
 
-1. 在 Telegram 中搜索 **@BotFather**。
-2. 发送 `/newbot`，按提示输入 Bot 名称和用户名。
-3. 保存 BotFather 返回的 Bot Token，格式类似 `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`。
+| 字段 | 获取方式或填写说明 |
+| --- | --- |
+| 渠道名称 | 自定义名称 |
+| Bot Token | 在 Telegram 搜索 **@BotFather**，发送 `/newbot`，按提示创建 Bot 后获取 |
+| Chat ID | 创建频道并将 Bot 设为管理员。发送测试消息后转发给 [@VersaToolsBot](https://t.me/VersaToolsBot) 获取，例如 `-1001234567890` |
+| 代理 URL | 可选。服务器无法访问 Telegram API 时填写代理地址 |
 
-#### 获取 Chat ID
+#### 配置步骤
 
-1. 创建一个 Telegram 频道，将 Bot 添加为频道管理员并授予发布消息权限。
-2. 在频道中发送一条测试消息，并将消息转发给 [@VersaToolsBot](https://t.me/VersaToolsBot)。
-3. 保存返回的频道 ID，例如 `-1001234567890`。
-
-::: warning 注意
-- 频道 ID 前的 `-` 号必须保留。
-- Bot 必须具有频道管理员权限。
-:::
-
-在上传设置中添加 **Telegram** 渠道，填写渠道名称、Bot Token 和 Chat ID。如果服务器无法访问 Telegram API，再填写代理 URL。
+在上传设置中添加 **Telegram** 渠道，填写上表信息并保存。频道 ID 前的 `-` 号必须保留，Bot 需要有发布消息权限。
 
 ::: tip 关于代理配置
-如果您的服务器无法直接访问 Telegram API，可以配置代理 URL。您可以使用 Cloudflare Worker 搭建简单的代理服务：
-```javascript
-// worker.js
-export default {
-    async fetch(request) {
-        const url = new URL(request.url);
-        const target = `https://api.telegram.org${url.pathname}${url.search}`;
-        const resp = await fetch(target, {
-            method: request.method,
-            headers: request.headers,
-            body: request.body,
-            redirect: 'follow'
-        });
-        return new Response(resp.body, {
-            status: resp.status,
-            headers: resp.headers
-        });
-    }
-};
-```
-部署此 Worker 后，将 Worker 地址填入代理 URL 字段即可。
+可以使用 Cloudflare Worker 转发 Telegram API。部署代理 Worker 后，将 Worker 地址填入 **代理 URL**。
 :::
 
 ### 🪣 配置 R2 渠道 {#r2}
 
-Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docker 和手动部署使用本地 R2，无需创建 Cloudflare 存储桶。
+Cloudflare Pages 和 Workers 使用 Cloudflare R2，Docker 和手动部署使用本地 R2 目录。
 
-根据部署方式选择对应的配置方法。
+#### 需要准备
 
-#### 创建 Cloudflare R2 存储桶
+| 部署方式 | 准备内容 |
+| --- | --- |
+| Cloudflare Pages | 在 Cloudflare Dashboard 创建 R2 存储桶，并在项目 **设置 → 绑定** 中绑定，变量名称为 `img_r2` |
+| Cloudflare Workers | 创建 R2 存储桶，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，然后重新部署 |
+| Docker / 手动部署 | 无需创建 Cloudflare 存储桶，文件保存在本地 `data/r2` 目录 |
 
-1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
-2. 进入 **R2 对象存储**，点击 **创建存储桶**。
-3. 输入存储桶名称并选择存储区域，然后完成创建。
+#### 公开访问
 
-- **Cloudflare Pages**：进入项目的 **设置 → 绑定**，添加 R2 存储桶，变量名称填写 `img_r2`，选择已创建的存储桶后重新部署。
-- **Cloudflare Workers**：使用项目的部署工作流时，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，重新运行部署工作流。
-- **Docker 和手动部署**：内置 R2 渠道将文件保存在本地的 `data/r2` 目录，无需绑定 Cloudflare 存储桶。
-
-部署完成后，在 **上传设置** 中查看 R2 渠道。如需使用[图像审查](./security#image-review)，编辑渠道并填写 R2 公开访问链接。
-
-#### 配置公开访问
-
-如果要启用图像审查，进入 R2 存储桶的 **Settings → Public access**，启用 **Allow Access** 或配置自定义域名，然后将完整公开访问地址填入渠道配置。
+需要使用[图像审查](./security#image-review)时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再把完整公开地址填入渠道详情。
 
 ::: tip 提示
 使用量超出 Cloudflare R2 免费额度后可能产生费用。
@@ -85,7 +53,19 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 
 ### 🔗 配置 S3 渠道 {#s3}
 
-先准备一个 S3 兼容存储桶和访问密钥。需要准备 Access Key ID、Secret Access Key、Bucket Name 和 Endpoint，Region 按服务商要求填写。
+S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存储服务。
+
+#### 需要准备
+
+| 字段 | 填写说明 |
+| --- | --- |
+| Access Key ID | 服务商提供的访问密钥 ID |
+| Secret Access Key | 服务商提供的机密访问密钥 |
+| Bucket Name | 存储桶名称 |
+| Endpoint | 服务端点完整 URL，例如 `https://s3.us-east-005.backblazeb2.com` |
+| PathStyle | 某些旧版或自建 S3 服务需要开启 |
+| Region | 存储区域，按服务商要求填写，可选 |
+| CDN 域名 | 可选。设置后优先通过该域名读取文件 |
 
 #### 支持的服务商
 
@@ -99,86 +79,69 @@ Cloudflare Pages 或 Workers 需要先创建 R2 存储桶并完成绑定。Docke
 | MinIO | 全球 | 开源 S3 兼容存储 |
 
 ::: tip 提示
-以上服务商经过项目测试。其他 S3 兼容服务商可能存在接口差异，请先确认其支持 S3 的对象读写和分片上传。
+以上服务商经过项目测试。其他 S3 兼容服务商可能存在接口差异，请先确认其支持对象读写和分片上传。
 :::
-
-- **Access Key ID**：访问密钥 ID
-- **Secret Access Key**：机密访问密钥
-- **Bucket Name**：存储桶名称
-- **Endpoint**：服务端点（完整 URL，如 https://s3.us-east-005.backblazeb2.com）
-- **PathStyle**：路径样式（如需兼容旧 S3 版本，开启此选项）
-- **Region**：存储区域（可选）
-- **CDN 域名**：（可选）自定义 CDN 加速域名，设置后优先通过 CDN 读取文件
 
 ### 💬 配置 Discord 渠道 {#discord}
 
-先在 [Discord Developer Portal](https://discord.com/developers/applications) 创建应用和 Bot，将 Bot 邀请到目标服务器，并准备启用开发者模式后复制的 Channel ID。
+Discord 适合存储小型文件。先在 [Discord Developer Portal](https://discord.com/developers/applications) 创建应用和 Bot，并将 Bot 邀请到目标服务器。
 
-#### 创建 Discord Bot
+#### 需要准备
 
-1. 打开 Discord Developer Portal，点击 **New Application** 创建应用。
-2. 进入 **Bot** 页面，点击 **Add Bot** 并复制 Bot Token。
+| 字段 | 获取方式或填写说明 |
+| --- | --- |
+| 渠道名称 | 自定义名称 |
+| Bot Token | 在 Developer Portal 的 **Bot → Add Bot** 中创建并复制 |
+| Channel ID | 开启 Discord **用户设置 → 高级 → 开发者模式**，右键目标频道并选择 **复制频道 ID** |
+| Is Nitro | Nitro 用户单文件限制为 25MB，普通用户为 10MB |
+| 代理 URL | 可选。自定义代理地址 |
 
-#### 获取 Channel ID
+#### 配置步骤
 
-1. 在 Discord 客户端的 **用户设置 → 高级** 中开启 **开发者模式**。
-2. 创建用于存储文件的频道，右键点击频道并选择 **复制频道 ID**。
-3. 将 Bot 邀请到服务器，并授予发送消息和附件的权限。
+将 Bot 邀请到服务器，并授予发送消息和附件的权限。
 
 ::: warning 注意
-- 普通用户单文件限制为 10MB，Nitro 用户为 25MB。
-- Discord 有接口频率限制，不建议用于大规模并发上传。
+Discord 有接口频率限制，不建议用于大规模并发上传。
 :::
-
-- **渠道名称**：自定义名称
-- **Bot Token**：Discord Bot Token
-- **Channel ID**：Discord 频道 ID
-- **Is Nitro**：是否为 Nitro 用户（Nitro 用户单文件限制为 25MB，普通用户为 10MB）
-- **代理 URL**：（可选）自定义代理地址
 
 ### 🤗 配置 Hugging Face 渠道 {#huggingface}
 
-先注册 [Hugging Face](https://huggingface.co/) 账号，并在 [Access Tokens](https://huggingface.co/settings/tokens) 中创建有写入权限的 Access Token。Storage Bucket 还需要在 Token 菜单中选择 **Generate S3 credentials**，并保存只显示一次的 Secret Access Key。
+Hugging Face 支持 **Storage Bucket** 和 **Dataset** 两种存储类型。添加渠道时选择类型，保存后不能直接切换类型。
 
-添加 **HuggingFace** 渠道时选择存储类型。保存后如需切换类型，请另建渠道。
+#### 需要准备
 
-- **存储桶名称**或**仓库名**：填写完整名称，如 `username/photos`。使用组织账号时，将 `username` 换成组织名
-- **Access Token**：两种类型都需要有写入权限的[访问令牌](https://huggingface.co/settings/tokens)，用于创建和管理存储桶或仓库
-- **新建为私有**：默认开启，首次上传时自动创建私有存储桶或仓库。接入已有的公开存储桶或仓库时，请关闭此项
-- **私有**：编辑渠道时修改此项会同步更改 Hugging Face 上的可见性。图床外链的访问权限由[安全设置](./security)控制
+| 字段 | 获取方式或填写说明 |
+| --- | --- |
+| 存储桶名称 / 仓库名 | 填写完整名称，例如 `username/photos`，组织账号使用组织名 |
+| Access Token | 在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌 |
+| 新建为私有 | 默认开启。接入已有公开资源时关闭 |
+| 私有 | 编辑渠道时同步修改 Hugging Face 资源可见性 |
 
-在 **渠道详情** 中刷新可同步 Hugging Face 上的可见性和已用空间。
+**Storage Bucket** 还需要在 Token 菜单选择 **Generate S3 credentials**，保存只显示一次的 Access Key ID 和 Secret Access Key。启用容量限制后，达到阈值会暂停上传。
 
-#### Storage Bucket（推荐）
-
-还需填写在 Hugging Face 上生成的 S3 密钥（Access Key ID 和 Secret Access Key），用于读写文件。启用 **容量限制** 后，该渠道的用量达到设定阈值时会暂停上传。
-
-#### Dataset 仓库
-
-大文件通过 LFS 直传。渠道详情中的 **当前文件总大小** 统计 `main` 分支当前路径下的文件总大小。
-
-::: tip 存储统计
-**存储用量**是 Hugging Face 按实际存储对象统计的用量，包含历史版本并对重复内容去重。**当前文件总大小**按文件路径累加，因此两者可能不同，当前文件总大小也可能更大。
-:::
+**Dataset** 使用 LFS 直传大文件。渠道详情中的 **当前文件总大小**统计 `main` 分支当前路径下的文件总大小。
 
 ::: warning 清理历史记录
-删除文件后，旧版本仍可能占用空间。渠道详情中的 **清理历史记录** 会保留当前文件，永久清除整个仓库 `main` 分支的历史版本。其他分支仍可能占用空间，[用量统计](https://huggingface.co/docs/hub/storage-limits)会在 36 小时内更新。
+删除文件后，旧版本仍可能占用空间。渠道详情中的 **清理历史记录** 会保留当前文件，清理 `main` 分支的历史版本。其他分支仍可能占用空间，用量统计会延迟更新。
 :::
 
 ### 🌐 配置 WebDAV 渠道 {#webdav-channel}
 
-WebDAV 可使用 Nextcloud、Alist、坚果云等支持 WebDAV 的服务。先准备一个可访问的 WebDAV 服务地址，以及服务要求的用户名和密码。如果需要直接访问公开文件，再准备对应的公开 HTTP/CDN 地址。
+WebDAV 适合已有 Nextcloud、Alist、坚果云等 WebDAV 服务的用户。
 
-- **渠道名称**：自定义名称
-- **WebDAV 基础地址**：WebDAV 服务的完整 URL（如 `https://dav.example.com/remote.php/dav/files/user/imgbed/`）
-- **用户名**：（可选）WebDAV 认证用户名
-- **密码**：（可选）WebDAV 认证密码
-- **公开访问链接**：（可选）公开 HTTP/CDN 地址，配置后服务端支持直接从该地址读取文件
-- **自定义请求头**：（可选）额外的 HTTP 请求头，JSON 对象格式（如 `{"X-Api-Key":"value"}`）
-- **自动创建目录**：上传文件前自动创建父级目录，默认开启
+#### 需要准备
+
+| 字段 | 填写说明 |
+| --- | --- |
+| 渠道名称 | 自定义名称 |
+| WebDAV 基础地址 | WebDAV 服务完整 URL，例如 `https://dav.example.com/remote.php/dav/files/user/imgbed/` |
+| 用户名 / 密码 | 服务要求的认证信息，可选 |
+| 公开访问链接 | 可选。公开 HTTP/CDN 地址，设置后可直接读取文件 |
+| 自定义请求头 | 可选，JSON 对象格式，例如 `{"X-Api-Key":"value"}` |
+| 自动创建目录 | 上传前自动创建父级目录，默认开启 |
 
 ::: tip 提示
-如果 WebDAV 服务有单独的公开 HTTP/CDN 地址，请填写到 **公开访问链接**。否则图床会通过 WebDAV 地址读取文件，外链访问效果取决于服务商的权限设置。
+如果 WebDAV 服务有单独的公开 HTTP/CDN 地址，请填写到 **公开访问链接**。否则图床会通过 WebDAV 地址读取文件，外链访问效果取决于服务商权限。
 :::
 
 ## 上传格式限制 {#upload-formats}

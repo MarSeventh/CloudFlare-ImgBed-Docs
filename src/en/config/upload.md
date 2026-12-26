@@ -10,72 +10,40 @@ Go to **System Settings → Upload Settings** to add storage channels, restrict 
 
 ### ✈️ Configure Telegram Channel {#telegram}
 
-Create a Bot through Telegram [@BotFather](https://t.me/BotFather), then prepare a channel for storing files.
+Telegram is suitable for free storage of images and small files. Create a Bot through [@BotFather](https://t.me/BotFather), then prepare a channel for storing files.
 
-#### Get the Bot Token
+#### Required information
 
-1. Search for **@BotFather** in Telegram.
-2. Send `/newbot` and follow the prompts to enter a Bot name and username.
-3. Save the Bot Token returned by BotFather. It looks like `123456789:ABCdefGHIjklMNOpqrsTUVwxyz`.
+| Field | How to get it or what to enter |
+| --- | --- |
+| Channel Name | A name of your choice |
+| Bot Token | Search for **@BotFather**, send `/newbot` and follow the prompts |
+| Chat ID | Make the Bot an administrator of the target channel, forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot), and copy the returned ID, such as `-1001234567890` |
+| Proxy URL | Optional. Use it when the server cannot reach the Telegram API |
 
-#### Get the Chat ID
+#### Configure the channel
 
-1. Create a Telegram channel, add the Bot as an administrator and grant it permission to post messages.
-2. Send a test message in the channel and forward it to [@VersaToolsBot](https://t.me/VersaToolsBot).
-3. Save the channel ID, for example `-1001234567890`.
+Add a **Telegram** channel in Upload Settings, enter the values above and save it. Keep the `-` sign before the Chat ID and grant the Bot permission to post messages.
 
-::: warning Note
-- Keep the `-` sign before the channel ID.
-- The Bot must have channel administrator permissions.
-:::
-
-Add a **Telegram** channel in Upload Settings and enter the channel name, Bot Token and Chat ID. Add a Proxy URL only if the server cannot reach the Telegram API directly.
-
-::: tip About Proxy Configuration
-If your server cannot directly access the Telegram API, you can configure a proxy URL. You can use Cloudflare Worker to set up a simple proxy service:
-```javascript
-// worker.js
-export default {
-    async fetch(request) {
-        const url = new URL(request.url);
-        const target = `https://api.telegram.org${url.pathname}${url.search}`;
-        const resp = await fetch(target, {
-            method: request.method,
-            headers: request.headers,
-            body: request.body,
-            redirect: 'follow'
-        });
-        return new Response(resp.body, {
-            status: resp.status,
-            headers: resp.headers
-        });
-    }
-};
-```
-After deploying this Worker, fill in the Worker address in the Proxy URL field.
+::: tip Proxy configuration
+You can use a Cloudflare Worker to proxy the Telegram API. Enter the Worker URL as **Proxy URL** after deployment.
 :::
 
 ### 🪣 Configure R2 Channel {#r2}
 
-Cloudflare Pages and Workers require an R2 bucket to be created and bound first. Docker and manual deployments use the local R2 channel and do not require a Cloudflare bucket.
+Cloudflare Pages and Workers use Cloudflare R2. Docker and manual deployments use the local R2 directory.
 
-Choose the instructions for your deployment.
+#### Required information
 
-#### Create a Cloudflare R2 bucket
+| Deployment | What to prepare |
+| --- | --- |
+| Cloudflare Pages | Create an R2 bucket in the Cloudflare Dashboard and bind it under **Settings → Bindings** with the variable name `img_r2` |
+| Cloudflare Workers | Create an R2 bucket, set `R2_BUCKET_NAME` to its name in [GitHub Secrets](/en/deployment/worker#github-secrets), then redeploy |
+| Docker / manual deployment | No Cloudflare bucket is required. Files are stored in the local `data/r2` directory |
 
-1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Open **R2 Object Storage** and click **Create bucket**.
-3. Enter a bucket name, choose a storage region and create the bucket.
+#### Public access
 
-- **Cloudflare Pages** — Open **Settings → Bindings** in your project, add an R2 bucket binding named `img_r2`, select your bucket and redeploy.
-- **Cloudflare Workers** — If you use the project's deployment workflow, set `R2_BUCKET_NAME` to your bucket name in [GitHub Secrets](/en/deployment/worker#github-secrets) and rerun the workflow.
-- **Docker and manual deployments** — The built-in R2 channel stores files locally in `data/r2`. You can use it without a Cloudflare bucket.
-
-After deployment, check the R2 channel in **Upload Settings**. To use [Image Review](./security#image-review), edit the channel and enter its public R2 URL.
-
-#### Configure public access
-
-To enable Image Review, open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, and enter the complete public URL in the channel settings.
+To use [Image Review](./security#image-review), open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then enter the public URL in Channel Details.
 
 ::: tip Note
 Cloudflare may charge for R2 usage beyond the free tier.
@@ -85,7 +53,19 @@ Cloudflare may charge for R2 usage beyond the free tier.
 
 ### 🔗 Configure S3 Channel {#s3}
 
-Prepare an S3-compatible bucket and access credentials first. You need the Access Key ID, Secret Access Key, Bucket Name and Endpoint. Enter the Region if your provider requires it.
+Use the S3 channel with services compatible with the S3 protocol, such as Amazon S3, Backblaze B2 and Qiniu Cloud.
+
+#### Required information
+
+| Field | What to enter |
+| --- | --- |
+| Access Key ID | Access key ID from the provider |
+| Secret Access Key | Secret access key from the provider |
+| Bucket Name | Bucket name |
+| Endpoint | Complete service URL, such as `https://s3.us-east-005.backblazeb2.com` |
+| PathStyle | Enable it for some older or self-hosted S3 services |
+| Region | Storage region, if required by the provider |
+| CDN Domain | Optional. Files are read through this domain first |
 
 #### Supported providers
 
@@ -102,83 +82,66 @@ Prepare an S3-compatible bucket and access credentials first. You need the Acces
 The providers above have been tested by the project. Other S3-compatible providers may have interface differences. Confirm that they support object reads, writes and multipart uploads before use.
 :::
 
-- **Access Key ID**: Access key ID
-- **Secret Access Key**: Secret access key
-- **Bucket Name**: Bucket name
-- **Endpoint**: Service endpoint (complete URL, e.g., https://s3.us-east-005.backblazeb2.com)
-- **PathStyle**: Path style (enable this option for compatibility with older S3 versions)
-- **Region**: Storage region (optional)
-- **CDN Domain**: (Optional) Custom CDN acceleration domain. When set, the server tries the CDN first when reading files.
-
 ### 💬 Configure Discord Channel {#discord}
 
-Create an application and Bot in the [Discord Developer Portal](https://discord.com/developers/applications), invite the Bot to the target server and copy the Channel ID with Developer Mode enabled.
+Discord is suitable for small files. Create an application and Bot in the [Discord Developer Portal](https://discord.com/developers/applications), then invite the Bot to the target server.
 
-#### Create a Discord Bot
+#### Required information
 
-1. Open Discord Developer Portal and click **New Application**.
-2. Open the **Bot** page, click **Add Bot** and copy the Bot Token.
+| Field | How to get it or what to enter |
+| --- | --- |
+| Channel Name | A name of your choice |
+| Bot Token | Create the Bot under **Bot → Add Bot** in Developer Portal and copy the token |
+| Channel ID | Enable **User Settings → Advanced → Developer Mode**, right-click the target channel and choose **Copy Channel ID** |
+| Is Nitro | Nitro users have a 25MB single-file limit, regular users have 10MB |
+| Proxy URL | Optional. Custom proxy address |
 
-#### Get the Channel ID
+#### Configure the channel
 
-1. Enable **Developer Mode** under **User Settings → Advanced** in Discord.
-2. Create a channel for storing files, right-click it and select **Copy Channel ID**.
-3. Invite the Bot to the server and grant permission to send messages and attachments.
+Invite the Bot to the server and grant permission to send messages and attachments.
 
 ::: warning Note
-- The single-file limit is 10MB for regular users and 25MB for Nitro users.
-- Discord API rate limits make this channel unsuitable for high-concurrency uploads.
+Discord API rate limits make this channel unsuitable for high-concurrency uploads.
 :::
-
-- **Channel Name**: Custom name
-- **Bot Token**: Discord Bot Token
-- **Channel ID**: Discord Channel ID
-- **Is Nitro**: Whether the account is Nitro (Nitro users have 25MB single file limit, regular users have 10MB)
-- **Proxy URL**: (Optional) Custom proxy address
 
 ### 🤗 Configure a Hugging Face Channel {#huggingface}
 
-Create a [Hugging Face](https://huggingface.co/) account and generate an Access Token with write access in [Access Tokens](https://huggingface.co/settings/tokens). Storage Buckets also require **Generate S3 credentials** from the token menu. Save the Secret Access Key because it is shown only once.
+Hugging Face supports **Storage Buckets** and **Dataset** repositories. Select the type when adding a channel. The type cannot be changed after saving.
 
-Choose the storage type when adding a **HuggingFace** channel. To switch types later, add a new channel.
+#### Required information
 
-- **Bucket Name** or **Repository Name**: Enter `owner/name`, where `owner` is your username or organization, e.g. `username/photos`.
-- **Access Token**: Both types require a [token with write access](https://huggingface.co/settings/tokens) to create and manage buckets or repositories.
-- **Create as private**: Enabled by default. The first upload creates the bucket or repository if needed. When connecting an existing public resource, turn this option off.
-- **Private**: Changing this setting updates visibility on Hugging Face. [Security settings](./security) control access to ImgBed links.
+| Field | How to get it or what to enter |
+| --- | --- |
+| Bucket Name / Repository Name | Enter the full name, such as `username/photos`. Use the organization name for an organization resource |
+| Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
+| Create as private | Enabled by default. Disable it for an existing public resource |
+| Private | Editing this setting also updates visibility on Hugging Face |
 
-Refresh **Channel Details** to sync visibility and storage usage with Hugging Face.
+For **Storage Buckets**, choose **Generate S3 credentials** in the token menu and save the Access Key ID and Secret Access Key because the secret is shown only once. Enable Quota Limit to pause uploads at the configured threshold.
 
-#### Storage Bucket (recommended)
-
-For file transfers, enter the S3 credentials generated on Hugging Face (**Access Key ID** and **Secret Access Key**). Enable **Quota Limit** to pause uploads when this channel reaches the configured threshold.
-
-#### Dataset
-
-Large files upload directly via LFS. **Current file total** in Channel Details shows the total size of files currently on the `main` branch by path.
-
-::: tip Storage statistics
-**Storage used** is Hugging Face's storage accounting. It includes previous versions and deduplicates stored objects. **Current file total** adds file sizes by path, so the values can differ and the current file total can be larger.
-:::
+For **Dataset**, large files upload through LFS. **Current file total** in Channel Details shows the total size of files currently on the `main` branch by path.
 
 ::: warning Clear history
-Previous versions can still take up space after you delete a file. **Clear history** in the channel details keeps the current files and permanently removes all previous versions on the repository’s `main` branch. Other branches may still use storage. [Storage usage](https://huggingface.co/docs/hub/storage-limits) updates within 36 hours.
+Previous versions can still take up space after deletion. **Clear history** in Channel Details keeps the current files and removes the history on `main`. Other branches may still use storage, and usage statistics update with a delay.
 :::
 
 ### 🌐 Configure WebDAV Channel {#webdav-channel}
 
-WebDAV works with services such as Nextcloud, Alist and Nutstore. Prepare an accessible WebDAV service URL and the username and password it requires. If files should be accessed directly, also prepare a public HTTP/CDN URL.
+WebDAV is suitable for existing services such as Nextcloud, Alist and Nutstore.
 
-- **Channel Name**: Custom name
-- **WebDAV Base URL**: Full URL of the WebDAV service (e.g., `https://dav.example.com/remote.php/dav/files/user/imgbed/`)
-- **Username**: (Optional) WebDAV authentication username
-- **Password**: (Optional) WebDAV authentication password
-- **Public Access URL**: (Optional) Public HTTP/CDN address. When configured, the server can read files directly from this URL
-- **Custom Headers**: (Optional) Additional HTTP headers in JSON object format (e.g., `{"X-Api-Key":"value"}`)
-- **Auto Create Directory**: Automatically create parent directories before uploading files, enabled by default
+#### Required information
+
+| Field | What to enter |
+| --- | --- |
+| Channel Name | A name of your choice |
+| WebDAV Base URL | Full service URL, such as `https://dav.example.com/remote.php/dav/files/user/imgbed/` |
+| Username / Password | Service credentials, if required |
+| Public Access URL | Optional. Public HTTP/CDN URL for direct file reads |
+| Custom Headers | Optional JSON object, such as `{"X-Api-Key":"value"}` |
+| Auto Create Directory | Creates parent directories before upload, enabled by default |
 
 ::: tip Note
-If your WebDAV service provides a separate public HTTP/CDN URL, enter it as **Public Access URL**. Otherwise, the image bed reads files through the WebDAV URL, and external access depends on the provider's permissions.
+If your WebDAV service provides a separate public HTTP/CDN URL, enter it as **Public Access URL**. Otherwise, files are read through WebDAV and external access depends on the provider's permissions.
 :::
 
 ## Upload Format Restrictions {#upload-formats}
