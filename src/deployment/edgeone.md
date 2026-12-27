@@ -8,16 +8,15 @@ EdgeOne Makers 是腾讯云提供的 Serverless 部署平台，适合希望使�
 
 ## 🔑 第二步：准备 EdgeOne Makers 资源和数据库
 
-### 2.1 创建项目并获取 API Token
+### 2.1 获取 API Token
 
-1. 登录 [EdgeOne Makers](https://pages.edgeone.ai/)，进入控制台
-2. 创建项目，选择 **直接上传**，填写项目名并选择加速区域
-3. **记录项目名**，后续部署时需要使用
-4. 参考 [API Token 获取指南](https://pages.edgeone.ai/document/api-token) 创建有权部署该项目的令牌，**保存生成的 Token**
+1. 登录 EdgeOne Makers 控制台（[国际站](https://console.tencentcloud.com/edgeone/makers?tab=settings) / [国内站](https://console.cloud.tencent.com/edgeone/makers?tab=settings)），进入 **API Token**
+2. 点击 **创建 API Token**，填写描述并选择有效期
+3. 点击 **提交**，**保存生成的 Token**
 
 ### 2.2 创建数据库
 
-Turso 和 Cloudflare D1 二选一。首次部署时会自动建表。
+Turso 和 Cloudflare D1 二选一。
 
 #### Turso 数据库（推荐） {#turso-数据库}
 
@@ -32,7 +31,7 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 
 1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，**记录账户 ID**
 2. 进入 **存储和数据库 → D1 SQL 数据库**，创建数据库并**记录数据库 ID**
-3. 进入 **我的个人资料 → API 令牌**，创建自定义令牌，授予目标账户 **D1 编辑** 权限，**保存生成的 Token**
+3. 打开 [API 令牌](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) 页面，创建自定义令牌，授予目标账户 **D1 编辑** 权限，**保存生成的 Token**
 
 ## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
@@ -40,7 +39,6 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 
 | Secret 名称 | 说明 | 是否必填 |
 |---|---|---|
-| `EDGEONE_PROJECT_NAME` | 第 2.1 步创建的项目名 | ✅ 必填 |
 | `EDGEONE_API_TOKEN` | 第 2.1 步获取的 EdgeOne API Token | ✅ 必填 |
 | `TURSO_DATABASE_URL` | Turso 数据库地址 | Turso 必填 |
 | `TURSO_AUTH_TOKEN` | Turso 数据库读写令牌 | Turso 必填 |
@@ -48,6 +46,8 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 | `CF_D1_DATABASE_ID` | D1 数据库 ID | D1 必填 |
 | `CF_API_TOKEN` | 具有 D1 编辑权限的 Cloudflare API 令牌 | D1 必填 |
 | `DB_PROVIDER` | 填写 `turso` 或 `d1`，只配置一种数据库时自动识别 | 两种都配置时必填 |
+| `EDGEONE_PROJECT_NAME` | 项目名（默认 `cloudflare-imgbed`）。部署时自动创建项目，已有同名项目时直接更新 | 可选 |
+| `EDGEONE_AREA` | 加速区域，仅在创建项目时生效。可选 `global`（全球，默认）、`overseas`（中国大陆以外）或 `chinese-mainland`（中国大陆） | 可选 |
 | `MAINTENANCE_CRON` | 默认每天 UTC 02:00 [清理到期文件](/config/upload#expiry-cleanup)。填写五段式 Cron 表达式（UTC）可调整时间，两次执行至少间隔 24 小时。填 `off` 可关闭 | 可选 |
 | `EDGEONE_VARS` | [站点环境变量](#edgeone-vars)，如 AI 加密密钥 | 可选 |
 
@@ -68,7 +68,8 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 1. 进入 Fork 仓库的 **Actions** 页面
 2. 在左侧选择 **Deploy to EdgeOne Makers**
 3. 点击 **Run workflow**，选择要部署的分支（默认 `main`）
-4. 点击 **Run workflow** 开始部署
+4. 可选填写本次部署的项目名，留空时使用 GitHub Secrets 中的 `EDGEONE_PROJECT_NAME` 或默认名称
+5. 点击 **Run workflow** 开始部署
 
 如果数据库检查失败，请核对 [**GitHub Secrets**](https://cfbed.sanyue.de/deployment/edgeone.html#github-secrets) 和数据库权限。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
 

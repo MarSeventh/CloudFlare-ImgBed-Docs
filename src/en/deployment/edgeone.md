@@ -8,16 +8,15 @@ EdgeOne Makers is Tencent Cloud’s serverless deployment platform for users who
 
 ## 🔑 Step 2: Prepare EdgeOne Makers Resources and a Database
 
-### 2.1 Create a Project and Get an API Token
+### 2.1 Get an API Token
 
-1. Sign in to [EdgeOne Makers](https://pages.edgeone.ai/) and open the console
-2. Create a **Direct Upload** project, enter a project name and select an acceleration region
-3. **Save the project name** for deployment
-4. Follow the [API Token guide](https://pages.edgeone.ai/document/api-token) to create a token with permission to deploy the project. **Save the token**
+1. Sign in to the EdgeOne Makers console ([International](https://console.tencentcloud.com/edgeone/makers?tab=settings) / [China](https://console.cloud.tencent.com/edgeone/makers?tab=settings)) and open **API Token**
+2. Click **Create API Token**, enter a description and select an expiration date
+3. Click **Submit** and **save the token**
 
 ### 2.2 Create a Database
 
-Choose either Turso or Cloudflare D1. The first deployment creates the tables automatically.
+Choose either Turso or Cloudflare D1.
 
 #### Turso Database (Recommended) {#turso-database}
 
@@ -32,7 +31,7 @@ EdgeOne Makers reads and writes D1 data through the REST API, which is subject t
 
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and **save the account ID**
 2. Open **Storage & Databases → D1 SQL Database**, create a database and **save the database ID**
-3. Under **My Profile → API Tokens**, create a custom token with **D1 Edit** permission for the target account and **save the token**
+3. Open [API Tokens](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens), create a custom token with **D1 Edit** permission for the target account and **save the token**
 
 ## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
@@ -40,7 +39,6 @@ EdgeOne Makers reads and writes D1 data through the REST API, which is subject t
 
 | Secret Name | Description | Required |
 |---|---|---|
-| `EDGEONE_PROJECT_NAME` | Project name from Step 2.1 | ✅ Required |
 | `EDGEONE_API_TOKEN` | EdgeOne API token from Step 2.1 | ✅ Required |
 | `TURSO_DATABASE_URL` | Turso database URL | Turso |
 | `TURSO_AUTH_TOKEN` | Turso read/write token | Turso |
@@ -48,6 +46,8 @@ EdgeOne Makers reads and writes D1 data through the REST API, which is subject t
 | `CF_D1_DATABASE_ID` | D1 database ID | D1 |
 | `CF_API_TOKEN` | Cloudflare API token with D1 Edit permission | D1 |
 | `DB_PROVIDER` | Set to `turso` or `d1`. The workflow detects a single database automatically | If both are configured |
+| `EDGEONE_PROJECT_NAME` | Project name (default `cloudflare-imgbed`). The workflow creates the project or updates the existing project with that name | Optional |
+| `EDGEONE_AREA` | Acceleration area for new projects only. Choose `global` (default), `overseas` (outside mainland China) or `chinese-mainland` (mainland China) | Optional |
 | `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) runs daily at 02:00 UTC by default. Enter a five-field Cron expression in UTC with at least 24 hours between runs, or `off` to disable cleanup | Optional |
 | `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the AI encryption key | Optional |
 
@@ -68,7 +68,8 @@ For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-
 1. Open the **Actions** tab in your fork
 2. Select **Deploy to EdgeOne Makers** on the left
 3. Click **Run workflow** and select the deployment branch (default `main`)
-4. Click **Run workflow** to start deployment
+4. Optionally enter a project name for this run. Leave it blank to use the `EDGEONE_PROJECT_NAME` secret or the default name
+5. Click **Run workflow** to start deployment
 
 If the database check fails, verify your [**GitHub Secrets**](https://cfbed.sanyue.de/en/deployment/edgeone.html#github-secrets) and database permissions. If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
 

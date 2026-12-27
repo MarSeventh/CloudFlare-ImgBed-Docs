@@ -10,12 +10,10 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ### 2.1 获取 API Token 和 Account ID
 
-1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)
-2. 点击右上角头像 → "我的个人资料" → "API 令牌"
-3. 点击 "创建令牌"
-4. 选择 "编辑 Cloudflare Workers" 模板
-5. 使用 D1 时，请为令牌添加目标账户的 **D1 编辑** 权限。创建令牌并**保存生成的 Token**
-6. 返回 Dashboard 首页，在右侧栏找到并**记录 Account ID**
+1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，在首页右侧栏找到并**记录 Account ID**
+2. 打开 [API 令牌](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) 页面，点击 **创建令牌**
+3. 选择 **编辑 Cloudflare Workers** 模板
+4. 使用 D1 时，请为令牌添加目标账户的 **D1 编辑** 权限。创建令牌并**保存生成的 Token**
 
 ### 2.2 选择数据库（可选）
 

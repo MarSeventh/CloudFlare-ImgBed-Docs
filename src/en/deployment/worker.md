@@ -10,12 +10,10 @@ Cloudflare Workers deployment is an alternative serverless deployment method alo
 
 ### 2.1 Get API Token and Account ID
 
-1. Login to [Cloudflare Dashboard](https://dash.cloudflare.com/)
-2. Click your avatar → "My Profile" → "API Tokens"
-3. Click "Create Token"
-4. Select the "Edit Cloudflare Workers" template
-5. If you use D1, make sure the token has **D1 Edit** permission for the target account. Create the token and **save it**
-6. Return to the Dashboard home page, find and **save the Account ID** in the right sidebar
+1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and **save the Account ID** from the right sidebar on the home page
+2. Open [API Tokens](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) and click **Create Token**
+3. Select the **Edit Cloudflare Workers** template
+4. If you use D1, make sure the token has **D1 Edit** permission for the target account. Create the token and **save it**
 
 ### 2.2 Choose a Database (Optional)
 
