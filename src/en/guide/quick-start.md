@@ -42,11 +42,11 @@ Cloudflare Pages-based deployment requires no server, with visual Dashboard setu
 
 ### Cloudflare Workers Deployment
 
-Deploy to Cloudflare Workers through GitHub Actions with optional [automatic updates](/en/deployment/update#auto-update). [Deployment guide](/en/deployment/worker)
+Deploy to Cloudflare Workers through GitHub Actions. See the [Cloudflare Workers Deployment Guide](/en/deployment/worker).
 
 ### EdgeOne Makers Deployment
 
-Deploy to EdgeOne Makers with Turso or Cloudflare D1. Use GitHub Actions for [automatic updates](/en/deployment/update#auto-update) or deploy from the CLI. [Deployment guide](/en/deployment/edgeone)
+Deploy to EdgeOne Makers through GitHub Actions or the CLI using Turso or an existing Cloudflare D1 database. See the [EdgeOne Makers Deployment Guide](/en/deployment/edgeone).
 
 ### Docker Deployment
 

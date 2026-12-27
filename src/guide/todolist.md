@@ -1,5 +1,7 @@
 # TODO List
 
+> 这份开发计划仅作项目早期的纪念，不再更新。
+
 ## Add Features💕
 
 1. :white_check_mark: ~~增加粘贴图片上传功能~~（2024.7.22已完成）

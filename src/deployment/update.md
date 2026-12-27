@@ -33,10 +33,6 @@ Cloudflare Pages、Cloudflare Workers 和 EdgeOne Makers 都可以通过同步 F
 
 配置 [Makers 部署凭据](./edgeone#github-secrets)后，可在 **Actions → Deploy to EdgeOne Makers** 查看部署结果。
 
-部署时会自动检查并更新数据库结构。升级前请备份数据库，切换数据库不会自动迁移原有数据。
-
-使用命令行部署时，请拉取最新代码，沿用原项目名重新部署。
-
 ## Docker 部署
 
 ### Docker Compose 更新

@@ -33,10 +33,6 @@ Once you’ve set up [Workers deployment credentials](./worker#github-secrets), 
 
 Once you’ve set up [Makers deployment credentials](./edgeone#github-secrets), check the latest run under **Actions → Deploy to EdgeOne Makers**.
 
-Deployment checks and updates the database schema automatically. Back up your database before upgrading. Switching databases does not transfer existing data.
-
-For CLI deployments, pull the latest code and redeploy using the same project name.
-
 ## Docker Deployment
 
 ### Docker Compose Update

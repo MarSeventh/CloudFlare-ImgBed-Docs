@@ -1,5 +1,7 @@
 # TODO List
 
+> We’ve kept this list as a memento of the project’s early days. It’s no longer updated.
+
 ## Add Features💕
 
 1. :white_check_mark: ~~Add image upload via paste~~ (Completed on 2024.7.22)
