@@ -9,8 +9,6 @@ Most settings are available under **System Settings** in the admin panel. Set th
 - **Docker** — Add variables to the service's `environment` section in `docker-compose.yml` and recreate the container.
 - **Manual deployment** — Set variables in the environment that starts the Node.js process, then restart it.
 
-Keep secrets out of source control. On Pages, use the secret type. In `WORKER_VARS`, set `type` to `"secret"` for sensitive values.
-
 ## Available variables
 
 | Variable | Applies to | Purpose |

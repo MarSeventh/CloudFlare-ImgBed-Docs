@@ -46,7 +46,7 @@ Deploy to Cloudflare Workers through GitHub Actions. See the [Cloudflare Workers
 
 ### EdgeOne Makers Deployment
 
-Deploy to EdgeOne Makers through GitHub Actions or the CLI using Turso or an existing Cloudflare D1 database. See the [EdgeOne Makers Deployment Guide](/en/deployment/edgeone).
+Deploy to EdgeOne Makers through GitHub Actions or the CLI using Turso or Cloudflare D1. See the [EdgeOne Makers Deployment Guide](/en/deployment/edgeone).
 
 ### Docker Deployment
 

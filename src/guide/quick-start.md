@@ -46,7 +46,7 @@ CloudFlare ImgBed 支持多种部署方式：
 
 ### EdgeOne Makers 部署
 
-EdgeOne Makers 支持通过 GitHub Actions 或命令行部署，可连接 Turso 或已有的 Cloudflare D1 数据库，参见 [EdgeOne Makers 部署指南](/deployment/edgeone)。
+EdgeOne Makers 支持通过 GitHub Actions 或命令行部署，数据库可选 Turso 或 Cloudflare D1，参见 [EdgeOne Makers 部署指南](/deployment/edgeone)。
 
 ### Docker 部署
 

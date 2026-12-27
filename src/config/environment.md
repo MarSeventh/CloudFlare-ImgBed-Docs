@@ -9,8 +9,6 @@
 - **Docker**：在 `docker-compose.yml` 对应服务的 `environment` 中填写变量，然后重新创建容器。
 - **手动部署**：在启动 Node.js 的环境中设置变量，然后重启服务。
 
-请勿将密钥提交到代码仓库。在 Pages 中保存密钥时选择机密类型，在 `WORKER_VARS` 中将密钥的 `type` 设为 `"secret"`。
-
 ## 可用变量
 
 | 变量名 | 适用范围 | 用途 |

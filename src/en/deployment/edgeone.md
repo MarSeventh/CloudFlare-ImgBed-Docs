@@ -2,11 +2,6 @@
 
 EdgeOne Makers is a serverless platform from Tencent Cloud. Deploy ImgBed through GitHub Actions and use Turso or Cloudflare D1 for file records and site settings. Original files stay in your [storage channels](/en/config/upload).
 
-::: tip Choosing a database
-- **Turso** is recommended for new sites. All you need after creating a database is its URL and token.
-- **Cloudflare D1** lets you keep an existing ImgBed database. Makers uses the REST API, which counts toward [Cloudflare API rate limits](https://developers.cloudflare.com/fundamentals/api/reference/limits/). For busy sites, consider native D1 bindings on [Cloudflare Workers](./worker).
-:::
-
 ## 📂 Step 1: Fork the Project
 
 <!-- @include: ./_shared.md#fork -->
@@ -22,7 +17,7 @@ EdgeOne Makers is a serverless platform from Tencent Cloud. Deploy ImgBed throug
 
 ### 2.2 Create a Database
 
-Choose Turso or D1. Deployment creates the tables automatically. Skip database creation if you already have an ImgBed database.
+Choose either Turso or Cloudflare D1. The first deployment creates the tables automatically.
 
 #### Turso Database
 
@@ -33,8 +28,10 @@ Choose Turso or D1. Deployment creates the tables automatically. Skip database c
 
 #### Cloudflare D1 Database
 
+EdgeOne Makers reads and writes D1 data through the REST API, which is subject to [Cloudflare API rate limits](https://developers.cloudflare.com/fundamentals/api/reference/limits/).
+
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and **save the account ID**
-2. Open **Storage & Databases → D1 SQL Database**, create or select your ImgBed database and **save the database ID**
+2. Open **Storage & Databases → D1 SQL Database**, create a database and **save the database ID**
 3. Under **My Profile → API Tokens**, create a custom token with **D1 Edit** permission for the target account and **save the token**
 
 ## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
@@ -75,9 +72,7 @@ For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-
 3. Click **Run workflow** and select the deployment branch (default `main`)
 4. Click **Run workflow** to start deployment
 
-<!-- @include: ./_shared.md#actions-update -->
-
-If the database check fails, verify your [GitHub Secrets](#github-secrets) and database permissions.
+If you only change GitHub Secrets, run the corresponding deployment workflow manually. If the database check fails, verify your [GitHub Secrets](#github-secrets) and database permissions.
 
 After deployment, open your site using the URL shown in the EdgeOne Makers console or your custom domain.
 
