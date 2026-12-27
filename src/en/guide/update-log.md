@@ -13,6 +13,7 @@ Add Features:
 Optimization:
 
 - Configure [EdgeOne Makers](../deployment/edgeone) deployments in GitHub Secrets. Deployment creates tables and adds missing columns and indexes automatically
+- Set [`MAINTENANCE_CRON`](../config/environment) to change or disable scheduled cleanup on EdgeOne Makers
 - D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
@@ -43,6 +44,7 @@ Add Features:
 Optimization:
 
 - Configure [EdgeOne Makers](../deployment/edgeone) deployments in GitHub Secrets. Deployment creates tables and adds missing columns and indexes automatically
+- Set [`MAINTENANCE_CRON`](../config/environment) to change or disable scheduled cleanup on EdgeOne Makers
 - D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables

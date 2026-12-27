@@ -224,7 +224,7 @@ WebDAV 可将文件上传到已有的网盘或 NAS。
 | --- | --- |
 | Workers | 默认每 30 分钟清理一次，使用 KV 时还会合并文件索引。修改仓库 Secret [`MAINTENANCE_CRON`](./environment) 后需重新部署 |
 | Node.js / Docker | 默认每 30 分钟清理一次。通过环境变量 [`MAINTENANCE_CRON`](./environment) 调整计划，设为 `off` 可关闭 |
-| EdgeOne Makers | 每天 UTC 02:00 自动清理一批，也可以使用“立即清理” |
+| EdgeOne Makers | 默认每天 UTC 02:00 自动清理一批。将仓库 Secret [`MAINTENANCE_CRON`](./environment) 设为 `off` 并重新部署即可关闭 |
 | Cloudflare Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
 
 ::: tip 使用提醒

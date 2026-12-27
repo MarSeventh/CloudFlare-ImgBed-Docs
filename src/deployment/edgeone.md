@@ -53,7 +53,10 @@ Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库�
 | `CF_D1_DATABASE_ID` | D1 数据库 ID | D1 必填 |
 | `CF_API_TOKEN` | 具有 D1 编辑权限的 Cloudflare API 令牌 | D1 必填 |
 | `DB_PROVIDER` | 同时配置两种数据库时填写 `turso` 或 `d1` | 可选 |
+| `MAINTENANCE_CRON` | 默认每天 UTC 02:00 [清理到期文件](/config/upload#expiry-cleanup)。填 `off` 可关闭，或填写五段式 Cron 表达式（UTC）调整时间。免费版两次执行至少间隔 24 小时 | 可选 |
 | `EDGEONE_VARS` | [站点环境变量](#edgeone-vars)，如 AI 加密密钥 | 可选 |
+
+请将 `MAINTENANCE_CRON` 单独添加为 GitHub Secret。例如，填写 `0 6 * * *` 表示每天 UTC 06:00 执行。修改后重新运行部署工作流。
 
 ### EDGEONE_VARS 格式说明 {#edgeone-vars}
 
@@ -80,7 +83,7 @@ Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库�
 
 ### 使用本地命令行部署（可选）
 
-完成第 2 步后，在本地终端中设置[第 3 步](#github-secrets)所列的数据库变量，按需添加 `EDGEONE_VARS`。使用浏览器登录时无需设置部署令牌。安装 Node.js 22，进入图床后端仓库根目录，运行以下命令。将 `my-imgbed` 替换为项目名，中国站账号请将 `global` 改为 `china`。
+完成第 2 步后，在本地终端中设置[第 3 步](#github-secrets)所列的数据库变量，按需添加 `MAINTENANCE_CRON` 和 `EDGEONE_VARS`。使用浏览器登录时无需设置部署令牌。安装 Node.js 22，进入图床后端仓库根目录，运行以下命令。将 `my-imgbed` 替换为项目名，中国站账号请将 `global` 改为 `china`。
 
 ```sh
 npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/edgeone --omit=dev
@@ -99,4 +102,4 @@ npm run deploy:edgeone -- my-imgbed
 - **上传文件**：云函数的请求体和响应体上限均为 [6 MB](https://pages.edgeone.ai/document/cloud-functions)。网页对支持分片的渠道使用 5 MiB 分片，WebDAV 存储渠道的单文件上传上限为 5 MiB。
 - **读取文件**：`/file/` 由边缘函数提供下载。HEAD 响应的 `Content-Length` 可能为 0，可通过 `X-File-Size` 或 Range 请求的 `Content-Range` 获取文件大小。
 - **Cloudflare 功能**：R2 可通过 [S3 渠道](/config/upload#s3)接入。Makers 不支持原生 R2 绑定和 Cloudflare 图片缩放。
-- **文件有效期**：到期后立即停止访问，每天 UTC 02:00 自动清理一批，也可在管理端手动清理。
+- **文件有效期**：关闭定时清理后，文件到期仍会立即停止访问，可在管理端手动清理。

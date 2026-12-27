@@ -53,7 +53,10 @@ In your fork, go to **Settings → Secrets and variables → Actions → Secrets
 | `CF_D1_DATABASE_ID` | D1 database ID | D1 |
 | `CF_API_TOKEN` | Cloudflare API token with D1 Edit permission | D1 |
 | `DB_PROVIDER` | Set to `turso` or `d1` if both databases are configured | Optional |
+| `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) runs daily at 02:00 UTC by default. Set to `off` to disable it or enter a five-field Cron expression in UTC. The free plan requires at least 24 hours between runs. | Optional |
 | `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the AI encryption key | Optional |
+
+Set `MAINTENANCE_CRON` as a separate GitHub Secret. For example, `0 6 * * *` runs daily at 06:00 UTC. Run the deployment workflow again after changing it.
 
 ### EDGEONE_VARS Format {#edgeone-vars}
 
@@ -80,7 +83,7 @@ After deployment, open the URL in the Makers console or use your custom domain.
 
 ### Deploy from the Local CLI (Optional)
 
-For local deployment, create the project and database in Step 2. Set the database variables from [Step 3](#github-secrets) in your terminal and optionally set `EDGEONE_VARS`. Browser login replaces the deployment token. Install Node.js 22 and run the following commands from the backend repository root. Replace `my-imgbed` with the project name. Use `china` instead of `global` for mainland China accounts.
+For local deployment, create the project and database in Step 2. Set the database variables from [Step 3](#github-secrets) in your terminal. You can also set `MAINTENANCE_CRON` and `EDGEONE_VARS` there. Browser login replaces the deployment token. Install Node.js 22 and run the following commands from the backend repository root. Replace `my-imgbed` with the project name. Use `china` instead of `global` for mainland China accounts.
 
 ```sh
 npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/edgeone --omit=dev
@@ -99,4 +102,4 @@ The local command and GitHub Actions use the same database checks and deployment
 - **Uploads**. Cloud Functions limit requests and responses to [6 MB](https://pages.edgeone.ai/document/cloud-functions). The web uploader uses 5 MiB chunks on supported channels and limits WebDAV storage uploads to 5 MiB per file.
 - **Downloads**. Edge Functions serve `/file/`. If HEAD returns a zero `Content-Length`, read `X-File-Size` or check `Content-Range` on a Range request.
 - **Cloudflare features**. Connect R2 through the [S3 channel](/en/config/upload#s3). Makers does not support native R2 bindings or Cloudflare image resizing.
-- **File expiry**. Expired files become inaccessible immediately. Cleanup runs daily at 02:00 UTC in batches. You can also start cleanup from the dashboard.
+- **File expiry**. Expired files become inaccessible immediately, even when scheduled cleanup is off. You can still run cleanup from the dashboard.
