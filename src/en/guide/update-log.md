@@ -17,6 +17,8 @@ Add Features:
 
 Optimization:
 
+- Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
+- Existing cleanup schedules continue to work with the previous environment variables
 - Upload Settings now uses icons and consistent tables for channel fields, setup steps and permissions, with duplicate screenshots removed
 - Deployment guides now cover platform preparation only. Channel requirements for Telegram, R2, S3, Discord, Hugging Face and WebDAV are in the corresponding Upload Settings sections
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
@@ -33,6 +35,10 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed small files being left out of channel storage usage
+- Fixed uploads to Hugging Face Datasets when files do not require LFS
+- Fixed retries of the first chunk invalidating other uploaded parts on R2, S3 and Hugging Face Storage Buckets
+- Fixed scheduled maintenance continuing to run after it was disabled on Workers and incorrect run times for some schedules on Node.js and Docker
 - Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
 - Fixed the file count sometimes showing zero when the KV index was temporarily unavailable and incorrect totals after moving or deleting files during a rebuild
 - Fixed files uploaded at the same time being skipped or repeated across pages after editing tags or descriptions
@@ -44,6 +50,20 @@ Fix Bugs:
 - Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 
 Upgrade note: After updating an existing D1 deployment, run the [database migration](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/migrations/v2.8.0_use_native_file_indexes.sql) to update file indexes and remove old index data. Node / Docker migrates SQLite automatically at startup. KV requires no action.
+
+## 2026.12.27
+
+Optimization:
+
+- Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
+- Existing cleanup schedules continue to work with the previous environment variables
+
+Fix Bugs:
+
+- Fixed small files being left out of channel storage usage
+- Fixed uploads to Hugging Face Datasets when files do not require LFS
+- Fixed retries of the first chunk invalidating other uploaded parts on R2, S3 and Hugging Face Storage Buckets
+- Fixed scheduled maintenance continuing to run after it was disabled on Workers and incorrect run times for some schedules on Node.js and Docker
 
 ## 2026.12.26
 

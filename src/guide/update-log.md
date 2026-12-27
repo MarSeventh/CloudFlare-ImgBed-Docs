@@ -17,6 +17,8 @@ Add Features:
 
 Optimization:
 
+- 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
+- 定时维护兼容旧版配置，已设置清理计划的站点无需修改变量
 - 上传设置按渠道标题显示图标，并用统一表格整理字段、获取方式和权限说明，删除重复截图
 - 部署指南只保留平台相关准备，Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 的配置要求统一放在上传设置对应渠道下
 - KV 索引同步期间可先浏览文件，同步完成后列表自动刷新
@@ -33,6 +35,10 @@ Optimization:
 
 Fix Bugs:
 
+- 修复部分小文件未计入渠道存储用量的问题
+- 修复 Hugging Face Dataset 上传无需 LFS 的文件时可能失败的问题
+- 修复 R2、S3 和 Hugging Face Storage Bucket 重试首个分块后，其他已上传分块可能失效的问题
+- 修复 Workers 关闭定时维护后仍会执行任务，以及 Node.js 和 Docker 部分定时计划执行时间不正确的问题
 - 修复部分手机上登录卡片偏下、上传页页脚被浏览器工具栏遮挡的问题
 - 修复 KV 索引暂时无法读取时文件总数可能显示为 0、重建期间移动或删除文件后统计不准的问题
 - 修复修改标签或描述后，同一时间上传的文件在翻页时可能重复或遗漏的问题
@@ -44,6 +50,20 @@ Fix Bugs:
 - 修复同时上传多个大文件时，合并完一个文件后其他文件的进度提示也会消失的问题
 
 升级说明：已有 D1 部署建议在升级后执行 [数据库迁移脚本](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/migrations/v2.8.0_use_native_file_indexes.sql)，更新文件查询索引并清理旧索引数据。Node / Docker 启动时自动迁移，KV 无需操作。
+
+## 2026.12.27
+
+Optimization:
+
+- 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
+- 定时维护兼容旧版配置，已设置清理计划的站点无需修改变量
+
+Fix Bugs:
+
+- 修复部分小文件未计入渠道存储用量的问题
+- 修复 Hugging Face Dataset 上传无需 LFS 的文件时可能失败的问题
+- 修复 R2、S3 和 Hugging Face Storage Bucket 重试首个分块后，其他已上传分块可能失效的问题
+- 修复 Workers 关闭定时维护后仍会执行任务，以及 Node.js 和 Docker 部分定时计划执行时间不正确的问题
 
 ## 2026.12.26
 
