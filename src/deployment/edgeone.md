@@ -70,7 +70,7 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 3. 点击 **Run workflow**，选择要部署的分支（默认 `main`）
 4. 点击 **Run workflow** 开始部署
 
-如果只修改了 GitHub Secrets，请手动运行对应的部署工作流。如果数据库检查失败，请核对 [GitHub Secrets](#github-secrets) 和数据库权限。
+如果数据库检查失败，请核对 [**GitHub Secrets**](https://cfbed.sanyue.de/deployment/edgeone.html#github-secrets) 和数据库权限。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
 
 部署成功后，可通过 EdgeOne Makers 控制台提供的地址或自定义域名访问图床。
 

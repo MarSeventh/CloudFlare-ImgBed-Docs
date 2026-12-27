@@ -70,7 +70,7 @@ For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-
 3. Click **Run workflow** and select the deployment branch (default `main`)
 4. Click **Run workflow** to start deployment
 
-If you only change GitHub Secrets, run the corresponding deployment workflow manually. If the database check fails, verify your [GitHub Secrets](#github-secrets) and database permissions.
+If the database check fails, verify your [**GitHub Secrets**](https://cfbed.sanyue.de/en/deployment/edgeone.html#github-secrets) and database permissions. If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
 
 After deployment, open your site using the URL shown in the EdgeOne Makers console or your custom domain.
 

@@ -9,7 +9,7 @@ In your fork, go to **Settings → Secrets and variables → Actions → Secrets
 <!-- #endregion github-secrets -->
 
 <!-- #region actions-update -->
-After the first deployment, pushes to your fork’s `main` branch trigger deployment automatically. To sync upstream changes daily, [enable Upstream Sync](./update#auto-update). If you only change GitHub Secrets, run the deployment workflow manually.
+After the first deployment, pushes to your fork’s `main` branch trigger deployment automatically. To sync upstream changes daily, [enable Upstream Sync](./update#auto-update). If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
 <!-- #endregion actions-update -->
 
 <!-- #region cloud-upload -->

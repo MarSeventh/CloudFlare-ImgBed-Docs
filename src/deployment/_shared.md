@@ -9,7 +9,7 @@
 <!-- #endregion github-secrets -->
 
 <!-- #region actions-update -->
-首次部署后，向 Fork 的 `main` 分支推送代码会自动触发部署。若要每天同步上游更新，请[启用 Upstream Sync](./update#auto-update)。如果只修改了 GitHub Secrets，请手动运行对应的部署工作流。
+首次部署后，向 Fork 的 `main` 分支推送代码会自动触发部署。若要每天同步上游更新，请[启用 Upstream Sync](./update#auto-update)。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
 <!-- #endregion actions-update -->
 
 <!-- #region cloud-upload -->
