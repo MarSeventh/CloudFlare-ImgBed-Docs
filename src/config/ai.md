@@ -12,7 +12,7 @@ outline: [2, 3]
 
 - **Cloudflare Pages**：在对应环境的「变量和机密」中添加机密。
 - **Cloudflare Workers**：在 [`WORKER_VARS`](/deployment/worker#worker-vars) 中添加该变量，类型设为 `secret`。
-- **EdgeOne Makers**：在项目的生产环境变量中添加 `AI_CONFIG_SECRET`，保存后重新部署。
+- **EdgeOne Makers**：在 GitHub Secret [`EDGEONE_VARS`](/deployment/edgeone#edgeone-vars) 中添加 `AI_CONFIG_SECRET`，保存后重新部署。
 - **Docker**：在 `docker-compose.yml` 中设置该环境变量。
 
 ::: warning 密钥备份

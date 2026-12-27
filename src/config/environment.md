@@ -6,7 +6,7 @@
 
 - **Cloudflare Pages**：进入项目的 **设置 → 变量和机密**，选择生产或预览环境，保存后重新部署。
 - **Cloudflare Workers**：通过 GitHub Actions 部署时，在仓库的 [`WORKER_VARS` 机密](/deployment/worker#worker-vars) 中填写运行时变量，将 `MAINTENANCE_CRON` 作为单独的仓库机密设置，修改后重新运行部署工作流。
-- **EdgeOne Makers**：在项目的生产环境变量中填写[数据库配置](../deployment/edgeone)和站点变量，保存后重新部署。
+- **EdgeOne Makers**：将[数据库凭据](../deployment/edgeone#github-secrets)分别添加到 GitHub Secrets。站点变量按需写入 [`EDGEONE_VARS`](../deployment/edgeone#edgeone-vars)，修改后重新运行部署工作流。
 - **Docker**：在 `docker-compose.yml` 对应服务的 `environment` 中填写变量，然后重新创建容器。
 - **手动部署**：在启动 Node.js 的环境中设置变量，然后重启服务。
 

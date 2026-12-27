@@ -12,7 +12,7 @@ Add Features:
 
 Optimization:
 
-- [EdgeOne Makers](../deployment/edgeone) deployments now create tables and add missing columns and indexes automatically
+- Configure [EdgeOne Makers](../deployment/edgeone) deployments in GitHub Secrets. Deployment creates tables and adds missing columns and indexes automatically
 - D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
@@ -42,7 +42,7 @@ Add Features:
 
 Optimization:
 
-- [EdgeOne Makers](../deployment/edgeone) deployments now create tables and add missing columns and indexes automatically
+- Configure [EdgeOne Makers](../deployment/edgeone) deployments in GitHub Secrets. Deployment creates tables and adds missing columns and indexes automatically
 - D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables

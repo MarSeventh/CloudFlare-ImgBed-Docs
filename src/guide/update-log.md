@@ -12,7 +12,7 @@ Add Features:
 
 Optimization:
 
-- 部署到 [EdgeOne Makers](../deployment/edgeone) 时自动建表，并为已有数据库补齐缺少的字段和索引
+- [EdgeOne Makers](../deployment/edgeone) 部署所需的变量可在 GitHub Secrets 中统一配置，部署时自动建表并补齐缺少的字段和索引
 - D1 和 SQLite 按页读取公开目录，随机图片也直接从数据库抽取，减少大目录的加载开销
 - 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
 - Workers、Node.js 和 Docker 默认每 30 分钟执行一次定时维护，已配置的旧版清理变量仍然生效
@@ -42,7 +42,7 @@ Add Features:
 
 Optimization:
 
-- 部署到 [EdgeOne Makers](../deployment/edgeone) 时自动建表，并为已有数据库补齐缺少的字段和索引
+- [EdgeOne Makers](../deployment/edgeone) 部署所需的变量可在 GitHub Secrets 中统一配置，部署时自动建表并补齐缺少的字段和索引
 - D1 和 SQLite 按页读取公开目录，随机图片也直接从数据库抽取，减少大目录的加载开销
 - 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
 - Workers、Node.js 和 Docker 默认每 30 分钟执行一次定时维护，已配置的旧版清理变量仍然生效

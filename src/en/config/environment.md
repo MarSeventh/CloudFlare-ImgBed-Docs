@@ -6,7 +6,7 @@ Most settings are available under **System Settings** in the admin panel. Set th
 
 - **Cloudflare Pages** — Open **Settings → Variables and Secrets** in your project. Choose the production or preview environment, then redeploy.
 - **Cloudflare Workers** — When deploying with GitHub Actions, add runtime variables to the [`WORKER_VARS` secret](/en/deployment/worker#worker-vars). Set `MAINTENANCE_CRON` as a separate repository secret, then run the deployment workflow again.
-- **EdgeOne Makers** — Add [database credentials](../deployment/edgeone) and site variables to the project’s production environment, then redeploy.
+- **EdgeOne Makers** — Add [database credentials](../deployment/edgeone#github-secrets) as individual GitHub Secrets. Use [`EDGEONE_VARS`](../deployment/edgeone#edgeone-vars) for optional site variables, then run the workflow again.
 - **Docker** — Add variables to the service's `environment` section in `docker-compose.yml` and recreate the container.
 - **Manual deployment** — Set variables in the environment that starts the Node.js process, then restart it.
 

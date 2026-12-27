@@ -20,7 +20,7 @@ EdgeOne Makers is a serverless platform from Tencent Cloud. Deploy ImgBed throug
 1. Sign in to [EdgeOne Makers](https://pages.edgeone.ai/) and open the console
 2. Create a **Direct Upload** project, enter a project name and select an acceleration region
 3. **Save the project name** for deployment
-4. Follow the [API Token guide](https://pages.edgeone.ai/document/api-token) to create a token that can read project environment variables and deploy the project. **Save the token**
+4. Follow the [API Token guide](https://pages.edgeone.ai/document/api-token) to create a token with permission to deploy the project. **Save the token**
 
 ### 2.2 Create a Database
 
@@ -39,35 +39,39 @@ Choose Turso or D1. Deployment creates the tables automatically. Skip database c
 2. Open **Storage & Databases → D1 SQL Database**, create or select your ImgBed database and **save the database ID**
 3. Under **My Profile → API Tokens**, create a custom token with **D1 Edit** permission for the target account and **save the token**
 
-### 2.3 Configure Project Environment Variables {#environment}
+## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
-Open **Settings → Environment Variables** in the EdgeOne Makers project, select **Production** and add the variables for your chosen database.
+In your fork, go to **Settings → Secrets and variables → Actions → Secrets**. Click **New repository secret** for each entry. Add the project name, deployment token and credentials for one database. You can leave the environment variables in the EdgeOne Makers console empty.
 
-| Variable | Description | Required |
+| Secret Name | Description | Required |
 |---|---|---|
+| `EDGEONE_PROJECT_NAME` | Project name from Step 2.1 | ✅ Required |
+| `EDGEONE_API_TOKEN` | EdgeOne API token from Step 2.1 | ✅ Required |
 | `TURSO_DATABASE_URL` | Turso database URL | Turso |
 | `TURSO_AUTH_TOKEN` | Turso read/write token | Turso |
 | `CF_ACCOUNT_ID` | Cloudflare account ID | D1 |
 | `CF_D1_DATABASE_ID` | D1 database ID | D1 |
-| `CF_API_TOKEN` | Cloudflare API token | D1 |
+| `CF_API_TOKEN` | Cloudflare API token with D1 Edit permission | D1 |
 | `DB_PROVIDER` | Set to `turso` or `d1` if both databases are configured | Optional |
-| `BASIC_USER`, `BASIC_PASS` | Dashboard username and password, recommended on first deployment | Optional |
-| `AUTH_CODE` | Upload authorization code | Optional |
-| `AI_CONFIG_SECRET` | Encryption key for [AI Settings](/en/config/ai#ai-secret) | Optional |
+| `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the dashboard password or AI encryption key | Optional |
 
-You can manage most settings in the dashboard. For existing sites, check [authentication settings](/en/config/security#auth) saved in the database. They take precedence over the corresponding environment variables.
+### EDGEONE_VARS Format {#edgeone-vars}
 
-## ⚙️ Step 3: Configure GitHub Actions {#github-secrets}
+You can manage most settings in the dashboard. To configure [environment variables](/en/config/environment) before deployment, add a GitHub Secret named `EDGEONE_VARS` and enter the site variables as a single JSON object.
 
-In your fork, go to **Settings → Secrets and variables → Actions** and add both entries.
+For example, set the dashboard username and password before your first deployment. Replace the sample values with your own username and a strong password.
 
-| Name | Location | Description |
-|---|---|---|
-| `EDGEONE_API_TOKEN` | **Secrets** | EdgeOne API token from Step 2.1 |
-| `EDGEONE_PROJECT_NAME` | **Variables** | Project name from Step 2.1 |
+```json
+{
+  "BASIC_USER": "admin",
+  "BASIC_PASS": "replace-with-a-strong-random-password"
+}
+```
 
-::: warning Protect your keys
-Store database credentials only in the Makers production environment. The deployment workflow reads those variables, so run it only on trusted branches.
+Add `AUTH_CODE` to the same object to restrict uploads. For [AI Settings](/en/config/ai#ai-secret), add `AI_CONFIG_SECRET`. [Authentication settings](/en/config/security#auth) saved in the dashboard take precedence over the corresponding environment variables.
+
+::: warning Protect your dashboard
+Anyone can access the dashboard if no administrator username or password is configured. Set a password through `EDGEONE_VARS` before your first deployment.
 :::
 
 ## 🚀 Step 4: Run the Deployment
@@ -77,13 +81,13 @@ Store database credentials only in the Makers production environment. The deploy
 3. Click **Run workflow** and select the deployment branch (default `main`)
 4. Click **Run workflow** to start deployment
 
-Before publishing, the workflow checks the database and adds missing tables, supported columns, indexes and triggers. If the check fails, deployment stops. Verify the project name, [environment variables](#environment) and database permissions before retrying. Run the workflow again after updating the code or changing environment variables.
+Before publishing, the workflow checks the database and adds missing tables, supported columns, indexes and triggers. If the check fails, deployment stops. Check your [GitHub Secrets](#github-secrets) and database permissions before retrying. Run the workflow again after updating the code or changing secrets.
 
 After deployment, open the URL in the Makers console or use your custom domain.
 
 ### Deploy from the Local CLI (Optional)
 
-To deploy locally, follow Step 2 to configure your project and database. Install Node.js 22 and run the following commands from the backend repository root. Replace `my-imgbed` with the project name. Use `china` instead of `global` for mainland China accounts.
+For local deployment, create the project and database in Step 2. Set the database variables from [Step 3](#github-secrets) in your terminal and optionally set `EDGEONE_VARS`. Browser login replaces the deployment token. Install Node.js 22 and run the following commands from the backend repository root. Replace `my-imgbed` with the project name. Use `china` instead of `global` for mainland China accounts.
 
 ```sh
 npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/edgeone --omit=dev

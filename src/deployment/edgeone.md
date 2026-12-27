@@ -20,7 +20,7 @@ EdgeOne Makers 是腾讯云提供的 Serverless 部署平台。您可以通过 G
 1. 登录 [EdgeOne Makers](https://pages.edgeone.ai/)，进入控制台
 2. 创建项目，选择 **直接上传**，填写项目名并选择加速区域
 3. **记录项目名**，后续部署时需要使用
-4. 参考 [API Token 获取指南](https://pages.edgeone.ai/document/api-token) 创建可读取该项目环境变量并部署项目的令牌，**保存生成的 Token**
+4. 参考 [API Token 获取指南](https://pages.edgeone.ai/document/api-token) 创建有权部署该项目的令牌，**保存生成的 Token**
 
 ### 2.2 创建数据库
 
@@ -39,35 +39,39 @@ Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库�
 2. 进入 **存储和数据库 → D1 SQL 数据库**，创建或选择已有的图床数据库，**记录数据库 ID**
 3. 进入 **我的个人资料 → API 令牌**，创建自定义令牌，授予目标账户 **D1 编辑** 权限，**保存生成的 Token**
 
-### 2.3 配置项目环境变量 {#environment}
+## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
-在 EdgeOne Makers 项目中打开 **设置 → 环境变量**，选择 **生产环境**，按所选数据库填写对应的一组变量。
+在 Fork 的仓库中进入 **Settings → Secrets and variables → Actions → Secrets**，点击 **New repository secret**，分别添加项目名、部署令牌和一组数据库凭据。无需在 EdgeOne Makers 控制台设置环境变量。
 
-| 变量名 | 说明 | 是否必填 |
+| Secret 名称 | 说明 | 是否必填 |
 |---|---|---|
+| `EDGEONE_PROJECT_NAME` | 第 2.1 步创建的项目名 | ✅ 必填 |
+| `EDGEONE_API_TOKEN` | 第 2.1 步获取的 EdgeOne API Token | ✅ 必填 |
 | `TURSO_DATABASE_URL` | Turso 数据库地址 | Turso 必填 |
 | `TURSO_AUTH_TOKEN` | Turso 数据库读写令牌 | Turso 必填 |
 | `CF_ACCOUNT_ID` | Cloudflare 账户 ID | D1 必填 |
 | `CF_D1_DATABASE_ID` | D1 数据库 ID | D1 必填 |
-| `CF_API_TOKEN` | Cloudflare API 令牌 | D1 必填 |
+| `CF_API_TOKEN` | 具有 D1 编辑权限的 Cloudflare API 令牌 | D1 必填 |
 | `DB_PROVIDER` | 同时配置两种数据库时填写 `turso` 或 `d1` | 可选 |
-| `BASIC_USER`、`BASIC_PASS` | 管理端用户名和密码，建议首次部署时设置 | 可选 |
-| `AUTH_CODE` | 上传认证码 | 可选 |
-| `AI_CONFIG_SECRET` | [智能设置](/config/ai#ai-secret)使用的加密密钥 | 可选 |
+| `EDGEONE_VARS` | [站点环境变量](#edgeone-vars)，如管理端密码、AI 加密密钥 | 可选 |
 
-大部分设置可在管理后台修改。已有站点请检查数据库中保存的[认证设置](/config/security#auth)，其优先级高于对应的环境变量。
+### EDGEONE_VARS 格式说明 {#edgeone-vars}
 
-## ⚙️ 第三步：配置 GitHub Actions {#github-secrets}
+大部分设置可在管理后台修改。如需提前配置[环境变量](/config/environment)，请添加名为 `EDGEONE_VARS` 的 GitHub Secret，将所有站点变量写在同一个 JSON 对象中。
 
-在 Fork 的仓库中进入 **Settings → Secrets and variables → Actions**，添加以下两项：
+例如，首次部署时可以设置管理端用户名和密码。请将示例值替换为自己的账号和强密码。
 
-| 名称 | 添加位置 | 说明 |
-|---|---|---|
-| `EDGEONE_API_TOKEN` | **Secrets** | 第 2.1 步获取的 EdgeOne API Token |
-| `EDGEONE_PROJECT_NAME` | **Variables** | 第 2.1 步创建的项目名 |
+```json
+{
+  "BASIC_USER": "admin",
+  "BASIC_PASS": "请替换为随机强密码"
+}
+```
 
-::: warning 保护密钥
-数据库凭据只需填写在 Makers 的生产环境中。部署工作流会读取这些变量，请仅在可信分支上运行。
+如需限制上传，可在同一对象中添加 `AUTH_CODE`。使用[智能设置](/config/ai#ai-secret)时，请添加 `AI_CONFIG_SECRET`。已在管理后台保存的[认证设置](/config/security#auth)优先于对应的环境变量。
+
+::: warning 保护管理端
+未配置管理端账号和密码时，任何人都可以进入管理后台。建议在首次部署前通过 `EDGEONE_VARS` 设置密码。
 :::
 
 ## 🚀 第四步：运行部署
@@ -77,13 +81,13 @@ Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库�
 3. 点击 **Run workflow**，选择要部署的分支（默认 `main`）
 4. 点击 **Run workflow** 开始部署
 
-部署前会检查数据库，自动补齐缺少的表、已支持的字段、索引和触发器。检查失败时会停止发布，请核对项目名、[环境变量](#environment)和数据库权限后重试。更新代码或修改环境变量后，需重新运行工作流。
+部署前会检查数据库，自动补齐缺少的表、已支持的字段、索引和触发器。检查失败时会停止发布，请核对 [GitHub Secrets](#github-secrets) 和数据库权限后重试。更新代码或修改 Secret 后，需重新运行工作流。
 
 部署成功后，可通过 Makers 控制台提供的访问地址或自定义域名打开图床。
 
 ### 使用本地命令行部署（可选）
 
-也可以跳过 GitHub Actions，完成第 2 步的项目和数据库配置后，在本地安装 Node.js 22，进入图床后端仓库根目录，运行以下命令。将 `my-imgbed` 替换为项目名，中国站账号请将 `global` 改为 `china`。
+完成第 2 步后，在本地终端中设置[第 3 步](#github-secrets)所列的数据库变量，按需添加 `EDGEONE_VARS`。使用浏览器登录时无需设置部署令牌。安装 Node.js 22，进入图床后端仓库根目录，运行以下命令。将 `my-imgbed` 替换为项目名，中国站账号请将 `global` 改为 `china`。
 
 ```sh
 npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/edgeone --omit=dev
