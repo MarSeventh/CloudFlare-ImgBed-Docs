@@ -1,30 +1,48 @@
 ---
 outline: [2, 3]
+pageClass: upload-settings-doc
 ---
 
 # Upload Settings
 
-Go to **System Settings → Upload Settings** to manage storage channels, restrict file formats and set file expiry.
+Go to **System Settings → Upload Settings** in the admin panel to manage storage channels, restrict upload formats and set file expiry.
 
 ## Upload Channel Management
 
-- **Channel name** — Links uploaded files to their storage channel and cannot be changed after creation. Names must be unique within each channel type and may contain Chinese characters, English letters, digits, underscores and hyphens, but no spaces
-- **Load balancing** — Supported by Telegram, S3, Discord, Hugging Face and WebDAV. When enabled, uploads without a specified channel are distributed across enabled channels. When disabled, the first channel is used
-- **Quota Limit** — The first activation on a supported channel calculates existing file sizes
+You only need one storage channel to start. Docker and manual deployments include local storage, so you can upload files right away.
+
+| Channel | When to use it |
+| --- | --- |
+| [✈️ Telegram](#telegram) | Store images and small files for free |
+| [🪣 Cloudflare R2](#r2) | Bind a bucket to Pages or Workers, or use local storage on your server |
+| [🔗 S3](#s3) | Connect an S3-compatible service or multiple R2 buckets |
+| [💬 Discord](#discord) | Store small files in a Discord text channel |
+| [🤗 Hugging Face](#huggingface) | Store images and larger files in a bucket or dataset repository |
+| [🌐 WebDAV](#webdav-channel) | Connect a cloud drive or NAS that supports WebDAV |
+
+### Common settings
+
+For channels other than R2, select **Add Channel**, choose a channel type, fill in the fields below and select **Confirm Add**. Upload an image and open the returned link to check your setup.
+
+- **Channel Name** links uploaded files to their storage channel. Names must be unique within each type and cannot be changed later. Use only Chinese characters, English letters, digits, underscores and hyphens.
+- **Load Balance** distributes uploads across available channels of the same type. When off, uploads use the first available channel. A specified channel name takes priority.
+- **Quota Limit** is available for R2, S3, Hugging Face Storage Bucket and WebDAV. Calculate existing usage when you first enable it. For R2, edit the channel to enable it.
+  - **Quota Limit (GB)** sets the capacity allocated to the channel.
+  - **Disable Threshold (%)** pauses uploads to the channel at the specified percentage. For example, a 10 GB quota with a 95% threshold pauses uploads at 9.5 GB.
 
 ### ✈️ Configure Telegram Channel {#telegram}
 
-Telegram is suitable for free storage of images and small files.
+Telegram uses a bot to send files to a channel.
 
 | Field | How to get it or what to enter |
 | --- | --- |
-| Channel Name | A name of your choice |
-| Bot Token | Search for [**@BotFather**](https://t.me/BotFather), send `/newbot` and follow the prompts |
-| Chat ID | Make the Bot an administrator of the target channel and grant it permission to post messages. Forward a test message to [@VersaToolsBot](https://t.me/VersaToolsBot) and copy the returned ID. Keep the `-` before the ID, such as `-1001234567890` |
-| Proxy Domain | Optional. Enter the domain only, without a protocol, when the server cannot reach the Telegram API |
+| Channel Name | Choose a name, such as `tg-images` |
+| Bot Token | Send `/newbot` to [@BotFather](https://t.me/BotFather), follow the prompts and copy the token |
+| Chat ID | Create a channel, make the bot an administrator and grant it permission to post messages.<br>Post a test message in the channel and forward it to [@VersaToolsBot](https://t.me/VersaToolsBot). Copy the channel ID, including the leading `-`, e.g. `-1001234567890` |
+| Proxy Domain | Optional. If the server cannot reach the Telegram API, enter the proxy domain without the protocol |
 
 ::: tip Proxy configuration
-You can use a Cloudflare Worker to proxy the Telegram API. Enter the Worker domain as **Proxy Domain** after deployment.
+Deploy a proxy Worker in [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) and enter its domain in **Proxy Domain**.
 
 <details>
 <summary>View a Cloudflare Worker proxy example</summary>
@@ -52,104 +70,100 @@ export default {
 
 ### 🪣 Configure R2 Channel {#r2}
 
-Cloudflare R2 is Cloudflare's object storage service.
-
-The R2 channel is provided automatically after the deployment binding is configured. It cannot be added manually in the admin panel.
+Your deployment provides the R2 channel automatically. You cannot add it manually in the admin panel.
 
 | Deployment | Configuration |
 | --- | --- |
-| Cloudflare Pages | Create an R2 bucket in the [Cloudflare Dashboard](https://dash.cloudflare.com/) and bind it under **Settings → Bindings** with the variable name `img_r2` |
-| Cloudflare Workers | Create an R2 bucket, set `R2_BUCKET_NAME` to its name in [GitHub Secrets](/en/deployment/worker#github-secrets), then redeploy |
-| Docker / manual deployment | No Cloudflare bucket is required. Files are stored in the local `data/r2` directory |
+| Cloudflare Pages | Create a bucket in [R2 Object Storage](https://dash.cloudflare.com/?to=/:account/r2/overview). Open your Pages project in [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Under **Settings → Bindings**, bind the bucket as `img_r2`, save and redeploy |
+| Cloudflare Workers | Create a bucket in [R2 Object Storage](https://dash.cloudflare.com/?to=/:account/r2/overview). Set `R2_BUCKET_NAME` to the bucket name in [GitHub Secrets](/en/deployment/worker#github-secrets) and redeploy |
+| Docker / manual deployment | Files are stored locally in `data/r2`. You do not need a Cloudflare bucket |
 
-::: tip R2 configuration
-To access R2 files through a public URL, open **Settings → Public access** for the R2 bucket, enable **Allow Access** or configure a custom domain, then edit the channel and enter the complete public URL under **Public Access URL**.
-
-When editing an R2 channel, you can enable Quota Limit and set a quota and disable threshold. Uploads are disabled when the threshold is reached.
+::: tip Public Access URL (optional)
+For direct access to files in Cloudflare R2, [connect a custom domain or enable the public development URL](https://developers.cloudflare.com/r2/buckets/public-buckets/) under the bucket's **Settings**. Edit the R2 channel and enter the full URL in **Public Access URL**.
 :::
 
 ::: warning Free tier
-Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (writes and listings) and 10 million Class B operations (reads) each month at no charge. Deletions and egress are free.
+The [Cloudflare R2 free tier](https://developers.cloudflare.com/r2/pricing/) includes 10 GB of Standard storage, 1 million Class A operations (writes and listings) and 10 million Class B operations (reads) each month. Deletions and egress are free.
 :::
 
 ### 🔗 Configure S3 Channel {#s3}
 
-Use the S3 channel with services compatible with the S3 protocol, such as Amazon S3, Backblaze B2 and Qiniu Cloud.
-
-| Field | What to enter |
-| --- | --- |
-| Channel Name | A name of your choice |
-| Endpoint | Complete service URL, such as `https://s3.us-east-005.backblazeb2.com` |
-| CDN Domain | Optional. Files are read through this domain first |
-| User-Agent | Optional. Enter one when required by the provider |
-| Bucket Name | Bucket name |
-| Region | Storage region required by the provider. Use `auto` if unsure |
-| Access Key ID | Access key ID from the provider |
-| Secret Access Key | Secret access key from the provider |
-| PathStyle | Enable it for some older or self-hosted S3 services |
-| Quota Limit | Optional. Enable it to set a quota and disable threshold |
-| Quota Limit (GB) | Enter it when Quota Limit is enabled |
-| Disable Threshold | Enter it when Quota Limit is enabled. Uploads are disabled at this percentage |
+The S3 channel connects to Amazon S3 and S3-compatible object storage services.
 
 #### Supported providers
 
-| Provider | Region | Features |
-| --- | --- | --- |
-| Amazon S3 | Global | Native S3 service |
-| Qiniu Cloud | China | Fast domestic access |
-| Upyun | China | CDN acceleration |
-| Backblaze B2 | USA | Lower pricing |
-| Cloudflare R2 | Global | Cloudflare ecosystem integration |
-| MinIO | Global | Open-source S3-compatible storage |
+| Provider | Bucket, region and access keys |
+| --- | --- |
+| Amazon S3 | Find the bucket region in the [S3 console](https://console.aws.amazon.com/s3/buckets) and look up its [endpoint](https://docs.aws.amazon.com/general/latest/gr/s3.html)<br>Create an access key under **Security credentials** for an [IAM user](https://console.aws.amazon.com/iam/home#/users) |
+| Qiniu Cloud | Check the region in [Kodo](https://portal.qiniu.com/kodo/bucket) and look up the [region ID and S3 endpoint](https://developer.qiniu.com/products/kodo/development-guidelines/aws-s3-compatible/0-s3-access-domainname)<br>Get the AccessKey and SecretKey from [Key management](https://portal.qiniu.com/developer/user/key) |
+| Upyun | Find the service name in [Cloud Storage](https://console.upyun.com/services/file/). Use `https://s3.api.upyun.com`<br>Edit the authorized [operator](https://console.upyun.com/account/operators/) to get the [S3 credentials](https://help.upyun.com/knowledge-base/aws-s3兼容/) |
+| Backblaze B2 | Find the endpoint and region in [Buckets](https://secure.backblaze.com/b2_buckets.htm) (see the example below).<br>Create a key in [Application Keys](https://secure.backblaze.com/app_keys.htm). Use `keyID` as the access key ID and `applicationKey` as the secret |
+| Cloudflare R2 | Find the S3 API URL in [R2 Overview](https://dash.cloudflare.com/?to=/:account/r2/overview). Use `auto` for the region<br>Under **API Tokens → Manage**, [create a read/write token](https://developers.cloudflare.com/r2/api/tokens/) and copy both S3 credentials |
+| MinIO | Find the bucket in your console. Use your server's S3 API URL and region<br>Create an access key in your console or ask your administrator |
 
-::: tip Note
-Compatibility with other S3-compatible providers is not guaranteed.
-:::
+Compatibility with other S3 providers is not guaranteed.
 
-### 💬 Configure Discord Channel {#discord}
-
-Discord is suitable for small files.
+#### Channel settings
 
 | Field | How to get it or what to enter |
 | --- | --- |
-| Channel Name | A name of your choice |
-| Bot Token | Create the Bot under **Bot → Add Bot** in the [Discord Developer Portal](https://discord.com/developers/applications) and copy the token |
-| Channel ID | Enable **User Settings → Advanced → Developer Mode**, right-click the target channel and choose **Copy Channel ID**, then invite the Bot to the target server and grant access to view channels, send messages and attach files |
-| Is Nitro | Nitro users have a 25MB single-file limit, regular users have 10MB |
-| Proxy Domain | Optional. Enter the proxy domain only, without a protocol |
+| Channel Name | Choose a name, such as `s3-images` |
+| Endpoint | Full S3 service URL without the bucket name, e.g. `https://s3.us-east-005.backblazeb2.com` |
+| CDN Domain | Optional. Enter the full URL, e.g. `https://cdn.example.com`. File reads try this URL first |
+| Custom User-Agent | Optional. Enter the client identifier if required by your provider |
+| Bucket Name | Create or select a bucket in the provider's console and enter its name |
+| Bucket Region | Enter the region ID, e.g. `us-east-005`. Keep `auto` if the provider does not specify a region |
+| Access Key ID | Enter the ID of a key that can read, write and delete files in the bucket |
+| Secret Access Key | Enter the matching secret. Save it when you create the key |
+| Path Style | Enable this for services that require the bucket name in the URL path, such as OpenList's S3 mapping |
 
-::: warning Note
-Discord API rate limits make this channel unsuitable for high-concurrency uploads.
+### 💬 Configure Discord Channel {#discord}
+
+Discord uses a bot to send files as attachments to a text channel.
+
+1. Select **New Application** in the [Discord Developer Portal](https://discord.com/developers/applications).
+2. Open the app’s [Installation page](https://discord.com/developers/applications/select/installation) and enable **Guild Install**. Under **Default Install Settings → Guild Install**, add the `bot` scope and grant **View Channels**, **Send Messages** and **Attach Files**.
+3. Under **Install Link**, select **Discord Provided Link**. Copy and open the link to add the bot to your server.
+
+| Field | How to get it or what to enter |
+| --- | --- |
+| Channel Name | Choose a name, such as `discord-images` |
+| Bot Token | Select your app on the [Bot page](https://discord.com/developers/applications/select/bot). For a new bot, select **Reset Token** and copy the token |
+| Channel ID | In [Discord](https://discord.com/channels/@me), enable **User Settings → Advanced → Developer Mode**. Right-click the text channel and select **Copy Channel ID** |
+| Proxy Domain | Optional. Enter the domain without the protocol |
+| Nitro Member | The default limit is 10 MB per attachment. Enable only if the target channel supports 25 MB attachments |
+
+::: warning Rate limits
+Discord API rate limits make this channel unsuitable for large numbers of concurrent uploads.
 :::
 
 ### 🤗 Configure a Hugging Face Channel {#huggingface}
 
-Hugging Face provides **Storage Buckets** and **Dataset** repositories.
+[Storage Buckets](https://huggingface.co/docs/hub/storage-buckets) use S3 for everyday file storage. [Dataset repositories](https://huggingface.co/docs/hub/datasets) keep a history of file versions. You cannot switch storage types after saving the channel.
 
 #### Storage Bucket (recommended)
 
 | Field | How to get it or what to enter |
 | --- | --- |
-| Storage Type | Select **Storage Bucket** when adding the channel. The type cannot be changed after saving |
-| Bucket Name | Enter the full name, such as `username/photos`. Use the organization name for an organization resource. A missing resource is created on the first upload |
-| Access Token | Used to create buckets, change visibility and query usage. Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
-| Access Key ID | S3 credentials are tied to an Access Token and are used to upload, read and delete files. On the [Access Tokens](https://huggingface.co/settings/tokens) page, open the edit menu on the right of the token entry and choose **Generate S3 credentials** |
-| Secret Access Key | Generated with the Access Key ID and shown only once. Used to upload, read and delete files |
-| Create as private | Enabled by default. Disable it for an existing public resource |
-| Private | Editing this setting also updates visibility on Hugging Face |
-| Quota Limit | Optional. Enable it to set a quota and disable threshold |
-| Quota Limit (GB) | Enter it when Quota Limit is enabled |
-| Disable Threshold | Enter it when Quota Limit is enabled. Uploads are disabled at this percentage |
+| Channel Name | Choose a name, such as `hf-images` |
+| Storage type | Select **Storage Bucket** |
+| Bucket Name | Enter the full name, e.g. `username/photos`. For an organization, use its name in place of the username. The first upload creates the bucket if it does not exist |
+| Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) to create buckets, change visibility and check usage |
+| Access Key ID | In [Access Tokens](https://huggingface.co/settings/tokens), open the edit menu to the right of that token and select **Generate S3 credentials**. Copy the access key ID linked to the token |
+| Secret Access Key | Save the secret shown once alongside the access key ID. The pair is used to upload, read and delete files |
+| Create as private | On by default. Turn it off when connecting an existing public bucket |
+| Private | Editing this setting also updates visibility on Hugging Face when you save |
 
 #### Dataset
 
 | Field | How to get it or what to enter |
 | --- | --- |
-| Storage Type | Select **Dataset** when adding the channel. The type cannot be changed after saving |
-| Repository Name | Enter the full name, such as `username/photos`. A missing repository is created on the first upload |
-| Access Token | Used to create repositories, change visibility and upload files. Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) |
-| Create as private | Enabled by default. Disable it for an existing public repository |
-| Private | Editing this setting also updates repository visibility on Hugging Face |
+| Channel Name | Choose a name, such as `hf-dataset` |
+| Storage type | Select **Dataset** |
+| Repository Name | Enter the full name, e.g. `username/photos`. The first upload creates the repository if it does not exist |
+| Access Token | Create a token with write access in [Access Tokens](https://huggingface.co/settings/tokens) to create repositories, change visibility and upload files |
+| Create as private | On by default. Turn it off when connecting an existing public repository |
+| Private | Editing this setting also updates visibility on Hugging Face when you save |
 
 ::: warning Clear history
 For Dataset storage, previous versions can still take up space after deletion. **Clear history** in Channel Details keeps the current files and removes the history on `main`. Other branches may still use storage, and usage statistics update with a delay.
@@ -157,46 +171,43 @@ For Dataset storage, previous versions can still take up space after deletion. *
 
 ### 🌐 Configure WebDAV Channel {#webdav-channel}
 
-WebDAV is suitable for existing services such as Nextcloud, Alist and Nutstore.
+WebDAV uploads files to an existing cloud drive or NAS.
 
-| Field | What to enter |
+| Field | How to get it or what to enter |
 | --- | --- |
-| Channel Name | A name of your choice |
-| WebDAV Base URL | Full service URL, such as `https://dav.example.com/remote.php/dav/files/user/imgbed/` |
-| Username | Service username, if required |
-| Password | Service password, if required |
-| Public Access URL | Optional. Public HTTP/CDN URL for direct file reads |
-| Custom Headers | Optional JSON object, such as `{"X-Api-Key":"value"}` |
-| Auto Create Directory | Creates parent directories before upload, enabled by default |
-| Quota Limit | Optional. Enable it to set a quota and disable threshold |
-| Quota Limit (GB) | Enter it when Quota Limit is enabled |
-| Disable Threshold | Enter it when Quota Limit is enabled. Uploads are disabled at this percentage |
-
-::: tip Note
-If your WebDAV service provides a separate public HTTP/CDN URL, enter it as **Public Access URL**. Otherwise, files are read through WebDAV and external access depends on the provider's permissions.
-:::
+| Channel Name | Choose a name, such as `webdav-images` |
+| WebDAV Base URL | Copy the service's WebDAV URL and append a folder if needed.<br>In [Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/en/files/access_webdav.html), see **Files settings → WebDAV**.<br>[AList](https://alistgo.com/guide/webdav.html) typically uses `https://example.com/dav/`.<br>Nutstore uses `https://dav.jianguoyun.com/dav/` |
+| Username | WebDAV username, if required |
+| Password | WebDAV password, if required. For Nutstore, generate an app password under [Account → Security](https://www.jianguoyun.com/d/account#security) |
+| Public Access URL | Optional. Enter the full public URL of the same folder. File reads try it first and fall back to WebDAV |
+| Custom Headers | Optional. Enter a JSON object, e.g. `{"X-Api-Key":"value"}` |
+| Auto Create Directories | On by default. Creates parent directories before uploading |
 
 ## Upload Format Restrictions {#upload-formats}
 
-Enable this setting to control which file extensions can be uploaded. It is off by default.
+Restrict uploads by file extension. This is off by default. Enable it, choose a mode and formats, then click **Save**.
 
-- **Whitelist**: allow only the selected formats; select at least one before enabling it.
-- **Blacklist**: block the selected formats.
-- **Formats**: select or enter extensions such as `jpg`, `pdf` or `tar.gz`. Letter case does not matter.
-- **Common format groups**: quickly add images, videos, audio, documents or archives, then add or remove individual formats. Up to 200 extensions are supported.
+- **Whitelist** allows only the selected formats. Select at least one.
+- **Blacklist** blocks the selected formats.
+- **Common format groups** add images, videos, audio, documents or archives in bulk.
+- Under **Allowed formats** or **Blocked formats**, select or enter up to 200 extensions, e.g. `jpg`, `pdf` or `tar.gz`. Matching is case-insensitive.
 
-Click **Save** to apply your choices. Rejected uploads show a format-not-allowed message; the same rules apply to API uploads. Files without an extension are blocked in whitelist mode and allowed in blacklist mode. If the upload page converts a file to WebP, the `webp` rule applies. Existing files remain available and can still be renamed.
+::: tip How the rules apply
+- The upload page and API follow the same rules. Existing files remain accessible and can still be renamed.
+- Files without an extension are blocked in whitelist mode and allowed in blacklist mode.
+- If the upload page converts a file to WebP, the `webp` rule applies.
+:::
 
 ## File Expiry {#file-expiry}
 
-Use file expiry to automatically remove temporary files. It is off by default. When enabled, expired files become inaccessible through the image bed and are deleted during cleanup.
+File expiry automatically removes temporary files and is off by default. Expired files become inaccessible through the image bed immediately. Cleanup deletes them later.
 
-- **Enable**: apply expiry to future uploads; turning it off does not change existing expiry times
-- **Available options**: enter a duration and press Enter to add it. Use `h` for hours or `d` for days, such as `12h` or `7d`, and `forever` for no expiry. Up to 3650 days and 20 options are supported
-- **Default expiry**: used when the uploader makes no choice or is not allowed to choose; select from the list or enter a duration such as `6h` or `15d` and press Enter. New durations are automatically added to the available options
-- **Let uploaders choose**: allow uploaders to select an available option; when off, the default always applies
+- **Enable** applies to future uploads. Turning it off leaves existing expiry times unchanged.
+- **Let uploaders choose** allows users to select an expiry on the upload page or through the API. When off, the default applies to all uploads.
+- Under **Available options**, enter a duration such as `12h` (12 hours), `7d` (7 days) or `forever` (no expiry). Press Enter to add each option. You can set up to 20 options, with a maximum duration of 3650 days.
+- **Default expiry** applies when the uploader makes no choice. Select a duration or type a new one and press Enter to add it to the available options.
 
-Click "Save" after configuring these options. When choosing is allowed, uploaders can select an expiry in the upload settings dialog. Administrators can also change the expiry or choose "Never expire" in file details before a file expires.
+Click **Save** to apply changes. Before a file expires, an administrator can change its expiry or choose **Never** in the file details.
 
 ### Cleanup {#expiry-cleanup}
 
@@ -209,7 +220,7 @@ Files become eligible for cleanup 5 minutes after expiry. Click "Clean up now" t
 | Pages | Opening file management triggers cleanup while file expiry is enabled; there is no scheduled task, and "Clean up now" is also available |
 
 ::: tip Usage notes
-- To keep a file, make it permanent before it expires; disabling the feature does not cancel existing expiry times
-- For files that must expire on time, set expiry when uploading and share the image bed link. Public storage links remain accessible until cleanup, and browsers may still display cached copies
-- Telegram and external-link channels only remove the image bed record, not the remote file; uploads through the image bed's WebDAV service do not receive an expiry
+- Share the image bed link if access must expire on time. Public storage links may still work until cleanup, and browsers may display cached copies.
+- For Telegram and external links, cleanup removes only the image bed record. The remote file remains.
+- Files uploaded through the image bed's WebDAV service do not expire.
 :::

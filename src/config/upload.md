@@ -1,5 +1,6 @@
 ---
 outline: [2, 3]
+pageClass: upload-settings-doc
 ---
 
 # 上传设置
@@ -8,23 +9,40 @@ outline: [2, 3]
 
 ## 上传渠道管理
 
-- **渠道名称**：用于关联已上传文件，创建后不能修改。同一渠道类型下不能重名，支持中文、英文字母、数字、下划线和连字符，不支持空格
-- **负载均衡**：Telegram、S3、Discord、Hugging Face 和 WebDAV 支持。开启后，未指定渠道的上传会在已启用渠道之间分配，关闭时使用第一个渠道
-- **容量限制**：支持容量限制的渠道首次启用时，需要先统计已有文件容量
+首次使用只需配置一种存储渠道。Docker 和手动部署已内置本地存储，可直接上传。
+
+| 渠道 | 适用场景 |
+| --- | --- |
+| [✈️ Telegram](#telegram) | 免费存储图片和小型文件 |
+| [🪣 Cloudflare R2](#r2) | 在 Pages 或 Workers 中直接绑定存储桶，或使用服务器本地存储 |
+| [🔗 S3](#s3) | 已有 S3 兼容存储，或需要接入多个 R2 存储桶 |
+| [💬 Discord](#discord) | 使用 Discord 服务器的文字频道存储小型文件 |
+| [🤗 Hugging Face](#huggingface) | 使用存储桶或数据集仓库存储图片和较大文件 |
+| [🌐 WebDAV](#webdav-channel) | 接入支持 WebDAV 的网盘或 NAS |
+
+### 通用配置
+
+除 R2 外，其他渠道均可通过 **添加渠道** 配置。选择渠道类型并填写对应字段后，点击 **确认添加**。首次配置后可上传一张图片，打开返回的链接验证。
+
+- **渠道名称**：用于关联已上传文件，创建后不能修改。同一类型下名称不能重复，仅支持中文、英文字母、数字、下划线和连字符。
+- **负载均衡**：开启后，上传请求会分配到同一类型的多个可用渠道，关闭时使用第一个可用渠道。指定渠道名称时优先使用该渠道。
+- **容量限制**：R2、S3、Hugging Face Storage Bucket 和 WebDAV 支持。首次开启时需统计已有文件容量。R2 可在编辑渠道时开启。
+  - **容量上限（GB）**：为该渠道设置的可用容量。
+  - **停用阈值（%）**：达到该比例后暂停向该渠道上传。例如上限为 10 GB、阈值为 95% 时，用量达到 9.5 GB 即暂停上传。
 
 ### ✈️ 配置 Telegram 渠道 {#telegram}
 
-Telegram 适合免费存储图片和小型文件。
+Telegram 通过 Bot 将文件发送到指定频道。
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
-| 渠道名称 | 自定义名称 |
-| Bot Token | 在 Telegram 搜索 [**@BotFather**](https://t.me/BotFather)，发送 `/newbot`，按提示创建 Bot 后获取 |
-| Chat ID | 创建频道并将 Bot 设为管理员，赋予 Bot 发布消息的权限。发送测试消息后转发给 [@VersaToolsBot](https://t.me/VersaToolsBot) 获取。填写时保留 ID 前的 `-`，例如 `-1001234567890` |
-| 代理域名 | 可选。服务器无法访问 Telegram API 时填写，仅填写域名，不含协议 |
+| 渠道名称 | 自定义名称，例如 `tg-images` |
+| Bot Token | 向 [@BotFather](https://t.me/BotFather) 发送 `/newbot`，按提示创建 Bot，复制返回的 Token |
+| Chat ID | 创建频道，将 Bot 设为管理员并赋予发布消息的权限。<br>在频道发送一条测试消息，转发给 [@VersaToolsBot](https://t.me/VersaToolsBot)，复制频道 ID。保留开头的 `-`，例如 `-1001234567890` |
+| 代理域名 | 可选。服务器无法访问 Telegram API 时填写，仅填域名，不含协议 |
 
-::: tip 关于代理配置
-可以使用 Cloudflare Worker 转发 Telegram API。部署代理 Worker 后，将 Worker 域名填入 **代理域名**。
+::: tip 代理配置
+可在 [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 部署代理 Worker，将其域名填入 **代理域名**。
 
 <details>
 <summary>查看 Cloudflare Worker 代理示例</summary>
@@ -52,71 +70,68 @@ export default {
 
 ### 🪣 配置 R2 渠道 {#r2}
 
-Cloudflare R2 是 Cloudflare 提供的对象存储服务。
-
-R2 渠道由部署绑定自动提供，不能在管理后台手动新增。
+R2 渠道由部署环境自动提供，不能在管理后台手动添加。
 
 | 部署方式 | 配置说明 |
 | --- | --- |
-| Cloudflare Pages | 在 [Cloudflare Dashboard](https://dash.cloudflare.com/) 创建 R2 存储桶，并在项目 **设置 → 绑定** 中绑定，变量名称为 `img_r2` |
-| Cloudflare Workers | 创建 R2 存储桶，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，然后重新部署 |
-| Docker / 手动部署 | 无需创建 Cloudflare 存储桶，文件保存在本地 `data/r2` 目录 |
+| Cloudflare Pages | 在 [R2 对象存储](https://dash.cloudflare.com/?to=/:account/r2/overview) 创建存储桶。进入 [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)，选择 Pages 项目，在 **设置 → 绑定** 中添加 R2 存储桶绑定，变量名填 `img_r2`，保存后重新部署 |
+| Cloudflare Workers | 在 [R2 对象存储](https://dash.cloudflare.com/?to=/:account/r2/overview) 创建存储桶，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，然后重新部署 |
+| Docker / 手动部署 | 文件保存在本地 `data/r2` 目录，无需创建 Cloudflare 存储桶 |
 
-::: tip R2 配置说明
-需要通过公开地址访问 R2 文件时，在 R2 存储桶的 **Settings → Public access** 中启用 **Allow Access** 或配置自定义域名，再在编辑渠道时将完整公开地址填入 **公开访问链接**。
-
-编辑 R2 渠道时可以开启容量限制，设置容量上限和停用阈值。达到停用阈值后，渠道会停用上传。
+::: tip 公开访问链接（可选）
+如需直接访问 Cloudflare R2 中的文件，在存储桶的 **Settings** 中[绑定自定义域名或启用公开开发 URL](https://developers.cloudflare.com/r2/buckets/public-buckets/)，再编辑 R2 渠道，将完整地址填入 **公开访问链接**。
 :::
 
 ::: warning 免费额度
-Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作（写入、列出）和 1000 万次 Class B 操作（读取）。删除文件和出站流量免费。
+Cloudflare R2 [每月免费额度](https://developers.cloudflare.com/r2/pricing/)包括 10 GB 标准存储、100 万次 Class A 操作（写入、列出）和 1000 万次 Class B 操作（读取）。删除文件和出站流量免费。
 :::
 
 ### 🔗 配置 S3 渠道 {#s3}
 
-S3 渠道适用于 Amazon S3、Backblaze B2、七牛云等兼容 S3 协议的存储服务。
-
-| 字段 | 填写说明 |
-| --- | --- |
-| 渠道名称 | 自定义名称 |
-| Endpoint | 服务端点完整 URL，例如 `https://s3.us-east-005.backblazeb2.com` |
-| CDN 域名 | 可选。设置后优先通过该域名读取文件 |
-| User-Agent | 可选。服务商要求特定 User-Agent 时填写 |
-| Bucket Name | 存储桶名称 |
-| Region | 存储区域，按服务商要求填写，不确定时填写 `auto` |
-| Access Key ID | 服务商提供的访问密钥 ID |
-| Secret Access Key | 服务商提供的机密访问密钥 |
-| PathStyle | 某些旧版或自建 S3 服务需要开启 |
-| 容量限制 | 可选。启用后填写容量上限和停用阈值 |
-| 容量上限（GB） | 启用容量限制后填写 |
-| 停用阈值 | 启用容量限制后填写，达到该比例时停用上传 |
+S3 渠道可接入 Amazon S3 和兼容 S3 协议的对象存储服务。
 
 #### 支持的服务商
 
-| 服务商 | 地区 | 特点 |
-| --- | --- | --- |
-| Amazon S3 | 全球 | 原生 S3 服务 |
-| 七牛云 | 中国 | 国内访问速度快 |
-| 又拍云 | 中国 | 支持 CDN 加速 |
-| Backblaze B2 | 美国 | 价格较低 |
-| Cloudflare R2 | 全球 | 与 Cloudflare 生态集成 |
-| MinIO | 全球 | 开源 S3 兼容存储 |
+| 服务商 | 存储桶、区域与访问密钥 |
+| --- | --- |
+| Amazon S3 | 在 [S3 控制台](https://console.aws.amazon.com/s3/buckets) 查看存储桶区域，查找[对应端点](https://docs.aws.amazon.com/zh_cn/general/latest/gr/s3.html)。<br>在 [IAM 用户](https://console.aws.amazon.com/iam/home#/users) 的 **安全凭证** 中创建访问密钥 |
+| 七牛云 | 在 [对象存储](https://portal.qiniu.com/kodo/bucket) 查看空间区域，对照 [S3 服务域名](https://developer.qiniu.com/products/kodo/development-guidelines/aws-s3-compatible/0-s3-access-domainname) 获取区域 ID 和端点。<br>在 [密钥管理](https://portal.qiniu.com/developer/user/key) 获取 AccessKey 和 SecretKey |
+| 又拍云 | 在 [云存储](https://console.upyun.com/services/file/) 查看服务名称，端点为 `https://s3.api.upyun.com`。<br>在 [操作员](https://console.upyun.com/account/operators/) 中编辑已授权的操作员，获取 [S3 访问凭证](https://help.upyun.com/knowledge-base/aws-s3兼容/) |
+| Backblaze B2 | 在 [Buckets](https://secure.backblaze.com/b2_buckets.htm) 查看 Endpoint 和区域（见下表示例）。<br>在 [Application Keys](https://secure.backblaze.com/app_keys.htm) 创建密钥，`keyID` 对应访问密钥 ID，`applicationKey` 对应机密访问密钥 |
+| Cloudflare R2 | 在 [R2 概述](https://dash.cloudflare.com/?to=/:account/r2/overview) 查看 S3 API 地址，区域填 `auto`。<br>在 **API Tokens → Manage** 中[创建读写令牌](https://developers.cloudflare.com/r2/api/tokens/)，复制生成的两项 S3 密钥 |
+| MinIO | 在自建控制台查看存储桶，使用服务器的 S3 API 地址和区域。<br>在控制台创建访问密钥，或向管理员获取 |
 
-::: tip 提示
-其他 S3 兼容服务商不保证兼容。
-:::
+不保证兼容其他 S3 服务。
 
-### 💬 配置 Discord 渠道 {#discord}
-
-Discord 适合存储小型文件。
+#### 渠道配置
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
-| 渠道名称 | 自定义名称 |
-| Bot Token | 在 [Discord Developer Portal](https://discord.com/developers/applications) 的 **Bot → Add Bot** 中创建并复制 |
-| Channel ID | 开启 Discord **用户设置 → 高级 → 开发者模式**，右键目标频道并选择 **复制频道 ID**，再将 Bot 邀请到目标服务器并授予查看频道、发送消息和上传附件的权限 |
-| Is Nitro | Nitro 用户单文件限制为 25MB，普通用户为 10MB |
-| 代理域名 | 可选。仅填写代理域名，不含协议 |
+| 渠道名称 | 自定义名称，例如 `s3-images` |
+| Endpoint | 填写完整的 S3 服务地址，例如 `https://s3.us-east-005.backblazeb2.com`，不含存储桶名称 |
+| CDN 域名 | 可选。填写完整地址，例如 `https://cdn.example.com`，读取文件时优先使用 |
+| 自定义 User-Agent | 可选。服务商要求指定客户端时填写 |
+| 存储桶名称（Bucket Name） | 在服务商控制台创建或选择存储桶，填写其名称 |
+| 存储桶区域（Region） | 填写存储桶所在区域的 ID，例如 `us-east-005`。服务商未指定时保留 `auto` |
+| 访问密钥 ID（Access Key ID） | 使用有权读写和删除该存储桶内文件的访问密钥，填写其 ID |
+| 机密访问密钥（Secret Access Key） | 填写与上述 ID 配对的密钥，创建时及时保存 |
+| 路径风格（Path Style） | 服务商要求将桶名放在 URL 路径中时开启，例如 OpenList 的 S3 映射 |
+
+### 💬 配置 Discord 渠道 {#discord}
+
+Discord 通过 Bot 将文件作为附件发送到指定文字频道。
+
+1. 在 [Discord Developer Portal](https://discord.com/developers/applications) 点击 **New Application** 创建应用。
+2. 打开应用的 [Installation](https://discord.com/developers/applications/select/installation) 页面，启用 **Guild Install**。在 **Default Install Settings → Guild Install** 添加 `bot`，授予查看频道、发送消息和上传附件的权限。
+3. 在 **Install Link** 选择 **Discord Provided Link**，复制并打开链接，将 Bot 添加到服务器。
+
+| 字段 | 获取方式或填写说明 |
+| --- | --- |
+| 渠道名称 | 自定义名称，例如 `discord-images` |
+| Bot Token | 在 [Bot](https://discord.com/developers/applications/select/bot) 页面选择该应用。新建的 Bot 可点击 **Reset Token** 生成并复制令牌 |
+| Channel ID | 在 [Discord](https://discord.com/channels/@me) 的 **用户设置 → 高级** 中开启 **开发者模式**，右键目标文字频道，选择 **复制频道 ID** |
+| 代理域名 | 可选。仅填域名，不含协议 |
+| Nitro 会员 | 单个附件默认上限为 10 MB。确认目标频道支持 25 MB 附件后再开启 |
 
 ::: warning 注意
 Discord 有接口频率限制，不建议用于大规模并发上传。
@@ -124,32 +139,31 @@ Discord 有接口频率限制，不建议用于大规模并发上传。
 
 ### 🤗 配置 Hugging Face 渠道 {#huggingface}
 
-Hugging Face 提供 **Storage Bucket** 和 **Dataset** 两种存储类型。
+[Storage Bucket](https://huggingface.co/docs/hub/storage-buckets) 通过 S3 协议读写文件，适合日常存储。[Dataset](https://huggingface.co/docs/hub/datasets) 使用数据集仓库，保留文件历史版本。渠道保存后不能切换存储类型。
 
 #### Storage Bucket（推荐）
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
-| 存储类型 | 添加渠道时选择 **Storage Bucket**，保存后不能切换类型 |
-| 存储桶名称 | 填写完整名称，例如 `username/photos`，组织账号使用组织名。资源不存在时会在首次上传时自动创建 |
-| Access Token | 用于创建存储桶、修改可见性和查询用量，在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌 |
-| Access Key ID | S3 凭据与 Access Token 绑定，用于上传、读取和删除文件。在 [Access Tokens](https://huggingface.co/settings/tokens) 页面找到对应令牌，点击条目右侧的编辑菜单并选择 **Generate S3 credentials** 后获取 |
-| Secret Access Key | 与 Access Key ID 同时生成，密钥只显示一次，用于上传、读取和删除文件 |
-| 新建为私有 | 默认开启。接入已有公开资源时关闭 |
-| 私有 | 编辑渠道时同步修改 Hugging Face 资源可见性 |
-| 容量限制 | 可选。启用后填写容量上限和停用阈值 |
-| 容量上限（GB） | 启用容量限制后填写 |
-| 停用阈值 | 启用容量限制后填写，达到该比例时停用上传 |
+| 渠道名称 | 自定义名称，例如 `hf-images` |
+| 存储类型 | 选择 **Storage Bucket** |
+| 存储桶名称 | 填写完整名称，例如 `username/photos`，组织账号使用组织名。存储桶不存在时会在首次上传时自动创建 |
+| Access Token | 在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌，用于创建存储桶、修改可见性和查询用量 |
+| 访问密钥 ID（Access Key ID） | 在 [Access Tokens](https://huggingface.co/settings/tokens) 中打开上述令牌右侧的编辑菜单，选择 **Generate S3 credentials**，复制与该令牌绑定的访问密钥 ID |
+| 机密访问密钥（Secret Access Key） | 与访问密钥 ID 同时生成，仅显示一次。这对密钥用于上传、读取和删除文件 |
+| 新建为私有 | 默认开启。接入已有公开存储桶时关闭 |
+| 私有 | 编辑渠道时修改，保存后同步更新 Hugging Face 上的可见性 |
 
 #### Dataset
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
-| 存储类型 | 添加渠道时选择 **Dataset**，保存后不能切换类型 |
+| 渠道名称 | 自定义名称，例如 `hf-dataset` |
+| 存储类型 | 选择 **Dataset** |
 | 仓库名 | 填写完整名称，例如 `username/photos`。仓库不存在时会在首次上传时自动创建 |
-| Access Token | 用于创建仓库、修改可见性和上传文件，在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌 |
+| Access Token | 在 [Access Tokens](https://huggingface.co/settings/tokens) 创建有写入权限的令牌，用于创建仓库、修改可见性和上传文件 |
 | 新建为私有 | 默认开启。接入已有公开仓库时关闭 |
-| 私有 | 编辑渠道时同步修改 Hugging Face 仓库可见性 |
+| 私有 | 编辑渠道时修改，保存后同步更新 Hugging Face 上的可见性 |
 
 ::: warning 清理历史记录
 对于 Dataset 存储，删除文件后旧版本仍可能占用空间。渠道详情中的 **清理历史记录** 会保留当前文件，清理 `main` 分支的历史版本。其他分支仍可能占用空间，用量统计会延迟更新。
@@ -157,46 +171,43 @@ Hugging Face 提供 **Storage Bucket** 和 **Dataset** 两种存储类型。
 
 ### 🌐 配置 WebDAV 渠道 {#webdav-channel}
 
-WebDAV 适合已有 Nextcloud、Alist、坚果云等 WebDAV 服务的用户。
+WebDAV 可将文件上传到已有的网盘或 NAS。
 
-| 字段 | 填写说明 |
+| 字段 | 获取方式或填写说明 |
 | --- | --- |
-| 渠道名称 | 自定义名称 |
-| WebDAV 基础地址 | WebDAV 服务完整 URL，例如 `https://dav.example.com/remote.php/dav/files/user/imgbed/` |
-| 用户名 | 服务要求的认证用户名，可选 |
-| 密码 | 服务要求的认证密码，可选 |
-| 公开访问链接 | 可选。公开 HTTP/CDN 地址，设置后可直接读取文件 |
-| 自定义请求头 | 可选，JSON 对象格式，例如 `{"X-Api-Key":"value"}` |
-| 自动创建目录 | 上传前自动创建父级目录，默认开启 |
-| 容量限制 | 可选。启用后填写容量上限和停用阈值 |
-| 容量上限（GB） | 启用容量限制后填写 |
-| 停用阈值 | 启用容量限制后填写，达到该比例时停用上传 |
-
-::: tip 提示
-如果 WebDAV 服务有单独的公开 HTTP/CDN 地址，请填写到 **公开访问链接**。否则图床会通过 WebDAV 地址读取文件，外链访问效果取决于服务商权限。
-:::
+| 渠道名称 | 自定义名称，例如 `webdav-images` |
+| WebDAV 基础地址 | 从服务商的 WebDAV 设置复制地址，按需追加目录。<br>[Nextcloud](https://docs.nextcloud.com/server/latest/user_manual/zh_CN/files/access_webdav.html) 在 **文件设置 → WebDAV** 查看。<br>[AList](https://alistgo.com/zh/guide/webdav.html) 示例为 `https://example.com/dav/`。<br>坚果云使用 `https://dav.jianguoyun.com/dav/` |
+| 用户名 | 需要认证时填写 WebDAV 用户名 |
+| 密码 | 需要认证时填写 WebDAV 密码。坚果云用户请在 [账户信息 → 安全选项](https://www.jianguoyun.com/d/account#security) 中生成应用密码 |
+| 公开访问链接 | 可选。填写对应目录的完整公开地址，读取时优先使用，失败后通过 WebDAV 读取 |
+| 自定义请求头 | 可选。填写 JSON 对象，例如 `{"X-Api-Key":"value"}` |
+| 自动创建目录 | 默认开启，上传前自动创建父级目录 |
 
 ## 上传格式限制 {#upload-formats}
 
-启用后可按扩展名限制允许上传的文件格式，默认关闭。
+按扩展名限制上传格式，默认关闭。启用后选择限制模式和文件格式，点击 **保存** 生效。
 
-- **白名单**：仅允许所选格式，启用时至少选择一种。
+- **白名单**：仅允许所选格式，至少选择一种。
 - **黑名单**：禁止所选格式。
-- **文件格式**：选择或输入扩展名，例如 `jpg`、`pdf`、`tar.gz`，不区分大小写。
-- **常用格式组**：快速添加图片、视频、音频、常用文档或压缩文件格式，添加后可以继续增删，最多 200 种。
+- **常用格式组**：批量添加图片、视频、音频、常用文档或压缩文件格式。
+- **允许上传的格式 / 禁止上传的格式**：选择或输入扩展名，例如 `jpg`、`pdf`、`tar.gz`。不区分大小写，最多 200 种。
 
-设置完成后点击“保存”。不符合规则的文件会在上传失败时提示格式不允许上传，API 上传同样受限。无扩展名文件在白名单模式下禁止上传，在黑名单模式下允许上传；上传页将文件转换为 WebP 时，按 `webp` 格式判断。已有文件仍可正常访问和重命名。
+::: tip 判断规则
+- 上传页面和 API 上传均受限制，已有文件的访问和重命名不受影响。
+- 无扩展名文件在白名单模式下禁止上传，在黑名单模式下允许上传。
+- 上传页将文件转换为 WebP 时，按 `webp` 判断。
+:::
 
 ## 文件有效期 {#file-expiry}
 
-用于自动清理临时文件，默认关闭。开启后，文件到期将无法通过图床访问，并在后续清理时删除。
+用于自动清理临时文件，默认关闭。文件到期后无法通过图床访问，后续清理时才会删除。
 
-- **启用**：为之后上传的文件启用有效期；关闭不会改变已有文件的到期时间
-- **可选有效期**：输入时长后按回车添加，`h` 表示小时、`d` 表示天，例如 `12h`、`7d`；`forever` 表示永久，最长 3650 天，最多 20 项
-- **默认有效期**：上传者未选择有效期，或不允许自选时使用；可从列表选择，也可输入 `6h`、`15d` 等时长后回车，新时长会自动加入可选有效期
-- **允许上传者自选**：开启后，上传者可以从可选有效期中选择；关闭时统一使用默认有效期
+- **启用**：仅影响之后上传的文件。关闭后，已有文件的到期时间不变。
+- **允许上传者自选**：开启后，上传者可在上传页或通过 API 选择有效期。关闭时统一使用默认有效期。
+- **可选有效期**：输入时长后按回车添加，例如 `12h`（12 小时）、`7d`（7 天）或 `forever`（永久）。最长 3650 天，最多 20 项。
+- **默认有效期**：上传者未选择时使用。可从列表选择，也可输入新时长后按回车，系统会自动将其加入可选有效期。
 
-设置完成后点击“保存”。允许自选时，上传者可在上传设置弹窗中选择有效期；管理员也可在文件到期前，通过文件详情修改到期时间或改为永久。
+点击 **保存** 后生效。文件到期前，管理员可在文件详情中修改到期时间或改为永久。
 
 ### 到期清理 {#expiry-cleanup}
 
@@ -209,7 +220,7 @@ WebDAV 适合已有 Nextcloud、Alist、坚果云等 WebDAV 服务的用户。
 | Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
 
 ::: tip 使用提醒
-- 需要保留的文件，请在到期前改为永久；关闭有效期功能不会取消已有文件的到期时间
-- 需要按时失效的文件，建议上传时就设置有效期，并使用图床链接分享；存储公开链接需等文件被清理后才失效，浏览器已缓存的文件也可能继续显示
-- Telegram 和外链渠道只删除图床记录，远端文件不会被删除；通过图床 WebDAV 服务上传的文件不设置有效期
+- 需要按时失效时，请分享图床链接。存储端的公开链接在清理前可能仍可访问，浏览器也可能显示缓存内容。
+- Telegram 和外链渠道只删除图床记录，远端文件会保留。
+- 通过图床提供的 WebDAV 服务上传的文件不设置有效期。
 :::

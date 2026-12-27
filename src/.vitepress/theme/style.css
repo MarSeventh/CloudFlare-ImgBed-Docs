@@ -156,6 +156,22 @@ html.dark .star-history-light {
   aspect-ratio: 5 / 3;
 }
 
+/* Keep long endpoint examples readable without scrolling the entire table. */
+.upload-settings-doc .vp-doc td code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .upload-settings-doc .vp-doc :is(th, td) {
+    padding-inline: 8px;
+    vertical-align: top;
+  }
+
+  .upload-settings-doc .vp-doc td:first-child {
+    min-width: 76px;
+  }
+}
+
 .guide-video iframe {
   display: block;
   width: 100%;
