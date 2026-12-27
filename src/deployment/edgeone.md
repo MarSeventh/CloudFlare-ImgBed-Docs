@@ -53,26 +53,19 @@ Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库�
 | `CF_D1_DATABASE_ID` | D1 数据库 ID | D1 必填 |
 | `CF_API_TOKEN` | 具有 D1 编辑权限的 Cloudflare API 令牌 | D1 必填 |
 | `DB_PROVIDER` | 同时配置两种数据库时填写 `turso` 或 `d1` | 可选 |
-| `EDGEONE_VARS` | [站点环境变量](#edgeone-vars)，如管理端密码、AI 加密密钥 | 可选 |
+| `EDGEONE_VARS` | [站点环境变量](#edgeone-vars)，如 AI 加密密钥 | 可选 |
 
 ### EDGEONE_VARS 格式说明 {#edgeone-vars}
 
-大部分设置可在管理后台修改。如需提前配置[环境变量](/config/environment)，请添加名为 `EDGEONE_VARS` 的 GitHub Secret，将所有站点变量写在同一个 JSON 对象中。
+大部分设置可在管理后台修改。如需配置[环境变量](/config/environment)，请添加名为 `EDGEONE_VARS` 的 GitHub Secret，将所有变量写在同一个 JSON 对象中。
 
-例如，首次部署时可以设置管理端用户名和密码。请将示例值替换为自己的账号和强密码。
+例如，为[智能设置](/config/ai#ai-secret)配置加密密钥时，请将示例值替换为至少 32 个字符的随机字符串。
 
 ```json
 {
-  "BASIC_USER": "admin",
-  "BASIC_PASS": "请替换为随机强密码"
+  "AI_CONFIG_SECRET": "请替换为至少 32 个字符的随机密钥"
 }
 ```
-
-如需限制上传，可在同一对象中添加 `AUTH_CODE`。使用[智能设置](/config/ai#ai-secret)时，请添加 `AI_CONFIG_SECRET`。已在管理后台保存的[认证设置](/config/security#auth)优先于对应的环境变量。
-
-::: warning 保护管理端
-未配置管理端账号和密码时，任何人都可以进入管理后台。建议在首次部署前通过 `EDGEONE_VARS` 设置密码。
-:::
 
 ## 🚀 第四步：运行部署
 
@@ -99,7 +92,9 @@ npm run deploy:edgeone -- my-imgbed
 
 ## 🚀 下一步
 
-访问 `/dashboard` 登录管理端，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
+1. 访问 `/dashboard`，进入 **系统设置 → 安全设置 → [认证管理](/config/security#auth)**，在 **管理端认证** 中设置管理后台的用户名和密码。
+2. 如需限制上传，在 **用户端认证** 中设置上传密码。
+3. 前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
 
 - **上传文件**：云函数的请求体和响应体上限均为 [6 MB](https://pages.edgeone.ai/document/cloud-functions)。网页对支持分片的渠道使用 5 MiB 分片，WebDAV 存储渠道的单文件上传上限为 5 MiB。
 - **读取文件**：`/file/` 由边缘函数提供下载。HEAD 响应的 `Content-Length` 可能为 0，可通过 `X-File-Size` 或 Range 请求的 `Content-Range` 获取文件大小。

@@ -53,26 +53,19 @@ In your fork, go to **Settings → Secrets and variables → Actions → Secrets
 | `CF_D1_DATABASE_ID` | D1 database ID | D1 |
 | `CF_API_TOKEN` | Cloudflare API token with D1 Edit permission | D1 |
 | `DB_PROVIDER` | Set to `turso` or `d1` if both databases are configured | Optional |
-| `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the dashboard password or AI encryption key | Optional |
+| `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the AI encryption key | Optional |
 
 ### EDGEONE_VARS Format {#edgeone-vars}
 
-You can manage most settings in the dashboard. To configure [environment variables](/en/config/environment) before deployment, add a GitHub Secret named `EDGEONE_VARS` and enter the site variables as a single JSON object.
+You can manage most settings in the dashboard. If you need [environment variables](/en/config/environment), add a GitHub Secret named `EDGEONE_VARS` and enter them as a single JSON object.
 
-For example, set the dashboard username and password before your first deployment. Replace the sample values with your own username and a strong password.
+For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-secret), replace the sample value with a random string of at least 32 characters.
 
 ```json
 {
-  "BASIC_USER": "admin",
-  "BASIC_PASS": "replace-with-a-strong-random-password"
+  "AI_CONFIG_SECRET": "replace-with-a-random-key-of-at-least-32-characters"
 }
 ```
-
-Add `AUTH_CODE` to the same object to restrict uploads. For [AI Settings](/en/config/ai#ai-secret), add `AI_CONFIG_SECRET`. [Authentication settings](/en/config/security#auth) saved in the dashboard take precedence over the corresponding environment variables.
-
-::: warning Protect your dashboard
-Anyone can access the dashboard if no administrator username or password is configured. Set a password through `EDGEONE_VARS` before your first deployment.
-:::
 
 ## 🚀 Step 4: Run the Deployment
 
@@ -99,7 +92,9 @@ The local command and GitHub Actions use the same database checks and deployment
 
 ## 🚀 Next Steps
 
-Sign in at `/dashboard`, add a storage channel under [Upload Settings](/en/config/upload) and upload a file to verify the configuration.
+1. Open `/dashboard` and go to **System Settings → Security Settings → [Authentication Management](/en/config/security#auth)**. Set your dashboard username and password under **Admin Authentication**.
+2. To restrict uploads, set an upload password under **User Authentication**.
+3. Add a storage channel under [Upload Settings](/en/config/upload) and upload a file to verify the configuration.
 
 - **Uploads**. Cloud Functions limit requests and responses to [6 MB](https://pages.edgeone.ai/document/cloud-functions). The web uploader uses 5 MiB chunks on supported channels and limits WebDAV storage uploads to 5 MiB per file.
 - **Downloads**. Edge Functions serve `/file/`. If HEAD returns a zero `Content-Length`, read `X-File-Size` or check `Content-Range` on a Range request.
