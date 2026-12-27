@@ -1,59 +1,103 @@
 # EdgeOne Makers 部署
 
-EdgeOne Makers 可以托管图床前端和后端。数据库保存文件记录和站点设置，原文件保存在您配置的[存储渠道](../config/upload)中。
+EdgeOne Makers 是腾讯云提供的 Serverless 部署平台。您可以通过 GitHub Actions 部署图床，使用 Turso 或 Cloudflare D1 保存文件记录和站点设置，原文件保存在您配置的[存储渠道](/config/upload)中。
 
-## 准备数据库
+::: tip 如何选择数据库
+- **Turso**：新建图床推荐使用，创建数据库后只需填写数据库地址和令牌。
+- **Cloudflare D1**：已有 D1 的站点可以沿用原库。Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](https://developers.cloudflare.com/fundamentals/api/reference/limits/)约束。访问量较大的站点建议使用 [Cloudflare Workers](./worker) 的原生绑定。
+:::
 
-新站点推荐使用 Turso。已有 Cloudflare D1 的站点也可以继续使用原库。只需配置下面一组环境变量。
+## 📂 第一步：Fork 项目
 
-| 数据库 | 服务端环境变量 | 获取方式 |
-| --- | --- | --- |
-| Turso / libSQL | `TURSO_DATABASE_URL`、`TURSO_AUTH_TOKEN` | 在 [Turso](https://turso.tech/) 创建数据库，复制 `libsql://` 或 HTTPS 地址，创建允许读写该库的令牌 |
-| Cloudflare D1 | `CF_ACCOUNT_ID`、`CF_D1_DATABASE_ID`、`CF_API_TOKEN` | 在 Cloudflare 控制台复制账户 ID、数据库 ID，创建具有目标账户 D1 编辑权限的 API 令牌 |
+1. 访问 [CloudFlare ImgBed 项目](https://github.com/MarSeventh/CloudFlare-ImgBed)
+2. 点击右上角的 **Fork** 按钮
+3. 选择您的 GitHub 账户，点击 **Create fork**
 
-在**空库**的 SQL 控制台执行仓库中的 [database/init.sql](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/init.sql)。已有数据库请先备份，按[版本更新](./update)检查是否需要迁移。切换数据库不会自动复制文件记录、设置或存储凭据。
+## 🔑 第二步：准备 EdgeOne Makers 资源和数据库
 
-如果同时填写了两组配置，必须用 `DB_PROVIDER` 指定 `turso` 或 `d1`。远程 D1 通过 REST API 查询，受 [Cloudflare API 频率限制](https://developers.cloudflare.com/fundamentals/api/reference/limits/)约束。访问量较大的 D1 站点建议使用 [Cloudflare Workers](./worker) 的原生绑定。
+### 2.1 创建项目并获取 API Token
 
-## 创建项目并配置访问权限
+1. 登录 [EdgeOne Makers](https://pages.edgeone.ai/)，进入控制台
+2. 创建项目，选择 **直接上传**，填写项目名并选择加速区域
+3. **记录项目名**，后续部署时需要使用
+4. 参考 [API Token 获取指南](https://pages.edgeone.ai/document/api-token) 创建可读取该项目环境变量并部署项目的令牌，**保存生成的 Token**
 
-1. 在 EdgeOne 控制台新建**直接上传**类型的项目，选择合适的加速区域，记下项目名。
-2. 在项目的生产环境变量中填写上表中的数据库配置。
-3. 设置 `BASIC_USER` 和 `BASIC_PASS` 保护管理端。设置 `AUTH_CODE` 可限制上传。已有站点请同时检查数据库中保存的[安全设置](../config/security)，其优先级高于环境变量。
+### 2.2 创建数据库
 
-请将密钥保存在服务端，避免使用前端环境变量前缀。数据库和存储凭据无需写进代码或 GitHub 仓库。
+Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库可以跳过创建步骤。
 
-## 部署项目
+#### Turso 数据库
 
-### 使用 GitHub Actions
+1. 登录 [Turso 控制台](https://app.turso.tech/)，点击 **Create Database**
+2. 填写数据库名称，选择区域并创建
+3. 在数据库详情页复制 **Database URL**，以 `libsql://` 或 `https://` 开头
+4. 点击 **Create Token**，创建允许读写该库的令牌，**保存生成的 Token**
 
-Fork [项目仓库](https://github.com/MarSeventh/CloudFlare-ImgBed)，在 **Settings → Secrets and variables → Actions** 中添加：
+#### Cloudflare D1 数据库
 
-- 在 **Variables** 中设置 `EDGEONE_PROJECT_NAME`，填写刚创建的项目名。
-- 在 **Secrets** 中设置 `EDGEONE_API_TOKEN`，填写可部署该项目的 EdgeOne API 令牌。
+1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，**记录账户 ID**
+2. 进入 **存储和数据库 → D1 SQL 数据库**，创建或选择已有的图床数据库，**记录数据库 ID**
+3. 进入 **我的个人资料 → API 令牌**，创建自定义令牌，授予目标账户 **D1 编辑** 权限，**保存生成的 Token**
 
-在 **Actions** 中选择 **Deploy to EdgeOne Makers**，点击 **Run workflow**，确认分支后运行。此工作流会发布到项目的生产环境。更新代码或修改环境变量后，需要手动再次运行。
+### 2.3 配置项目环境变量 {#environment}
 
-### 使用本地命令行
+在 EdgeOne Makers 项目中打开 **设置 → 环境变量**，选择 **生产环境**，按所选数据库填写对应的一组变量。
 
-安装 Node.js 22，在图床后端仓库根目录执行以下命令。将 `my-imgbed` 换成项目名。国际站使用 `--site global`，中国站使用 `--site china`。
+| 变量名 | 说明 | 是否必填 |
+|---|---|---|
+| `TURSO_DATABASE_URL` | Turso 数据库地址 | Turso 必填 |
+| `TURSO_AUTH_TOKEN` | Turso 数据库读写令牌 | Turso 必填 |
+| `CF_ACCOUNT_ID` | Cloudflare 账户 ID | D1 必填 |
+| `CF_D1_DATABASE_ID` | D1 数据库 ID | D1 必填 |
+| `CF_API_TOKEN` | Cloudflare API 令牌 | D1 必填 |
+| `DB_PROVIDER` | 同时配置两种数据库时填写 `turso` 或 `d1` | 可选 |
+| `BASIC_USER`、`BASIC_PASS` | 管理端用户名和密码，建议首次部署时设置 | 可选 |
+| `AUTH_CODE` | 上传认证码 | 可选 |
+| `AI_CONFIG_SECRET` | [智能设置](/config/ai#ai-secret)使用的加密密钥 | 可选 |
+
+大部分设置可在管理后台修改。已有站点请检查数据库中保存的[认证设置](/config/security#auth)，其优先级高于对应的环境变量。
+
+## ⚙️ 第三步：配置 GitHub Actions {#github-secrets}
+
+在 Fork 的仓库中进入 **Settings → Secrets and variables → Actions**，添加以下两项：
+
+| 名称 | 添加位置 | 说明 |
+|---|---|---|
+| `EDGEONE_API_TOKEN` | **Secrets** | 第 2.1 步获取的 EdgeOne API Token |
+| `EDGEONE_PROJECT_NAME` | **Variables** | 第 2.1 步创建的项目名 |
+
+::: warning 保护密钥
+数据库凭据只需填写在 Makers 的生产环境中。部署工作流会读取这些变量，请仅在可信分支上运行。
+:::
+
+## 🚀 第四步：运行部署
+
+1. 进入 Fork 仓库的 **Actions** 页面
+2. 在左侧选择 **Deploy to EdgeOne Makers**
+3. 点击 **Run workflow**，选择要部署的分支（默认 `main`）
+4. 点击 **Run workflow** 开始部署
+
+部署前会检查数据库，自动补齐缺少的表、已支持的字段、索引和触发器。检查失败时会停止发布，请核对项目名、[环境变量](#environment)和数据库权限后重试。更新代码或修改环境变量后，需重新运行工作流。
+
+部署成功后，可通过 Makers 控制台提供的访问地址或自定义域名打开图床。
+
+### 使用本地命令行部署（可选）
+
+也可以跳过 GitHub Actions，完成第 2 步的项目和数据库配置后，在本地安装 Node.js 22，进入图床后端仓库根目录，运行以下命令。将 `my-imgbed` 替换为项目名，中国站账号请将 `global` 改为 `china`。
 
 ```sh
 npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/edgeone --omit=dev
-npm run build:edgeone
-cd data/edgeone
 npx --yes edgeone@1.7.15 login --site global
-npx --yes edgeone@1.7.15 makers link --mode link_existing --skip-env-sync --name my-imgbed
-npx --yes edgeone@1.7.15 makers deploy --env production --name my-imgbed --skip-ai-gateway-sync
+npm run deploy:edgeone -- my-imgbed
 ```
 
-请在 `data/edgeone` 目录中部署，直接上传 `frontend-dist` 只会发布静态页面。CLI 会将项目环境变量写入本地 `.env` 和 `.edgeone/` 下的服务端函数包。请勿提交或分享这些文件。
+本地部署和 GitHub Actions 使用相同的数据库检查和发布流程。
 
-## 验证和使用
+## 🚀 下一步
 
-打开 `/dashboard` 登录管理端，配置至少一个[上传渠道](../config/upload)。可以先上传一张图片，再上传大于 5 MiB 的文件，检查文件列表和原图链接。出现数据库配置错误时，请检查生产环境变量和表结构，修改环境变量后重新部署。
+访问 `/dashboard` 登录管理端，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
 
-- 上传经过 Node.js 云函数。网页对支持分片的渠道使用 5 MiB 分片。WebDAV 存储渠道不支持分片，网页单文件上限为 5 MiB。直接调用 API 时请为表单字段预留空间，云函数请求体和响应体上限均为 [6 MB](https://pages.edgeone.ai/document/cloud-functions)。
-- `/file/` 由边缘函数提供下载。平台可能将 HEAD 响应的 `Content-Length` 设为 0，可读取 `X-File-Size`，或发送 `Range: bytes=0-0` 并查看 `Content-Range` 中的总大小。
-- 此部署方式不提供 Cloudflare 图片缩放或原生 R2 绑定。R2 可通过 S3 兼容接口接入。
-- 到期文件会立即停止访问，每天 UTC 02:00 自动清理一批，也可以在管理端手动清理。
+- **上传文件**：云函数的请求体和响应体上限均为 [6 MB](https://pages.edgeone.ai/document/cloud-functions)。网页对支持分片的渠道使用 5 MiB 分片，WebDAV 存储渠道的单文件上传上限为 5 MiB。
+- **读取文件**：`/file/` 由边缘函数提供下载。HEAD 响应的 `Content-Length` 可能为 0，可通过 `X-File-Size` 或 Range 请求的 `Content-Range` 获取文件大小。
+- **Cloudflare 功能**：R2 可通过 [S3 渠道](/config/upload#s3)接入。Makers 不支持原生 R2 绑定和 Cloudflare 图片缩放。
+- **文件有效期**：到期后立即停止访问，每天 UTC 02:00 自动清理一批，也可在管理端手动清理。

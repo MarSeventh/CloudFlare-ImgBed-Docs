@@ -1,59 +1,103 @@
 # EdgeOne Makers Deployment
 
-EdgeOne Makers hosts the frontend and backend. The database stores file records and settings. Original files stay in your [storage channels](../config/upload).
+EdgeOne Makers is a serverless platform from Tencent Cloud. Deploy ImgBed through GitHub Actions and use Turso or Cloudflare D1 for file records and site settings. Original files stay in your [storage channels](/en/config/upload).
 
-## Prepare the database
+::: tip Choosing a database
+- **Turso** is recommended for new sites. All you need after creating a database is its URL and token.
+- **Cloudflare D1** lets you keep an existing ImgBed database. Makers uses the REST API, which counts toward [Cloudflare API rate limits](https://developers.cloudflare.com/fundamentals/api/reference/limits/). For busy sites, consider native D1 bindings on [Cloudflare Workers](./worker).
+:::
 
-Turso is recommended for new sites. Existing Cloudflare D1 users can keep their database. Choose one set of server-side environment variables.
+## 📂 Step 1: Fork the Project
 
-| Database | Variables | Where to find them |
-| --- | --- | --- |
-| Turso / libSQL | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Create a database in [Turso](https://turso.tech/), copy its `libsql://` or HTTPS URL and create a read/write token for that database |
-| Cloudflare D1 | `CF_ACCOUNT_ID`, `CF_D1_DATABASE_ID`, `CF_API_TOKEN` | Copy the account and database IDs from Cloudflare and create a token with D1 Edit permission for that account |
+1. Visit [CloudFlare ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed)
+2. Click **Fork** in the upper right corner
+3. Select your GitHub account and click **Create fork**
 
-For an **empty database**, run [database/init.sql](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/init.sql) in its SQL console. For an existing database, back it up and check [version updates](./update) for required migrations. Switching databases does not copy records, settings or storage credentials.
+## 🔑 Step 2: Prepare EdgeOne Makers Resources and a Database
 
-If both sets of variables are present, set `DB_PROVIDER` to `turso` or `d1`. Remote D1 queries use the REST API and count toward [Cloudflare API rate limits](https://developers.cloudflare.com/fundamentals/api/reference/limits/). For busy sites using D1, consider native bindings on [Cloudflare Workers](./worker).
+### 2.1 Create a Project and Get an API Token
 
-## Create a project and restrict access
+1. Sign in to [EdgeOne Makers](https://pages.edgeone.ai/) and open the console
+2. Create a **Direct Upload** project, enter a project name and select an acceleration region
+3. **Save the project name** for deployment
+4. Follow the [API Token guide](https://pages.edgeone.ai/document/api-token) to create a token that can read project environment variables and deploy the project. **Save the token**
 
-1. Create a **Direct Upload** project in the EdgeOne console, choose your acceleration region and note the project name.
-2. Add the database variables to the production environment.
-3. Set `BASIC_USER` and `BASIC_PASS` to protect the dashboard. Set `AUTH_CODE` to restrict uploads. For an existing site, check [security settings](../config/security) saved in the database. They take precedence over environment variables.
+### 2.2 Create a Database
 
-Keep keys on the server and avoid public frontend variable prefixes. Keep database and storage credentials out of the repository.
+Choose Turso or D1. Deployment creates the tables automatically. Skip database creation if you already have an ImgBed database.
 
-## Deploy the project
+#### Turso Database
 
-### GitHub Actions
+1. Sign in to the [Turso dashboard](https://app.turso.tech/) and click **Create Database**
+2. Enter a name, select a region and create the database
+3. Copy the **Database URL** starting with `libsql://` or `https://` from the database details
+4. Click **Create Token**, grant read/write access to this database and **save the token**
 
-Fork the [repository](https://github.com/MarSeventh/CloudFlare-ImgBed). Under **Settings → Secrets and variables → Actions**, add the following entries.
+#### Cloudflare D1 Database
 
-- Under **Variables**, set `EDGEONE_PROJECT_NAME` to the name of the project you created.
-- Under **Secrets**, set `EDGEONE_API_TOKEN` to an EdgeOne API token with deployment access to that project.
+1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and **save the account ID**
+2. Open **Storage & Databases → D1 SQL Database**, create or select your ImgBed database and **save the database ID**
+3. Under **My Profile → API Tokens**, create a custom token with **D1 Edit** permission for the target account and **save the token**
 
-Open **Actions → Deploy to EdgeOne Makers**, select **Run workflow**, check the branch and start the workflow. This publishes to production. Run it again manually after updating the code or changing environment variables.
+### 2.3 Configure Project Environment Variables {#environment}
 
-### Local CLI
+Open **Settings → Environment Variables** in the EdgeOne Makers project, select **Production** and add the variables for your chosen database.
 
-Install Node.js 22 and run these commands from the backend repository root. Replace `my-imgbed` with your project name. Use `--site global` for international accounts or `--site china` for mainland China accounts.
+| Variable | Description | Required |
+|---|---|---|
+| `TURSO_DATABASE_URL` | Turso database URL | Turso |
+| `TURSO_AUTH_TOKEN` | Turso read/write token | Turso |
+| `CF_ACCOUNT_ID` | Cloudflare account ID | D1 |
+| `CF_D1_DATABASE_ID` | D1 database ID | D1 |
+| `CF_API_TOKEN` | Cloudflare API token | D1 |
+| `DB_PROVIDER` | Set to `turso` or `d1` if both databases are configured | Optional |
+| `BASIC_USER`, `BASIC_PASS` | Dashboard username and password, recommended on first deployment | Optional |
+| `AUTH_CODE` | Upload authorization code | Optional |
+| `AI_CONFIG_SECRET` | Encryption key for [AI Settings](/en/config/ai#ai-secret) | Optional |
+
+You can manage most settings in the dashboard. For existing sites, check [authentication settings](/en/config/security#auth) saved in the database. They take precedence over the corresponding environment variables.
+
+## ⚙️ Step 3: Configure GitHub Actions {#github-secrets}
+
+In your fork, go to **Settings → Secrets and variables → Actions** and add both entries.
+
+| Name | Location | Description |
+|---|---|---|
+| `EDGEONE_API_TOKEN` | **Secrets** | EdgeOne API token from Step 2.1 |
+| `EDGEONE_PROJECT_NAME` | **Variables** | Project name from Step 2.1 |
+
+::: warning Protect your keys
+Store database credentials only in the Makers production environment. The deployment workflow reads those variables, so run it only on trusted branches.
+:::
+
+## 🚀 Step 4: Run the Deployment
+
+1. Open the **Actions** tab in your fork
+2. Select **Deploy to EdgeOne Makers** on the left
+3. Click **Run workflow** and select the deployment branch (default `main`)
+4. Click **Run workflow** to start deployment
+
+Before publishing, the workflow checks the database and adds missing tables, supported columns, indexes and triggers. If the check fails, deployment stops. Verify the project name, [environment variables](#environment) and database permissions before retrying. Run the workflow again after updating the code or changing environment variables.
+
+After deployment, open the URL in the Makers console or use your custom domain.
+
+### Deploy from the Local CLI (Optional)
+
+To deploy locally, follow Step 2 to configure your project and database. Install Node.js 22 and run the following commands from the backend repository root. Replace `my-imgbed` with the project name. Use `china` instead of `global` for mainland China accounts.
 
 ```sh
 npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/edgeone --omit=dev
-npm run build:edgeone
-cd data/edgeone
 npx --yes edgeone@1.7.15 login --site global
-npx --yes edgeone@1.7.15 makers link --mode link_existing --skip-env-sync --name my-imgbed
-npx --yes edgeone@1.7.15 makers deploy --env production --name my-imgbed --skip-ai-gateway-sync
+npm run deploy:edgeone -- my-imgbed
 ```
 
-Deploy from `data/edgeone`. Uploading `frontend-dist` alone publishes only the static site. The CLI writes project variables to a local `.env` and server-side bundles under `.edgeone/`. Keep these files private and out of version control.
+The local command and GitHub Actions use the same database checks and deployment steps.
 
-## Verify your deployment
+## 🚀 Next Steps
 
-Sign in at `/dashboard` and set up at least one [upload channel](../config/upload). Upload a small image and a file larger than 5 MiB. Check both the file list and the original links. If database configuration fails, check the production variables and database schema. Redeploy after changing variables.
+Sign in at `/dashboard`, add a storage channel under [Upload Settings](/en/config/upload) and upload a file to verify the configuration.
 
-- Uploads use Node.js Cloud Functions. The web uploader uses 5 MiB chunks for channels that support multipart uploads. WebDAV storage accepts single uploads up to 5 MiB in the web uploader. For API requests, leave space for form fields within the [6 MB limit](https://pages.edgeone.ai/document/cloud-functions) on both Cloud Function requests and responses.
-- Edge Functions serve downloads under `/file/`. EdgeOne may set `Content-Length` to zero on HEAD responses. Read `X-File-Size` or send `Range: bytes=0-0` and check the total size in `Content-Range`.
-- Cloudflare image resizing and native R2 bindings are unavailable. You can use R2 through its S3-compatible API.
-- Expired files become inaccessible immediately. Automatic cleanup runs daily at 02:00 UTC and processes one batch. You can also run cleanup manually from the dashboard.
+- **Uploads**. Cloud Functions limit requests and responses to [6 MB](https://pages.edgeone.ai/document/cloud-functions). The web uploader uses 5 MiB chunks on supported channels and limits WebDAV storage uploads to 5 MiB per file.
+- **Downloads**. Edge Functions serve `/file/`. If HEAD returns a zero `Content-Length`, read `X-File-Size` or check `Content-Range` on a Range request.
+- **Cloudflare features**. Connect R2 through the [S3 channel](/en/config/upload#s3). Makers does not support native R2 bindings or Cloudflare image resizing.
+- **File expiry**. Expired files become inaccessible immediately. Cleanup runs daily at 02:00 UTC in batches. You can also start cleanup from the dashboard.

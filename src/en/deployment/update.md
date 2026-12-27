@@ -41,7 +41,9 @@ To enable the issues feature: Navigate to the **Settings** page of your forked r
 
 ## EdgeOne Makers Deployment
 
-Run **Deploy to EdgeOne Makers** again on the updated branch. For CLI deployments, repeat the [build and deployment steps](./edgeone) from the updated repository using the same project name. Keep your existing database and apply any required migrations.
+After syncing your fork, run **Deploy to EdgeOne Makers** on the updated branch. For local deployments, repeat the [CLI steps](./edgeone) using the same project name.
+
+Back up your database before upgrading. Deployment creates tables and updates the schema automatically. Switching databases does not transfer your data.
 
 ## Docker Deployment
 
