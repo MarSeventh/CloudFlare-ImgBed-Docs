@@ -137,6 +137,27 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
+/* Keep the fixed navigation aligned with the wider document columns. */
+@media (min-width: 1280px) {
+  .Layout:has(.VPDoc) {
+    --vp-layout-max-width: min(100vw, 1840px);
+    --doc-outline-width: clamp(224px, 15vw, 272px);
+  }
+
+  .Layout .VPDoc.has-aside .content-container {
+    max-width: 1088px;
+  }
+
+  /* VitePress includes a 32px gutter in the outline column. */
+  .VPDoc.has-aside .aside {
+    max-width: calc(var(--doc-outline-width) + 32px);
+  }
+
+  .VPDoc.has-aside :is(.aside-container, .aside-curtain) {
+    width: var(--doc-outline-width);
+  }
+}
+
 /* Follow the document theme, including the site's manual theme switch. */
 .vp-doc .project-banner {
   display: block;
