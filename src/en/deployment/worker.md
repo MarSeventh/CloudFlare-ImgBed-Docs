@@ -115,11 +115,9 @@ To disable access through `workers.dev`, first set up a custom domain or route, 
 5. Optionally modify the Worker name (priority: manual input > `WORKER_NAME` Secret > `cloudflare-imgbed`)
 6. Click **Run workflow** to start deployment
 
-<!-- @include: ./_shared.md#actions-update -->
+A warning in **Configure maintenance schedule** means the Worker was deployed, but the schedule may not have taken effect. Check the Cron expression, API token permissions and Cron Trigger quota, then rerun the workflow. If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
 
 After deployment, access your site through your custom domain or `https://<worker-name>.<account-subdomain>.workers.dev` if enabled.
-
-A warning in **Configure maintenance schedule** means the Worker was deployed, but the schedule may not have taken effect. Check the Cron expression, API token permissions and Cron Trigger quota, then rerun the workflow.
 
 ## 🚀 Next Steps
 

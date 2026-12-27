@@ -115,11 +115,9 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 5. 可选修改 Worker 名称（优先级：手动输入 > Secrets 中的 `WORKER_NAME` > `cloudflare-imgbed`）
 6. 点击 **Run workflow** 开始部署
 
-<!-- @include: ./_shared.md#actions-update -->
+若 **Configure maintenance schedule** 步骤出现警告，图床已部署成功，但定时计划可能未生效。请检查 Cron 表达式、API Token 权限和触发器额度后重新运行工作流。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
 
 部署完成后，可以通过自定义域名或已启用的 `https://<worker-name>.<account-subdomain>.workers.dev` 地址访问。
-
-若 **Configure maintenance schedule** 步骤出现警告，图床已部署成功，但定时计划可能未生效。请检查 Cron 表达式、API Token 权限和触发器额度后重新运行工作流。
 
 ## 🚀 下一步
 
