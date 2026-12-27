@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { VPImage } from 'vitepress/theme'
 
 type Member = { name: string; url: string; image: string }
 type Community = { sponsors: Member[]; contributors: Member[] }
 
-const { lang, isDark } = useData()
+const { lang } = useData()
 const english = computed(() => lang.value.startsWith('en'))
 const section = ref<HTMLElement>()
 const visible = ref(false)
@@ -26,11 +27,10 @@ const partners = [
 ]
 
 function logo(id: string) {
+  const base = `/images/partners/${id}-logo`
+  if (id === 'linuxdo') return { light: `${base}-light.png`, dark: `${base}.png` }
   const extension = id === 'qoder' ? 'svg' : 'png'
-  const variant = id === 'linuxdo'
-    ? (isDark.value ? '' : '-light')
-    : (isDark.value ? '-dark' : '')
-  return withBase(`/images/partners/${id}-logo${variant}.${extension}`)
+  return { light: `${base}.${extension}`, dark: `${base}-dark.${extension}` }
 }
 
 const rows = computed(() => {
@@ -94,7 +94,7 @@ onUnmounted(() => observer?.disconnect())
         <div v-for="copy in 2" :key="copy" class="group" :aria-hidden="copy === 2">
           <a v-for="partner in partners" :key="partner.id" :href="partner.url"
             target="_blank" rel="noopener noreferrer" :tabindex="copy === 2 ? -1 : 0">
-            <img :src="logo(partner.id)" :alt="english && partner.en ? partner.en : partner.name"
+            <VPImage :image="logo(partner.id)" :alt="english && partner.en ? partner.en : partner.name"
               width="124" height="28" :loading="visible ? 'eager' : 'lazy'" decoding="async" />
           </a>
         </div>
@@ -197,7 +197,7 @@ h2::after { transform: scaleX(-1); }
 }
 
 .partners a { padding: 12px clamp(18px, 2.2vw, 34px); border-radius: 10px; }
-.partners img {
+.partners :deep(.VPImage) {
   width: clamp(108px, 10vw, 134px);
   height: auto;
   border-radius: 0;
