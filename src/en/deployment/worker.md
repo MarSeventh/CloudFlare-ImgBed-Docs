@@ -2,13 +2,6 @@
 
 Cloudflare Workers deployment is an alternative serverless deployment method alongside Pages. Compared to Pages, Workers offers more flexible routing control and higher customizability, suitable for users who need fine-grained control over the deployment process.
 
-::: tip Pages vs Workers
-- **Pages deployment**: Simpler, suitable for most users, can be completed through the Cloudflare Dashboard UI, supports automatic updates
-- **Workers deployment**: Supports automatic and manual deployments through GitHub Actions for users familiar with CI/CD workflows
-
-Both methods provide identical functionality. Choose whichever suits you best.
-:::
-
 ## 📂 Step 1: Fork the Project
 
 <!-- @include: ./_shared.md#fork -->
