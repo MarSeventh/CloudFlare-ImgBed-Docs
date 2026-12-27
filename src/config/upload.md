@@ -119,17 +119,23 @@ S3 渠道可接入 Amazon S3 和兼容 S3 协议的对象存储服务。
 
 ### 💬 配置 Discord 渠道 {#discord}
 
-Discord 通过 Bot 将文件作为附件发送到指定文字频道。
+图床通过 Discord Bot 将文件作为附件发送到指定文字频道，无需自行运行机器人程序。
 
-1. 在 [Discord Developer Portal](https://discord.com/developers/applications) 点击 **New Application** 创建应用。
-2. 打开应用的 [Installation](https://discord.com/developers/applications/select/installation) 页面，启用 **Guild Install**。在 **Default Install Settings → Guild Install** 添加 `bot`，授予查看频道、发送消息和上传附件的权限。
-3. 在 **Install Link** 选择 **Discord Provided Link**，复制并打开链接，将 Bot 添加到服务器。
+1. **创建应用**。在 [Discord Developer Portal](https://discord.com/developers/applications) 点击 **New Application**。Discord 会自动为新应用创建并启用一个 Bot。
+2. **获取 Bot Token**。打开应用左侧的 [Bot](https://discord.com/developers/applications/select/bot) 页面，在 **Token** 下点击 **Reset Token**，复制并妥善保存令牌。已有令牌可直接使用，重置后旧令牌会失效。
+3. **配置权限**。打开 [Installation](https://discord.com/developers/applications/select/installation)，启用 **Guild Install**。在 **Default Install Settings → Guild Install** 的 **Scopes** 中添加 `bot`，勾选以下权限并保存。
+   - **View Channels**（查看频道）
+   - **Send Messages**（发送消息）
+   - **Attach Files**（上传附件）
+   - **Read Message History**（读取消息历史），用于获取已上传文件的附件地址
+4. **邀请 Bot**。在同一页面的 **Install Link** 中选择 **Discord Provided Link**，复制并打开安装链接，选择目标服务器并授权。
+5. **获取 Channel ID**。在 [Discord](https://discord.com/channels/@me) 的 **用户设置 → 高级** 中开启 **开发者模式**，右键用于存储文件的文字频道，选择 **复制频道 ID**。
 
 | 字段 | 获取方式或填写说明 |
 | --- | --- |
 | 渠道名称 | 自定义名称，例如 `discord-images` |
-| Bot Token | 在 [Bot](https://discord.com/developers/applications/select/bot) 页面选择该应用。新建的 Bot 可点击 **Reset Token** 生成并复制令牌 |
-| Channel ID | 在 [Discord](https://discord.com/channels/@me) 的 **用户设置 → 高级** 中开启 **开发者模式**，右键目标文字频道，选择 **复制频道 ID** |
+| Bot Token | 填写第 2 步获取的 Bot 令牌 |
+| Channel ID | 填写第 5 步复制的文字频道 ID |
 | 代理域名 | 可选。仅填域名，不含协议 |
 | Nitro 会员 | 单个附件默认上限为 10 MB。确认目标频道支持 25 MB 附件后再开启 |
 

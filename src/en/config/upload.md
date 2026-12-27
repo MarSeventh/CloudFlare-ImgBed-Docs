@@ -119,17 +119,23 @@ Compatibility with other S3 providers is not guaranteed.
 
 ### 💬 Configure Discord Channel {#discord}
 
-Discord uses a bot to send files as attachments to a text channel.
+The image bed uses a Discord bot to send files as attachments to a text channel. You don't need to run a separate bot program.
 
-1. Select **New Application** in the [Discord Developer Portal](https://discord.com/developers/applications).
-2. Open the app’s [Installation page](https://discord.com/developers/applications/select/installation) and enable **Guild Install**. Under **Default Install Settings → Guild Install**, add the `bot` scope and grant **View Channels**, **Send Messages** and **Attach Files**.
-3. Under **Install Link**, select **Discord Provided Link**. Copy and open the link to add the bot to your server.
+1. **Create an app.** Select **New Application** in the [Discord Developer Portal](https://discord.com/developers/applications). Discord automatically creates and enables a bot for the new app.
+2. **Get the bot token.** Open the app's [Bot page](https://discord.com/developers/applications/select/bot) from the sidebar. Under **Token**, select **Reset Token**, then copy and securely store the token. If you already have a token, reuse it. Resetting it invalidates the old one.
+3. **Set permissions.** Open [Installation](https://discord.com/developers/applications/select/installation) and enable **Guild Install**. Under **Default Install Settings → Guild Install**, add `bot` to **Scopes**. Select the following permissions and save your changes.
+   - **View Channels**
+   - **Send Messages**
+   - **Attach Files**
+   - **Read Message History** to retrieve attachment URLs for uploaded files
+4. **Invite the bot.** On the same page, select **Discord Provided Link** under **Install Link**. Copy and open the link, choose your server and authorize the bot.
+5. **Get the channel ID.** In [Discord](https://discord.com/channels/@me), enable **Developer Mode** under **User Settings → Advanced**. Right-click the text channel where you want to store files and select **Copy Channel ID**.
 
 | Field | How to get it or what to enter |
 | --- | --- |
 | Channel Name | Choose a name, such as `discord-images` |
-| Bot Token | Select your app on the [Bot page](https://discord.com/developers/applications/select/bot). For a new bot, select **Reset Token** and copy the token |
-| Channel ID | In [Discord](https://discord.com/channels/@me), enable **User Settings → Advanced → Developer Mode**. Right-click the text channel and select **Copy Channel ID** |
+| Bot Token | Enter the bot token from step 2 |
+| Channel ID | Enter the text channel ID from step 5 |
 | Proxy Domain | Optional. Enter the domain without the protocol |
 | Nitro Member | The default limit is 10 MB per attachment. Enable only if the target channel supports 25 MB attachments |
 
