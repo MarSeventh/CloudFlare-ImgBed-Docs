@@ -16,9 +16,11 @@
 | 变量名 | 适用范围 | 用途 |
 | --- | --- | --- |
 | `AI_CONFIG_SECRET` | Pages<br>Workers<br>Node.js<br>Docker | 用于加密模型供应商的 API Key，需使用至少 32 个字符的随机密钥。更换前请查看[智能设置](./ai#ai-secret)中的注意事项。 |
-| `MAINTENANCE_CRON` | Workers<br>Node.js<br>Docker | [定时维护](./upload#expiry-cleanup)计划，使用五段式 Cron 同时清理到期文件和维护 KV 文件索引。Workers 在 [GitHub Actions 的仓库机密](/deployment/worker#github-secrets) 中设置，未设置时不创建触发器。Node.js 和 Docker 在运行环境中设置，未设置时默认每 10 分钟执行一次。推荐 `*/30 * * * *`，设为 `off` 可关闭。 |
+| `MAINTENANCE_CRON` | Workers<br>Node.js<br>Docker | 按 UTC 时间[定时清理到期文件](./upload#expiry-cleanup)。使用 KV 的 Workers 还会合并索引。填写五段式 Cron，例如 `*/30 * * * *` 表示每 30 分钟执行一次，星期日到星期六对应 `1` 到 `7`。填 `off` 可关闭。 |
 | `PORT` | Node.js<br>Docker | 服务监听端口，默认 `8080`。在 Docker 中修改时，请同步调整容器端口映射。 |
 | `sampleRate` | Pages<br>Workers<br>Node.js<br>Docker | 远端遥测采样率，取值范围为 `0` 到 `1`。未设置或填写无效值时使用 `1`。 |
+
+未设置 `MAINTENANCE_CRON` 时，Workers 沿用 `EXPIRY_CLEANUP_CRON`，两者都未设置时保留现有触发器。Node.js 和 Docker 沿用 `EXPIRY_CLEANUP_INTERVAL_MINUTES`（`0` 表示关闭），默认每 10 分钟执行一次。
 
 ## 旧版配置对照
 

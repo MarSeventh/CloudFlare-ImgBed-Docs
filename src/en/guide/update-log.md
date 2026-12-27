@@ -4,7 +4,7 @@
 
 Add Features:
 
-- Hugging Face Dataset details now distinguish the current branch file total from actual storage usage and explain why they can differ
+- Hugging Face Dataset details now show “Storage used” and “File total” separately
 - Upload Settings now includes setup steps, credential instructions and provider information for Telegram, R2, S3, Discord, Hugging Face and WebDAV
 - CloudFlare ImgBed has been updated to `2.8.0`. In fullscreen preview, use the arrow keys and mouse wheel to switch images and zoom, or swipe and pinch on mobile. You can rotate images and click or tap outside the image to close the preview
 - Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
@@ -12,7 +12,7 @@ Add Features:
 - In File Management, choose the title or image description as alt text when copying Markdown and HTML links. The title is the default
 - Set a default model in AI Settings or choose a separate model for each feature
 - Hugging Face channels support Storage Buckets and Dataset repositories, using S3 credentials and LFS for their respective file workflows
-- Hugging Face Channel Details can sync resource visibility and active storage usage
+- Refresh visibility and storage usage in Hugging Face channel details
 - [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
 
 Optimization:
@@ -49,10 +49,10 @@ Upgrade note: After updating an existing D1 deployment, run the [database migrat
 
 Add Features:
 
-- Hugging Face Dataset details now distinguish the current branch file total from actual storage usage and explain why they can differ
+- Hugging Face Dataset details now show “Storage used” and “File total” separately
 - Upload Settings now includes setup steps, credential instructions and provider information for each storage channel
 - Hugging Face channels support Storage Buckets and Dataset repositories. Storage Buckets use S3 credentials, while Datasets support direct LFS uploads for large files
-- Channel Details can refresh Hugging Face visibility and active storage usage
+- Refresh visibility and storage usage in Hugging Face channel details
 
 Optimization:
 

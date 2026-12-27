@@ -4,7 +4,7 @@
 
 Add Features:
 
-- Hugging Face Dataset 详情将当前分支文件大小与实际存储用量分开显示，并说明两者的统计差异
+- Hugging Face Dataset 渠道详情分别显示「存储用量」和「文件总大小」
 - 上传设置补充 Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 的创建步骤、凭据获取方式及服务商说明
 - 图床已更新到 `2.8.0`。全屏预览支持旋转图片、点击空白处关闭。桌面端可用方向键切换图片、滚轮缩放，移动端可左右滑动切换、双指缩放
 - 系统设置支持搜索并跳转到对应设置项。在系统设置和文件管理中，按 `Ctrl + K` 或 `⌘ + K` 可快速聚焦搜索框
@@ -12,7 +12,7 @@ Add Features:
 - 文件管理新增「描述内容偏好」，复制 Markdown 和 HTML 链接时可选择标题或图片描述，默认使用标题
 - 智能设置新增默认模型，各项功能可跟随默认模型或单独选择模型
 - Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型，分别使用 S3 密钥和 LFS 处理文件
-- Hugging Face 渠道详情可同步资源可见性和有效文件占用
+- Hugging Face 渠道详情支持刷新可见性和存储用量
 - [智能设置](../config/ai)新增 OpenAI Responses 和 Anthropic Messages 协议，支持从供应商拉取模型列表，搜索并批量添加模型
 
 Optimization:
@@ -49,10 +49,10 @@ Fix Bugs:
 
 Add Features:
 
-- Hugging Face Dataset 详情将当前分支文件大小与实际存储用量分开显示，并说明两者的统计差异
+- Hugging Face Dataset 渠道详情分别显示「存储用量」和「文件总大小」
 - 上传设置补充各存储渠道的创建步骤、凭据获取方式及服务商说明
 - Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型。Storage Bucket 使用 S3 密钥读写，Dataset 支持大文件 LFS 直传
-- 渠道详情可刷新 Hugging Face 的可见性和有效文件占用
+- Hugging Face 渠道详情支持刷新可见性和存储用量
 
 Optimization:
 

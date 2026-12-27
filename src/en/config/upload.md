@@ -69,7 +69,7 @@ When editing an R2 channel, you can enable Quota Limit and set a quota and disab
 :::
 
 ::: warning Free tier
-Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (writes, lists and deletes) and 10 million Class B operations (reads) each month at no charge. Egress is free.
+Cloudflare R2 includes 10 GB of Standard storage, 1 million Class A operations (writes and listings) and 10 million Class B operations (reads) each month at no charge. Deletions and egress are free.
 :::
 
 ### 🔗 Configure S3 Channel {#s3}
@@ -204,8 +204,8 @@ Files become eligible for cleanup 5 minutes after expiry. Click "Clean up now" t
 
 | Deployment | Automatic cleanup setup |
 | --- | --- |
-| Workers | Set the `MAINTENANCE_CRON` repository secret, for example `*/30 * * * *` to run maintenance every 30 minutes, then redeploy |
-| Node / Docker | Set the five-field `MAINTENANCE_CRON` expression, such as `*/30 * * * *`; it runs every 10 minutes by default when unset, and `off` disables it |
+| Workers | Set the [`MAINTENANCE_CRON`](./environment) repository secret and redeploy. Workers using KV also merge the file index |
+| Node.js / Docker | Cleanup runs every 10 minutes by default. Set [`MAINTENANCE_CRON`](./environment) to change the schedule or use `off` to disable it |
 | Pages | Opening file management triggers cleanup while file expiry is enabled; there is no scheduled task, and "Clean up now" is also available |
 
 ::: tip Usage notes

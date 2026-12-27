@@ -69,7 +69,7 @@ R2 渠道由部署绑定自动提供，不能在管理后台手动新增。
 :::
 
 ::: warning 免费额度
-Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作（写入、列出和删除）和 1000 万次 Class B 操作（读取），出站流量免费。
+Cloudflare R2 每月免费提供 10 GB 标准存储、100 万次 Class A 操作（写入、列出）和 1000 万次 Class B 操作（读取）。删除文件和出站流量免费。
 :::
 
 ### 🔗 配置 S3 渠道 {#s3}
@@ -204,8 +204,8 @@ WebDAV 适合已有 Nextcloud、Alist、坚果云等 WebDAV 服务的用户。
 
 | 部署方式 | 自动清理设置 |
 | --- | --- |
-| Workers | 在仓库 Secrets 中设置 `MAINTENANCE_CRON`，例如 `*/30 * * * *` 表示每 30 分钟执行一次维护任务，保存后重新部署 |
-| Node / Docker | 使用环境变量 `MAINTENANCE_CRON` 设置五段式 Cron 计划，例如 `*/30 * * * *`；未设置时默认每 10 分钟执行一次，设为 `off` 可关闭 |
+| Workers | 在仓库 Secrets 中设置 [`MAINTENANCE_CRON`](./environment)，保存后重新部署。使用 KV 时还会合并文件索引 |
+| Node.js / Docker | 默认每 10 分钟清理一次。通过环境变量 [`MAINTENANCE_CRON`](./environment) 调整计划，设为 `off` 可关闭 |
 | Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
 
 ::: tip 使用提醒

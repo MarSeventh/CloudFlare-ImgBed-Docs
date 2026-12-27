@@ -259,7 +259,7 @@ FormData:
 ```
 
 ::: tip Failure Retry
-During merge, the server automatically checks chunk statuses and retries failed/timed-out chunks (up to 5 times). If chunks remain incomplete, the merge returns an error.
+With KV, the server retries failed or timed-out chunks up to five times before merging if their data is still available. D1 and SQLite store only chunk status, so the client must resend a failed chunk. All chunks must succeed before the merge.
 :::
 
 ### Cleanup Request
