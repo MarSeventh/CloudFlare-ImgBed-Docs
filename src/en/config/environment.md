@@ -1,6 +1,6 @@
 # Environment Variables
 
-Most settings are available under **System Settings** in the admin panel. Set the AI encryption secret, scheduled maintenance and server options through environment variables.
+You can configure most features under **System Settings** in the admin panel. Only a few settings, such as the AI encryption secret and the maintenance schedule, require environment variables.
 
 ## Where to set variables
 

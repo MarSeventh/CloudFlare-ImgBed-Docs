@@ -1,6 +1,6 @@
 # EdgeOne Makers Deployment
 
-EdgeOne Makers is a serverless platform from Tencent Cloud. Deploy ImgBed through GitHub Actions and use Turso or Cloudflare D1 for file records and site settings. Original files stay in your [storage channels](/en/config/upload).
+EdgeOne Makers is Tencent Cloud’s serverless deployment platform for users who want to run ImgBed on its edge network.
 
 ## 📂 Step 1: Fork the Project
 
@@ -19,7 +19,7 @@ EdgeOne Makers is a serverless platform from Tencent Cloud. Deploy ImgBed throug
 
 Choose either Turso or Cloudflare D1. The first deployment creates the tables automatically.
 
-#### Turso Database
+#### Turso Database (Recommended) {#turso-database}
 
 1. Sign in to the [Turso dashboard](https://app.turso.tech/) and click **Create Database**
 2. Enter a name, select a region and create the database
@@ -37,8 +37,6 @@ EdgeOne Makers reads and writes D1 data through the REST API, which is subject t
 ## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
 <!-- @include: ./_shared.md#github-secrets -->
-
-Add the project name, deployment token and credentials for one database. You can leave the environment variables in the EdgeOne Makers console empty.
 
 | Secret Name | Description | Required |
 |---|---|---|

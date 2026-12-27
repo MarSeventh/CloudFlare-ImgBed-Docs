@@ -1,6 +1,6 @@
 # EdgeOne Makers 部署
 
-EdgeOne Makers 是腾讯云提供的 Serverless 部署平台。您可以通过 GitHub Actions 部署图床，使用 Turso 或 Cloudflare D1 保存文件记录和站点设置，原文件保存在您配置的[存储渠道](/config/upload)中。
+EdgeOne Makers 是腾讯云提供的 Serverless 部署平台，适合希望使用腾讯云边缘网络的用户。
 
 ## 📂 第一步：Fork 项目
 
@@ -19,7 +19,7 @@ EdgeOne Makers 是腾讯云提供的 Serverless 部署平台。您可以通过 G
 
 Turso 和 Cloudflare D1 二选一。首次部署时会自动建表。
 
-#### Turso 数据库
+#### Turso 数据库（推荐） {#turso-数据库}
 
 1. 登录 [Turso 控制台](https://app.turso.tech/)，点击 **Create Database**
 2. 填写数据库名称，选择区域并创建
@@ -37,8 +37,6 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 ## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
 <!-- @include: ./_shared.md#github-secrets -->
-
-请添加项目名、部署令牌和一组数据库凭据。无需在 EdgeOne Makers 控制台设置环境变量。
 
 | Secret 名称 | 说明 | 是否必填 |
 |---|---|---|
