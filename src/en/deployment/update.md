@@ -4,9 +4,7 @@ Before updating, review the [announcements](https://github.com/MarSeventh/CloudF
 
 ## Updating via GitHub {#github}
 
-Sync your fork to update Cloudflare Pages, Cloudflare Workers or EdgeOne Makers.
-
-<!-- @include: ./_shared.md#actions-update -->
+If you deploy ImgBed on Cloudflare Pages, Cloudflare Workers or EdgeOne Makers, you can update it automatically or manually. Both methods sync new commits from the upstream repository to your fork’s `main` branch and trigger a new deployment.
 
 ### Automatic Updates {#auto-update}
 
@@ -20,18 +18,6 @@ Sync your fork to update Cloudflare Pages, Cloudflare Workers or EdgeOne Makers.
 Select the `main` branch in your fork and click **Sync fork → Update branch**.
 
 ![Sync Updates](/images/deployment/sync-fork.png)
-
-### Cloudflare Pages Deployment
-
-Pages automatically redeploys projects connected to your GitHub repository. Check the deployment history in the Cloudflare dashboard.
-
-### Cloudflare Workers Deployment
-
-Once you’ve set up [Workers deployment credentials](./worker#github-secrets), check the latest run under **Actions → Deploy to Cloudflare Workers**.
-
-### EdgeOne Makers Deployment
-
-Once you’ve set up [Makers deployment credentials](./edgeone#github-secrets), check the latest run under **Actions → Deploy to EdgeOne Makers**.
 
 ## Docker Deployment
 

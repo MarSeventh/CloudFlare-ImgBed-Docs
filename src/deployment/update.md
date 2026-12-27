@@ -4,9 +4,7 @@
 
 ## 通过 GitHub 更新 {#github}
 
-Cloudflare Pages、Cloudflare Workers 和 EdgeOne Makers 都可以通过同步 Fork 更新。
-
-<!-- @include: ./_shared.md#actions-update -->
+使用 Cloudflare Pages、Cloudflare Workers 或 EdgeOne Makers 部署图床时，可以选择自动更新或手动更新。两种方式都会将上游仓库的新提交同步到 Fork 的 `main` 分支，并触发重新部署。
 
 ### 自动更新 {#auto-update}
 
@@ -20,18 +18,6 @@ Cloudflare Pages、Cloudflare Workers 和 EdgeOne Makers 都可以通过同步 F
 在 Fork 仓库中切换到 `main` 分支，点击 **Sync fork → Update branch**。
 
 ![同步更新](/images/deployment/sync-fork.png)
-
-### Cloudflare Pages 部署
-
-已关联 GitHub 仓库的 Pages 项目会自动重新部署。可在 Cloudflare 控制台的项目部署记录中查看进度。
-
-### Cloudflare Workers 部署
-
-配置 [Workers 部署凭据](./worker#github-secrets)后，可在 **Actions → Deploy to Cloudflare Workers** 查看部署结果。
-
-### EdgeOne Makers 部署
-
-配置 [Makers 部署凭据](./edgeone#github-secrets)后，可在 **Actions → Deploy to EdgeOne Makers** 查看部署结果。
 
 ## Docker 部署
 

@@ -8,10 +8,6 @@
 在 Fork 仓库中进入 **Settings → Secrets and variables → Actions → Secrets**，点击 **New repository secret**，按下表逐项添加所需的 Secret。
 <!-- #endregion github-secrets -->
 
-<!-- #region actions-update -->
-首次部署后，向 Fork 的 `main` 分支推送代码会自动触发部署。若要每天同步上游更新，请[启用 Upstream Sync](./update#auto-update)。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
-<!-- #endregion actions-update -->
-
 <!-- #region cloud-upload -->
 部署完成后，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
 <!-- #endregion cloud-upload -->
