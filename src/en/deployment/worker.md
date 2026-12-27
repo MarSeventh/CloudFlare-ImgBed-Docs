@@ -21,30 +21,29 @@ Both methods provide identical functionality. Choose whichever suits you best.
 2. Click your avatar → "My Profile" → "API Tokens"
 3. Click "Create Token"
 4. Select the "Edit Cloudflare Workers" template
-5. Confirm permissions and create, **save the generated Token**
+5. If you use D1, make sure the token has **D1 Edit** permission for the target account. Create the token and **save it**
 6. Return to the Dashboard home page, find and **save the Account ID** in the right sidebar
 
-### 2.2 Create Database
+### 2.2 Choose a Database (Optional)
 
-The database stores file metadata. Choose between KV or D1 (pick one).
+The workflow sets up D1 automatically by default. You only need to set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in [GitHub Secrets](#github-secrets).
 
 | Feature | KV Database | D1 Database |
 |---------|-------------|-------------|
 | Read/Write Performance | High | Lower |
 | Free Quota | Less | More |
 
+#### D1 Database
+
+GitHub Actions looks for a database named `<worker-name>-db` (by default, `cloudflare-imgbed-db`) and creates it if needed. The first deployment creates the tables. Subsequent deployments add missing columns, indexes and triggers.
+
+To select a database or keep the same one when renaming your Worker, copy its ID from **Storage & Databases → D1 SQL Database** in the Cloudflare dashboard and set `D1_DATABASE_ID`.
+
 #### KV Database
 
 1. In Dashboard, select "Storage & Databases" → "Workers KV"
 2. Click "Create instance", name it `img_url`
 3. After creation, **save the Namespace ID**
-
-#### D1 Database
-
-1. In Dashboard, select "Storage & Databases" → "D1 SQL Database"
-2. Click "Create database", name it `img_d1`
-3. After creation, **save the Database ID**
-4. In the "Console" tab, execute the initialization SQL (see [init.sql](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/init.sql))
 
 ### 2.3 Create R2 Bucket (Optional)
 
@@ -61,8 +60,8 @@ If you need to use the R2 storage channel:
 |---|---|---|
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API Token | ✅ Required |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID | ✅ Required |
-| `D1_DATABASE_ID` | D1 Database ID | Pick one |
-| `KV_NAMESPACE_ID` | KV Namespace ID | Pick one |
+| `D1_DATABASE_ID` | ID of a specific D1 database to use | Optional |
+| `KV_NAMESPACE_ID` | KV namespace ID. When set, the workflow uses KV and skips D1 initialization | Optional |
 | `R2_BUCKET_NAME` | R2 Bucket name | Optional |
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
 | `WORKER_VARS` | [Worker environment variables](#worker-vars), such as the AI encryption key | Optional |

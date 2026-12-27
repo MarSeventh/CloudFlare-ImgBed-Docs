@@ -21,30 +21,29 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 2. 点击右上角头像 → "我的个人资料" → "API 令牌"
 3. 点击 "创建令牌"
 4. 选择 "编辑 Cloudflare Workers" 模板
-5. 确认权限并创建，**记录生成的 Token**
+5. 使用 D1 时，请为令牌添加目标账户的 **D1 编辑** 权限。创建令牌并**保存生成的 Token**
 6. 返回 Dashboard 首页，在右侧栏找到并**记录 Account ID**
 
-### 2.2 创建数据库
+### 2.2 选择数据库（可选）
 
-数据库用于存储文件元数据，可选 KV 或 D1（二选一）。
+默认使用 D1，无需手动创建数据库。使用默认配置时，在 [GitHub Secrets](#github-secrets) 中填写 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID` 即可。
 
 | 特点 | KV 数据库 | D1 数据库 |
 |------|-----------|-----------|
 | 读写性能 | 高 | 较低 |
 | 免费额度 | 少 | 多 |
 
+#### D1 数据库
+
+部署时，GitHub Actions 会查找名为 `<Worker 名称>-db` 的数据库（默认为 `cloudflare-imgbed-db`），不存在时自动创建。首次部署会自动建表，后续部署会补齐缺失的字段、索引和触发器。
+
+如需指定数据库，或更改 Worker 名称后继续使用原库，请在 Cloudflare Dashboard 的 **存储和数据库 → D1 SQL 数据库** 中复制数据库 ID，填入 `D1_DATABASE_ID`。
+
 #### KV 数据库
 
 1. 在 Dashboard 中选择 "存储和数据库" → "Workers KV"
 2. 点击 "创建实例"，名称填 `img_url`
 3. 创建完成后，**记录命名空间 ID**
-
-#### D1 数据库
-
-1. 在 Dashboard 中选择 "存储和数据库" → "D1 SQL 数据库"
-2. 点击 "创建数据库"，名称填 `img_d1`
-3. 创建完成后，**记录数据库 ID**
-4. 在 "控制台" 选项卡中执行初始化 SQL（见 [init.sql](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/init.sql)）
 
 ### 2.3 创建 R2 存储桶（可选）
 
@@ -61,8 +60,8 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 |---|---|---|
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API Token | ✅ 必填 |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID | ✅ 必填 |
-| `D1_DATABASE_ID` | D1 数据库 ID | 二选一 |
-| `KV_NAMESPACE_ID` | KV 命名空间 ID | 二选一 |
+| `D1_DATABASE_ID` | 指定要使用的 D1 数据库 ID | 可选 |
+| `KV_NAMESPACE_ID` | KV 命名空间 ID，填写后使用 KV，跳过 D1 初始化 | 可选 |
 | `R2_BUCKET_NAME` | R2 存储桶名称 | 可选 |
 | `WORKER_NAME` | Worker 名称（默认 `cloudflare-imgbed`） | 可选 |
 | `WORKER_VARS` | [Worker 环境变量](#worker-vars)，如 AI 加密密钥 | 可选 |
