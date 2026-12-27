@@ -52,11 +52,9 @@ In your fork, go to **Settings → Secrets and variables → Actions → Secrets
 | `CF_ACCOUNT_ID` | Cloudflare account ID | D1 |
 | `CF_D1_DATABASE_ID` | D1 database ID | D1 |
 | `CF_API_TOKEN` | Cloudflare API token with D1 Edit permission | D1 |
-| `DB_PROVIDER` | Set to `turso` or `d1` if both databases are configured | Optional |
-| `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) runs daily at 02:00 UTC by default. Set to `off` to disable it or enter a five-field Cron expression in UTC. The free plan requires at least 24 hours between runs. | Optional |
+| `DB_PROVIDER` | Set to `turso` or `d1`. The workflow detects a single database automatically | If both are configured |
+| `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) runs daily at 02:00 UTC by default. Enter a five-field Cron expression in UTC with at least 24 hours between runs, or `off` to disable cleanup | Optional |
 | `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the AI encryption key | Optional |
-
-Set `MAINTENANCE_CRON` as a separate GitHub Secret. For example, `0 6 * * *` runs daily at 06:00 UTC. Run the deployment workflow again after changing it.
 
 ### EDGEONE_VARS Format {#edgeone-vars}
 
@@ -77,29 +75,10 @@ For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-
 3. Click **Run workflow** and select the deployment branch (default `main`)
 4. Click **Run workflow** to start deployment
 
-Before publishing, the workflow checks the database and adds missing tables, supported columns, indexes and triggers. If the check fails, deployment stops. Check your [GitHub Secrets](#github-secrets) and database permissions before retrying. Run the workflow again after updating the code or changing secrets.
+If the database check fails, verify your [GitHub Secrets](#github-secrets) and database permissions. Run the workflow again after updating the code or changing any secrets.
 
-After deployment, open the URL in the Makers console or use your custom domain.
-
-### Deploy from the Local CLI (Optional)
-
-For local deployment, create the project and database in Step 2. Set the database variables from [Step 3](#github-secrets) in your terminal. You can also set `MAINTENANCE_CRON` and `EDGEONE_VARS` there. Browser login replaces the deployment token. Install Node.js 22 and run the following commands from the backend repository root. Replace `my-imgbed` with the project name. Use `china` instead of `global` for mainland China accounts.
-
-```sh
-npm ci --workspace=@cloudflare-imgbed/common --workspace=@cloudflare-imgbed/edgeone --omit=dev
-npx --yes edgeone@1.7.15 login --site global
-npm run deploy:edgeone -- my-imgbed
-```
-
-The local command and GitHub Actions use the same database checks and deployment steps.
+After deployment, open your site using the URL shown in the EdgeOne Makers console or your custom domain.
 
 ## 🚀 Next Steps
 
-1. Open `/dashboard` and go to **System Settings → Security Settings → [Authentication Management](/en/config/security#auth)**. Set your dashboard username and password under **Admin Authentication**.
-2. To restrict uploads, set an upload password under **User Authentication**.
-3. Add a storage channel under [Upload Settings](/en/config/upload) and upload a file to verify the configuration.
-
-- **Uploads**. Cloud Functions limit requests and responses to [6 MB](https://pages.edgeone.ai/document/cloud-functions). The web uploader uses 5 MiB chunks on supported channels and limits WebDAV storage uploads to 5 MiB per file.
-- **Downloads**. Edge Functions serve `/file/`. If HEAD returns a zero `Content-Length`, read `X-File-Size` or check `Content-Range` on a Range request.
-- **Cloudflare features**. Connect R2 through the [S3 channel](/en/config/upload#s3). Makers does not support native R2 bindings or Cloudflare image resizing.
-- **File expiry**. Expired files become inaccessible immediately, even when scheduled cleanup is off. You can still run cleanup from the dashboard.
+After deployment, go to [Upload Settings](/en/config/upload) to add a storage channel, then upload a file to check that it works.
