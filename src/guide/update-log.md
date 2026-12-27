@@ -19,6 +19,7 @@ Optimization:
 
 - 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
 - Workers、Node.js 和 Docker 默认每 30 分钟执行一次定时维护，已配置的旧版清理变量仍然生效
+- Workers 定时触发器配置失败时，GitHub Actions 会显示警告，不影响图床部署和密钥上传
 - 上传设置按渠道标题显示图标，并用统一表格整理字段、获取方式和权限说明，删除重复截图
 - 部署指南只保留平台相关准备，Telegram、R2、S3、Discord、Hugging Face 和 WebDAV 的配置要求统一放在上传设置对应渠道下
 - KV 索引同步期间可先浏览文件，同步完成后列表自动刷新
@@ -57,6 +58,7 @@ Optimization:
 
 - 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
 - Workers、Node.js 和 Docker 默认每 30 分钟执行一次定时维护，已配置的旧版清理变量仍然生效
+- Workers 定时触发器配置失败时，GitHub Actions 会显示警告，不影响图床部署和密钥上传
 
 Fix Bugs:
 

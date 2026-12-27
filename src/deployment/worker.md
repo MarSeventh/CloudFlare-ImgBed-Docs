@@ -70,7 +70,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 | `WORKER_NAME` | Worker 名称（默认 `cloudflare-imgbed`） | 可选 |
 | `WORKER_VARS` | [Worker 环境变量](#worker-vars)，如 AI 加密密钥 | 可选 |
 | `WRANGLER_CONFIG` | [额外的 Wrangler 配置](#wrangler-config)，如日志设置 | 可选 |
-| `MAINTENANCE_CRON` | 默认每 30 分钟[清理到期文件](/config/upload#expiry-cleanup)，使用 KV 时还会合并索引。部署时会用此计划替换该 Worker 的定时触发器，填 `off` 可全部移除。未设置时优先沿用 `EXPIRY_CLEANUP_CRON` | 可选 |
+| `MAINTENANCE_CRON` | 默认每 30 分钟[清理到期文件](/config/upload#expiry-cleanup)，使用 KV 时还会合并索引。未设置时优先沿用 `EXPIRY_CLEANUP_CRON`。更新成功后会替换该 Worker 的定时触发器，填 `off` 可全部移除 | 可选 |
 
 ### WORKER_VARS 格式说明 {#worker-vars}
 
@@ -119,6 +119,8 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 6. 点击 **Run workflow** 开始部署
 
 部署完成后，可以通过自定义域名或已启用的 `https://<worker-name>.<account-subdomain>.workers.dev` 地址访问。
+
+若 **Configure maintenance schedule** 步骤出现警告，图床已部署成功，但定时计划可能未生效。请检查 Cron 表达式、API Token 权限和触发器额度后重新运行工作流。
 
 ## 🚀 下一步
 

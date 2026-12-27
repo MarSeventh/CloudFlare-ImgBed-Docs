@@ -70,7 +70,7 @@ In your forked repository, go to **Settings → Secrets and variables → Action
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
 | `WORKER_VARS` | [Worker environment variables](#worker-vars), such as the AI encryption key | Optional |
 | `WRANGLER_CONFIG` | [Additional Wrangler settings](#wrangler-config), such as logging | Optional |
-| `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) and KV index updates run every 30 minutes by default. Deployment replaces this Worker’s Cron Triggers with the schedule. Set to `off` to remove them all. If unset, the workflow honors `EXPIRY_CLEANUP_CRON` when available. | Optional |
+| `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) and KV index updates run every 30 minutes by default. If unset, the workflow honors `EXPIRY_CLEANUP_CRON` when available. A successful update replaces this Worker’s Cron Triggers. Set to `off` to remove them all. | Optional |
 
 ### WORKER_VARS Format {#worker-vars}
 
@@ -119,6 +119,8 @@ To disable access through `workers.dev`, first set up a custom domain or route, 
 6. Click **Run workflow** to start deployment
 
 After deployment, access your site through your custom domain or `https://<worker-name>.<account-subdomain>.workers.dev` if enabled.
+
+A warning in **Configure maintenance schedule** means the Worker was deployed, but the schedule may not have taken effect. Check the Cron expression, API token permissions and Cron Trigger quota, then rerun the workflow.
 
 ## 🚀 Next Steps
 
