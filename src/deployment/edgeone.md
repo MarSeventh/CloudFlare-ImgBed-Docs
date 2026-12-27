@@ -9,9 +9,7 @@ EdgeOne Makers 是腾讯云提供的 Serverless 部署平台。您可以通过 G
 
 ## 📂 第一步：Fork 项目
 
-1. 访问 [CloudFlare ImgBed 项目](https://github.com/MarSeventh/CloudFlare-ImgBed)
-2. 点击右上角的 **Fork** 按钮
-3. 选择您的 GitHub 账户，点击 **Create fork**
+<!-- @include: ./_shared.md#fork -->
 
 ## 🔑 第二步：准备 EdgeOne Makers 资源和数据库
 
@@ -41,7 +39,9 @@ Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库�
 
 ## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
-在 Fork 的仓库中进入 **Settings → Secrets and variables → Actions → Secrets**，点击 **New repository secret**，分别添加项目名、部署令牌和一组数据库凭据。无需在 EdgeOne Makers 控制台设置环境变量。
+<!-- @include: ./_shared.md#github-secrets -->
+
+请添加项目名、部署令牌和一组数据库凭据。无需在 EdgeOne Makers 控制台设置环境变量。
 
 | Secret 名称 | 说明 | 是否必填 |
 |---|---|---|
@@ -75,10 +75,12 @@ Turso 和 D1 二选一。首次部署时会自动建表，已有图床数据库�
 3. 点击 **Run workflow**，选择要部署的分支（默认 `main`）
 4. 点击 **Run workflow** 开始部署
 
-如果数据库检查失败，请核对 [GitHub Secrets](#github-secrets) 和数据库权限。更新代码或修改 Secret 后，请重新运行部署工作流。
+<!-- @include: ./_shared.md#actions-update -->
+
+如果数据库检查失败，请核对 [GitHub Secrets](#github-secrets) 和数据库权限。
 
 部署成功后，可通过 EdgeOne Makers 控制台提供的地址或自定义域名访问图床。
 
 ## 🚀 下一步
 
-部署完成后，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
+<!-- @include: ./_shared.md#cloud-upload -->

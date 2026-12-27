@@ -42,11 +42,11 @@ CloudFlare ImgBed 支持多种部署方式：
 
 ### Cloudflare Workers 部署
 
-基于 Cloudflare Workers 的部署方式，通过 GitHub Actions 一键部署，需要手动触发更新，参见 [Cloudflare Workers 部署指南](/deployment/worker)。
+通过 GitHub Actions 部署到 Cloudflare Workers，支持[自动更新](/deployment/update#auto-update)。[查看部署指南](/deployment/worker)
 
 ### EdgeOne Makers 部署
 
-EdgeOne Makers 可连接 Turso 或已有的 Cloudflare D1 数据库，支持通过 GitHub Actions 或命令行部署。 [查看部署指南](/deployment/edgeone)
+EdgeOne Makers 可连接 Turso 或已有的 Cloudflare D1 数据库，支持命令行部署。通过 GitHub Actions 部署时支持[自动更新](/deployment/update#auto-update)。[查看部署指南](/deployment/edgeone)
 
 ### Docker 部署
 

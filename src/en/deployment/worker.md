@@ -4,17 +4,14 @@ Cloudflare Workers deployment is an alternative serverless deployment method alo
 
 ::: tip Pages vs Workers
 - **Pages deployment**: Simpler, suitable for most users, can be completed through the Cloudflare Dashboard UI, supports automatic updates
-- **Workers deployment**: Deployed via GitHub Actions, suitable for users familiar with CI/CD workflows, supports auto-deploy on push to main branch, can also be triggered manually
+- **Workers deployment**: Supports automatic and manual deployments through GitHub Actions for users familiar with CI/CD workflows
 
 Both methods provide identical functionality. Choose whichever suits you best.
 :::
 
 ## 📂 Step 1: Fork the Project
 
-1. Visit [CloudFlare ImgBed Project](https://github.com/MarSeventh/CloudFlare-ImgBed)
-2. Click the "Fork" button in the top right corner
-3. Select your GitHub account
-4. Confirm the Fork is complete
+<!-- @include: ./_shared.md#fork -->
 
 ## 🔑 Step 2: Prepare Cloudflare Resources
 
@@ -58,7 +55,7 @@ If you need to use the R2 storage channel:
 
 ## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
-In your forked repository, go to **Settings → Secrets and variables → Actions → Secrets** and add the following:
+<!-- @include: ./_shared.md#github-secrets -->
 
 | Secret Name | Description | Required |
 |---|---|---|
@@ -118,10 +115,12 @@ To disable access through `workers.dev`, first set up a custom domain or route, 
 5. Optionally modify the Worker name (priority: manual input > `WORKER_NAME` Secret > `cloudflare-imgbed`)
 6. Click **Run workflow** to start deployment
 
+<!-- @include: ./_shared.md#actions-update -->
+
 After deployment, access your site through your custom domain or `https://<worker-name>.<account-subdomain>.workers.dev` if enabled.
 
 A warning in **Configure maintenance schedule** means the Worker was deployed, but the schedule may not have taken effect. Check the Cron expression, API token permissions and Cron Trigger quota, then rerun the workflow.
 
 ## 🚀 Next Steps
 
-After deployment, go to [Upload Settings](/en/config/upload) to add a storage channel, then upload a file to check that it works.
+<!-- @include: ./_shared.md#cloud-upload -->

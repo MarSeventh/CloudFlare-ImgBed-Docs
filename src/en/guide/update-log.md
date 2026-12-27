@@ -14,6 +14,7 @@ Optimization:
 
 - Configure [EdgeOne Makers](../deployment/edgeone) deployments in GitHub Secrets. Deployment creates tables and adds missing columns and indexes automatically
 - Set [`MAINTENANCE_CRON`](../config/environment) to change or disable scheduled cleanup on EdgeOne Makers
+- EdgeOne Makers now deploys automatically when your fork’s `main` branch changes. Enable [Upstream Sync](../deployment/update#auto-update) to check for updates daily. Workers and Makers skip deployment when there are no new commits
 - D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
@@ -26,6 +27,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed HTTP 500 errors when uploading files with PowerShell `Invoke-WebRequest -Form` on EdgeOne Makers, Node.js and Docker
 - Fixed incorrect page counts in public folders with subfolders and notifications shifting sideways during animations
 - Fixed small files being left out of channel storage usage
 - Fixed uploads to Hugging Face Datasets when files do not require LFS
@@ -45,6 +47,7 @@ Optimization:
 
 - Configure [EdgeOne Makers](../deployment/edgeone) deployments in GitHub Secrets. Deployment creates tables and adds missing columns and indexes automatically
 - Set [`MAINTENANCE_CRON`](../config/environment) to change or disable scheduled cleanup on EdgeOne Makers
+- EdgeOne Makers now deploys automatically when your fork’s `main` branch changes. Enable [Upstream Sync](../deployment/update#auto-update) to check for updates daily. Workers and Makers skip deployment when there are no new commits
 - D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
@@ -52,6 +55,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed HTTP 500 errors when uploading files with PowerShell `Invoke-WebRequest -Form` on EdgeOne Makers, Node.js and Docker
 - Fixed incorrect page counts in public folders with subfolders and notifications shifting sideways during animations
 - Fixed small files being left out of channel storage usage
 - Fixed uploads to Hugging Face Datasets when files do not require LFS

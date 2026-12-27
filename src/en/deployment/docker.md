@@ -78,4 +78,4 @@ Open browser and visit: `http://your-server-ip:7658`
 
 ## 🚀 Next Steps
 
-The built-in R2 channel stores files locally. To connect an external storage service, go to [Upload Settings](/en/config/upload).
+<!-- @include: ./_shared.md#local-upload -->

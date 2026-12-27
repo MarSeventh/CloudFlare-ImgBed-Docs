@@ -9,9 +9,7 @@ EdgeOne Makers is a serverless platform from Tencent Cloud. Deploy ImgBed throug
 
 ## 📂 Step 1: Fork the Project
 
-1. Visit [CloudFlare ImgBed](https://github.com/MarSeventh/CloudFlare-ImgBed)
-2. Click **Fork** in the upper right corner
-3. Select your GitHub account and click **Create fork**
+<!-- @include: ./_shared.md#fork -->
 
 ## 🔑 Step 2: Prepare EdgeOne Makers Resources and a Database
 
@@ -41,7 +39,9 @@ Choose Turso or D1. Deployment creates the tables automatically. Skip database c
 
 ## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
-In your fork, go to **Settings → Secrets and variables → Actions → Secrets**. Click **New repository secret** for each entry. Add the project name, deployment token and credentials for one database. You can leave the environment variables in the EdgeOne Makers console empty.
+<!-- @include: ./_shared.md#github-secrets -->
+
+Add the project name, deployment token and credentials for one database. You can leave the environment variables in the EdgeOne Makers console empty.
 
 | Secret Name | Description | Required |
 |---|---|---|
@@ -75,10 +75,12 @@ For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-
 3. Click **Run workflow** and select the deployment branch (default `main`)
 4. Click **Run workflow** to start deployment
 
-If the database check fails, verify your [GitHub Secrets](#github-secrets) and database permissions. Run the workflow again after updating the code or changing any secrets.
+<!-- @include: ./_shared.md#actions-update -->
+
+If the database check fails, verify your [GitHub Secrets](#github-secrets) and database permissions.
 
 After deployment, open your site using the URL shown in the EdgeOne Makers console or your custom domain.
 
 ## 🚀 Next Steps
 
-After deployment, go to [Upload Settings](/en/config/upload) to add a storage channel, then upload a file to check that it works.
+<!-- @include: ./_shared.md#cloud-upload -->

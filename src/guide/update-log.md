@@ -14,6 +14,7 @@ Optimization:
 
 - [EdgeOne Makers](../deployment/edgeone) 部署所需的变量可在 GitHub Secrets 中统一配置，部署时自动建表并补齐缺少的字段和索引
 - EdgeOne Makers 支持通过 [`MAINTENANCE_CRON`](../config/environment) 调整或关闭定时清理
+- EdgeOne Makers 支持在 Fork 的 `main` 分支更新后自动部署。启用 [Upstream Sync](../deployment/update#auto-update) 后，每天自动检查上游更新。没有新提交时，Workers 和 Makers 都会跳过部署
 - D1 和 SQLite 按页读取公开目录，随机图片也直接从数据库抽取，减少大目录的加载开销
 - 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
 - Workers、Node.js 和 Docker 默认每 30 分钟执行一次定时维护，已配置的旧版清理变量仍然生效
@@ -26,6 +27,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复使用 PowerShell `Invoke-WebRequest -Form` 向 EdgeOne Makers、Node.js 和 Docker 部署的图床上传文件时返回 HTTP 500 的问题
 - 修复公开目录包含子目录时页数不准确，以及消息提示在动画过程中偏离页面中央的问题
 - 修复部分小文件未计入渠道存储用量的问题
 - 修复 Hugging Face Dataset 上传无需 LFS 的文件时可能失败的问题
@@ -45,6 +47,7 @@ Optimization:
 
 - [EdgeOne Makers](../deployment/edgeone) 部署所需的变量可在 GitHub Secrets 中统一配置，部署时自动建表并补齐缺少的字段和索引
 - EdgeOne Makers 支持通过 [`MAINTENANCE_CRON`](../config/environment) 调整或关闭定时清理
+- EdgeOne Makers 支持在 Fork 的 `main` 分支更新后自动部署。启用 [Upstream Sync](../deployment/update#auto-update) 后，每天自动检查上游更新。没有新提交时，Workers 和 Makers 都会跳过部署
 - D1 和 SQLite 按页读取公开目录，随机图片也直接从数据库抽取，减少大目录的加载开销
 - 优化大文件分块合并，减少数据库读写，降低分块较多时合并失败的概率
 - Workers、Node.js 和 Docker 默认每 30 分钟执行一次定时维护，已配置的旧版清理变量仍然生效
@@ -52,6 +55,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复使用 PowerShell `Invoke-WebRequest -Form` 向 EdgeOne Makers、Node.js 和 Docker 部署的图床上传文件时返回 HTTP 500 的问题
 - 修复公开目录包含子目录时页数不准确，以及消息提示在动画过程中偏离页面中央的问题
 - 修复部分小文件未计入渠道存储用量的问题
 - 修复 Hugging Face Dataset 上传无需 LFS 的文件时可能失败的问题

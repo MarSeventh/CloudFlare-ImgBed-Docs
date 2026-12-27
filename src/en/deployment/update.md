@@ -1,49 +1,41 @@
 # Version Updates
 
-Use the corresponding update method based on your deployment type. Please note: Before updating, make sure to check the [Announcements](https://github.com/MarSeventh/CloudFlare-ImgBed/discussions/categories/announcements) and the [Breaking Updates Log](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/.github/breaking-updates.json). Ensure you have **resolved all compatibility issues** before proceeding.
+Before updating, review the [announcements](https://github.com/MarSeventh/CloudFlare-ImgBed/discussions/categories/announcements) and the [breaking updates log](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/.github/breaking-updates/breaking-updates.json). Complete any required preparations first.
 
-## Cloudflare Pages Deployment
+## Updating via GitHub {#github}
 
-### Automatic Updates
+Sync your fork to update Cloudflare Pages, Cloudflare Workers or EdgeOne Makers.
 
-The repository includes a built-in `Upstream Sync` Action (which automatically syncs upstream updates daily). Once you enable both the **Upstream Sync** Action and the repository's **issues** feature, updates from the upstream repository will be automatically synchronized and trigger a new deployment. If manual intervention is required, a new issue will be created to provide instructions.
+<!-- @include: ./_shared.md#actions-update -->
 
-::: tip Enabling Upstream Sync and Issues
-To enable the Action: Navigate to the **Actions** page of your forked repository, locate **Upstream Sync**, and click **Enable workflow**.
-To enable the issues feature: Navigate to the **Settings** page of your forked repository, click **General**, and check **Issues** under the **Features** section.
-:::
+### Automatic Updates {#auto-update}
+
+1. In your fork, go to **Settings → General → Features** and enable **Issues** to receive compatibility notices.
+2. Open **Actions**, select **Upstream Sync** and click **Enable workflow**.
+
+**Upstream Sync** checks the upstream repository daily and syncs new commits to `main`. If an update requires confirmation, the workflow pauses and opens an issue. Follow the instructions in the issue, then run **Upstream Sync** manually with the confirmation box checked.
 
 ### Manual Updates
 
-1. Go to your forked repository
-2. Click "Sync fork"
-3. Select "Update branch"
-4. Cloudflare Pages will automatically redeploy
+Select the `main` branch in your fork and click **Sync fork → Update branch**.
 
 ![Sync Updates](/images/deployment/sync-fork.png)
 
-## Cloudflare Workers Deployment
+### Cloudflare Pages Deployment
 
-### Automatic Updates
+Pages automatically redeploys projects connected to your GitHub repository. Check the deployment history in the Cloudflare dashboard.
 
-The repository includes a built-in `Upstream Sync` Action (which automatically syncs upstream updates daily). Once you enable both the **Upstream Sync** Action and the repository's **issues** feature, updates from the upstream repository will be automatically synchronized and trigger a new deployment. If manual intervention is required, a new issue will be created to provide instructions.
+### Cloudflare Workers Deployment
 
-::: tip Enabling Upstream Sync and Issues
-To enable the Action: Navigate to the **Actions** page of your forked repository, locate **Upstream Sync**, and click **Enable workflow**.
-To enable the issues feature: Navigate to the **Settings** page of your forked repository, click **General**, and check **Issues** under the **Features** section.
-:::
+Once you’ve set up [Workers deployment credentials](./worker#github-secrets), check the latest run under **Actions → Deploy to Cloudflare Workers**.
 
-### Manual Updates
+### EdgeOne Makers Deployment
 
-1. Go to your forked repository
-2. Click "Sync fork" to sync upstream updates
-3. This will automatically trigger deployment; you can also manually run **Deploy to Cloudflare Workers** from the **Actions** page
+Once you’ve set up [Makers deployment credentials](./edgeone#github-secrets), check the latest run under **Actions → Deploy to EdgeOne Makers**.
 
-## EdgeOne Makers Deployment
+Deployment checks and updates the database schema automatically. Back up your database before upgrading. Switching databases does not transfer existing data.
 
-After syncing your fork, run **Deploy to EdgeOne Makers** on the updated branch. For local deployments, repeat the [CLI steps](./edgeone) using the same project name.
-
-Back up your database before upgrading. Deployment creates tables and updates the schema automatically. Switching databases does not transfer your data.
+For CLI deployments, pull the latest code and redeploy using the same project name.
 
 ## Docker Deployment
 

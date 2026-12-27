@@ -78,4 +78,4 @@ docker run -d \
 
 ## 🚀 下一步
 
-内置 R2 渠道默认将文件保存在本地。如需接入其他存储服务，请前往[上传设置](/config/upload)添加渠道。
+<!-- @include: ./_shared.md#local-upload -->

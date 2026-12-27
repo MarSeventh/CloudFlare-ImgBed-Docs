@@ -4,17 +4,14 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ::: tip Pages vs Workers
 - **Pages 部署**：更简单，适合大多数用户，通过 Cloudflare Dashboard 可视化操作即可完成，支持自动更新
-- **Workers 部署**：通过 GitHub Actions 部署，适合熟悉 CI/CD 流程的用户，支持 push 到 main 分支时自动部署，也可手动触发
+- **Workers 部署**：通过 GitHub Actions 部署，适合熟悉 CI/CD 流程的用户，支持自动部署和手动部署
 
 两种方式功能完全一致，选择适合自己的即可。
 :::
 
 ## 📂 第一步：Fork 项目
 
-1. 访问 [CloudFlare ImgBed 项目](https://github.com/MarSeventh/CloudFlare-ImgBed)
-2. 点击右上角的 "Fork" 按钮
-3. 选择您的 GitHub 账户
-4. 确认 Fork 完成
+<!-- @include: ./_shared.md#fork -->
 
 ## 🔑 第二步：准备 Cloudflare 资源
 
@@ -58,7 +55,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
-在 Fork 的仓库中，进入 **Settings → Secrets and variables → Actions → Secrets**，添加以下 Secrets：
+<!-- @include: ./_shared.md#github-secrets -->
 
 | Secret 名称 | 说明 | 是否必填 |
 |---|---|---|
@@ -118,10 +115,12 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 5. 可选修改 Worker 名称（优先级：手动输入 > Secrets 中的 `WORKER_NAME` > `cloudflare-imgbed`）
 6. 点击 **Run workflow** 开始部署
 
+<!-- @include: ./_shared.md#actions-update -->
+
 部署完成后，可以通过自定义域名或已启用的 `https://<worker-name>.<account-subdomain>.workers.dev` 地址访问。
 
 若 **Configure maintenance schedule** 步骤出现警告，图床已部署成功，但定时计划可能未生效。请检查 Cron 表达式、API Token 权限和触发器额度后重新运行工作流。
 
 ## 🚀 下一步
 
-部署完成后，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
+<!-- @include: ./_shared.md#cloud-upload -->

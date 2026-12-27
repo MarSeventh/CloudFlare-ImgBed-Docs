@@ -80,4 +80,4 @@ Data is automatically saved in the `./data` folder under the project directory. 
 
 ## 🚀 Next Steps
 
-The built-in R2 channel stores files locally. To connect an external storage service, go to [Upload Settings](/en/config/upload).
+<!-- @include: ./_shared.md#local-upload -->

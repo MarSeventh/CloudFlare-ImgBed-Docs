@@ -4,10 +4,7 @@ Cloudflare Pages is the recommended deployment method, offering free hosting, gl
 
 ## 📂 Step 1: Fork the Project
 
-1. Visit [CloudFlare ImgBed Project](https://github.com/MarSeventh/CloudFlare-ImgBed)
-2. Click the "Fork" button in the top right corner
-3. Select your GitHub account
-4. Confirm the Fork is complete
+<!-- @include: ./_shared.md#fork -->
 
 ## 🏗️ Step 2: Create Pages Project
 
@@ -125,4 +122,4 @@ After binding the database, you need to redeploy for it to take effect:
 
 ## 🚀 Next Steps
 
-After deployment, go to [Upload Settings](/en/config/upload) to add a storage channel, then upload a file to check that it works.
+<!-- @include: ./_shared.md#cloud-upload -->

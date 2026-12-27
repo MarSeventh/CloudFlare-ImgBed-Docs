@@ -5,10 +5,7 @@ Cloudflare Pages 是推荐的部署方式，提供免费托管、全球 CDN 加�
 
 ## 📂 第一步：Fork 项目
 
-1. 访问 [CloudFlare ImgBed 项目](https://github.com/MarSeventh/CloudFlare-ImgBed)
-2. 点击右上角的 "Fork" 按钮
-3. 选择您的 GitHub 账户
-4. 确认 Fork 完成
+<!-- @include: ./_shared.md#fork -->
 
 ## 🏗️ 第二步：创建 Pages 项目
 
@@ -126,5 +123,5 @@ KV 数据库和 D1 数据库**只需要配置其中一个**即可，不需要同
 
 ## 🚀 下一步
 
-部署完成后，前往[上传设置](/config/upload)添加存储渠道，再上传一个文件确认配置生效。
+<!-- @include: ./_shared.md#cloud-upload -->
 
