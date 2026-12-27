@@ -70,7 +70,7 @@ In your forked repository, go to **Settings → Secrets and variables → Action
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
 | `WORKER_VARS` | [Worker environment variables](#worker-vars), such as the AI encryption key | Optional |
 | `WRANGLER_CONFIG` | [Additional Wrangler settings](#wrangler-config), such as logging | Optional |
-| `MAINTENANCE_CRON` | Schedule [expired file cleanup](/en/config/upload#expiry-cleanup) and KV index updates. `*/30 * * * *` runs every 30 minutes. `off` removes all Cron Triggers for this Worker. If unset, the workflow uses `EXPIRY_CLEANUP_CRON`. Leaving both unset preserves existing triggers. | Optional |
+| `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) and KV index updates run every 30 minutes by default. Deployment replaces this Worker’s Cron Triggers with the schedule. Set to `off` to remove them all. If unset, the workflow honors `EXPIRY_CLEANUP_CRON` when available. | Optional |
 
 ### WORKER_VARS Format {#worker-vars}
 

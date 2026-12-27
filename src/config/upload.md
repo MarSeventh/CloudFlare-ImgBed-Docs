@@ -204,8 +204,8 @@ WebDAV 适合已有 Nextcloud、Alist、坚果云等 WebDAV 服务的用户。
 
 | 部署方式 | 自动清理设置 |
 | --- | --- |
-| Workers | 在仓库 Secrets 中设置 [`MAINTENANCE_CRON`](./environment)，保存后重新部署。使用 KV 时还会合并文件索引 |
-| Node.js / Docker | 默认每 10 分钟清理一次。通过环境变量 [`MAINTENANCE_CRON`](./environment) 调整计划，设为 `off` 可关闭 |
+| Workers | 默认每 30 分钟清理一次，使用 KV 时还会合并文件索引。修改仓库 Secret [`MAINTENANCE_CRON`](./environment) 后需重新部署 |
+| Node.js / Docker | 默认每 30 分钟清理一次。通过环境变量 [`MAINTENANCE_CRON`](./environment) 调整计划，设为 `off` 可关闭 |
 | Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
 
 ::: tip 使用提醒

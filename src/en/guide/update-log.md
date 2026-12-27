@@ -18,7 +18,7 @@ Add Features:
 Optimization:
 
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
-- Existing cleanup schedules continue to work with the previous environment variables
+- Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
 - Upload Settings now uses icons and consistent tables for channel fields, setup steps and permissions, with duplicate screenshots removed
 - Deployment guides now cover platform preparation only. Channel requirements for Telegram, R2, S3, Discord, Hugging Face and WebDAV are in the corresponding Upload Settings sections
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
@@ -56,7 +56,7 @@ Upgrade note: After updating an existing D1 deployment, run the [database migrat
 Optimization:
 
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
-- Existing cleanup schedules continue to work with the previous environment variables
+- Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
 
 Fix Bugs:
 

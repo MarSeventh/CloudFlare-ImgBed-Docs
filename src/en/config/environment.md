@@ -16,11 +16,9 @@ Keep secrets out of source control. On Pages, use the secret type. In `WORKER_VA
 | Variable | Applies to | Purpose |
 | --- | --- | --- |
 | `AI_CONFIG_SECRET` | Pages<br>Workers<br>Node.js<br>Docker | A random secret of at least 32 characters for encrypting provider API keys. See [AI Settings](./ai#ai-secret) before changing it. |
-| `MAINTENANCE_CRON` | Workers<br>Node.js<br>Docker | Schedule [expired file cleanup](./upload#expiry-cleanup) in UTC. Workers using KV also merge the file index. Use a five-field Cron expression such as `*/30 * * * *` for every 30 minutes. Weekdays run from `1` (Sunday) to `7` (Saturday). Use `off` to disable maintenance. |
+| `MAINTENANCE_CRON` | Workers<br>Node.js<br>Docker | [Expired file cleanup](./upload#expiry-cleanup) runs every 30 minutes by default. Workers using KV also merge the file index. Set to `off` to disable maintenance.<br>Use a five-field Cron expression in UTC. The default is `*/30 * * * *`. Weekdays run from `1` (Sunday) to `7` (Saturday).<br>**Legacy settings** — If unset, Workers use `EXPIRY_CLEANUP_CRON` when available. Node.js and Docker honor `EXPIRY_CLEANUP_INTERVAL_MINUTES` (`0` disables cleanup). |
 | `PORT` | Node.js<br>Docker | Listening port, default `8080`. If you change it in Docker, update the container port mapping too. |
 | `sampleRate` | Pages<br>Workers<br>Node.js<br>Docker | Fraction of requests sampled for remote telemetry, from `0` to `1`. Missing or invalid values default to `1`. |
-
-When `MAINTENANCE_CRON` is unset, Workers use `EXPIRY_CLEANUP_CRON`. If neither is set, existing triggers are unchanged. Node.js and Docker use `EXPIRY_CLEANUP_INTERVAL_MINUTES` (`0` disables cleanup) and default to every 10 minutes.
 
 ## Settings from earlier versions
 

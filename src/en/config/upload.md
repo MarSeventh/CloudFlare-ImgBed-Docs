@@ -204,8 +204,8 @@ Files become eligible for cleanup 5 minutes after expiry. Click "Clean up now" t
 
 | Deployment | Automatic cleanup setup |
 | --- | --- |
-| Workers | Set the [`MAINTENANCE_CRON`](./environment) repository secret and redeploy. Workers using KV also merge the file index |
-| Node.js / Docker | Cleanup runs every 10 minutes by default. Set [`MAINTENANCE_CRON`](./environment) to change the schedule or use `off` to disable it |
+| Workers | Cleanup runs every 30 minutes by default. Workers using KV also merge the file index. Redeploy after changing the [`MAINTENANCE_CRON`](./environment) repository secret |
+| Node.js / Docker | Cleanup runs every 30 minutes by default. Set [`MAINTENANCE_CRON`](./environment) to change the schedule or use `off` to disable it |
 | Pages | Opening file management triggers cleanup while file expiry is enabled; there is no scheduled task, and "Clean up now" is also available |
 
 ::: tip Usage notes
