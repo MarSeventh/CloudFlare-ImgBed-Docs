@@ -4,11 +4,8 @@ pageClass: imgbed-home
 
 hero:
   name: "CloudFlare ImgBed"
-  text: "Open Source File Hosting Solution"
-  tagline: "Where Every Brilliant Moment Meets the Cloud"
-  image:
-    src: /logo.png
-    alt: CloudFlare ImgBed
+  text: "Open-source file hosting"
+  tagline: "Where moments meet in the cloud."
   actions:
     - theme: brand
       text: Quick Start
@@ -20,47 +17,45 @@ hero:
       text: GitHub
       link: https://github.com/MarSeventh/CloudFlare-ImgBed
 
-features:
-  - icon: 🚀
-    title: Easy Deployment
-    details: Deploy on Cloudflare Pages, Cloudflare Workers or EdgeOne Makers, or self-host with Docker
-    link: /en/guide/quick-start
-    linkText: Choose your deployment
-  
-  - icon: 📁
-    title: Multiple Storage Channels
-    details: Manage Telegram, R2, S3, Discord, Hugging Face, WebDAV, and other storage backends in one place
-    link: /en/config/upload
-    linkText: Connect your storage
-  
-  - icon: 🎨
-    title: Modern Interface
-    details: Responsive, bilingual UI with dark mode and mobile support; customize backgrounds, logos, colors, announcements, and link prefixes
-    link: /en/config/page
-  
-  - icon: 🔐
-    title: Secure and Reliable
-    details: Secure sessions, scoped API Tokens, domain and file access rules, IP management, and content moderation
-    link: /en/config/security
-  
-  - icon: 📱
-    title: Versatile Upload
-    details: Drag, select, paste, URL, batch, and recursive folder uploads while preserving directory structure
-    link: /en/guide/features#file-upload
+guides:
+  - art: deploy
+    title: Deployment
+    details: Use a cloud platform or Docker
+    link: /en/guide/quick-start.html
 
-  - icon: 🗂️
-    title: Efficient Management
-    details: Directories, tags, search filters, card and list views, plus copy, move, download, and batch deletion
-    link: /en/guide/features#file-management
+  - art: storage
+    title: Storage
+    details: Connect Telegram, R2, S3 and more
+    link: /en/config/upload.html
 
-  - icon: 🖼️
-    title: Read and Transform
-    details: Unified Read API with HEAD and channel-dependent Range support, plus URL-based image resizing
-    link: /en/api/file
-  
-  - icon: 🤖
-    title: AI Capabilities
-    details: Choose models and prompts to tag and describe images on upload or extract text in File Details
-    link: /en/config/ai
+  - art: theme
+    title: Appearance
+    details: Change the wallpaper, logo and colors
+    link: /en/config/page.html
+
+  - art: security
+    title: Access control
+    details: Manage API permissions and file access
+    link: /en/config/security.html
+
+  - art: upload
+    title: Uploads
+    details: Upload files in batches or by folder
+    link: /en/guide/features.html#file-upload
+
+  - art: organize
+    title: File management
+    details: Find files by folder, tag or provider
+    link: /en/guide/features.html#file-management
+
+  - art: resize
+    title: Image resizing
+    details: Resize images with URL parameters
+    link: /en/api/file.html
+
+  - art: ai
+    title: AI tagging
+    details: Generate image tags and descriptions
+    link: /en/config/ai.html
 ---
 
