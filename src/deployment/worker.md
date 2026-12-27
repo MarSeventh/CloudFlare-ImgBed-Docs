@@ -26,18 +26,16 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ### 2.2 选择数据库（可选）
 
-默认使用 D1，无需手动创建数据库。使用默认配置时，在 [GitHub Secrets](#github-secrets) 中填写 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID` 即可。
+图床支持 D1 和 KV 两种数据库，默认使用 D1。
 
-| 特点 | KV 数据库 | D1 数据库 |
+| 特点 | D1 数据库 | KV 数据库 |
 |------|-----------|-----------|
-| 读写性能 | 高 | 较低 |
-| 免费额度 | 少 | 多 |
+| 读写性能 | 较低 | 高 |
+| 免费额度 | 多 | 少 |
 
 #### D1 数据库
 
-部署时，GitHub Actions 会查找名为 `<Worker 名称>-db` 的数据库（默认为 `cloudflare-imgbed-db`），不存在时自动创建。首次部署会自动建表，后续部署会补齐缺失的字段、索引和触发器。
-
-如需指定数据库，或更改 Worker 名称后继续使用原库，请在 Cloudflare Dashboard 的 **存储和数据库 → D1 SQL 数据库** 中复制数据库 ID，填入 `D1_DATABASE_ID`。
+默认无需手动创建数据库。如需使用已有数据库，请在 Cloudflare Dashboard 的 **存储和数据库 → D1 SQL 数据库** 中选择对应的数据库，**记录数据库 ID**。
 
 #### KV 数据库
 
@@ -60,8 +58,8 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 |---|---|---|
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API Token | ✅ 必填 |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID | ✅ 必填 |
-| `D1_DATABASE_ID` | 指定要使用的 D1 数据库 ID | 可选 |
-| `KV_NAMESPACE_ID` | KV 命名空间 ID，填写后使用 KV，跳过 D1 初始化 | 可选 |
+| `D1_DATABASE_ID` | 如需指定 D1 数据库或在更改 Worker 名称后沿用原库，填写数据库 ID | 可选 |
+| `KV_NAMESPACE_ID` | 使用 KV 时填写命名空间 ID | 可选 |
 | `R2_BUCKET_NAME` | R2 存储桶名称 | 可选 |
 | `WORKER_NAME` | Worker 名称（默认 `cloudflare-imgbed`） | 可选 |
 | `WORKER_VARS` | [Worker 环境变量](#worker-vars)，如 AI 加密密钥 | 可选 |

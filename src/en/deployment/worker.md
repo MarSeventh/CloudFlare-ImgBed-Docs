@@ -26,18 +26,16 @@ Both methods provide identical functionality. Choose whichever suits you best.
 
 ### 2.2 Choose a Database (Optional)
 
-The workflow sets up D1 automatically by default. You only need to set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in [GitHub Secrets](#github-secrets).
+ImgBed supports D1 and KV. D1 is the default.
 
-| Feature | KV Database | D1 Database |
+| Feature | D1 Database | KV Database |
 |---------|-------------|-------------|
-| Read/Write Performance | High | Lower |
-| Free Quota | Less | More |
+| Read/Write Performance | Lower | High |
+| Free Quota | More | Less |
 
 #### D1 Database
 
-GitHub Actions looks for a database named `<worker-name>-db` (by default, `cloudflare-imgbed-db`) and creates it if needed. The first deployment creates the tables. Subsequent deployments add missing columns, indexes and triggers.
-
-To select a database or keep the same one when renaming your Worker, copy its ID from **Storage & Databases → D1 SQL Database** in the Cloudflare dashboard and set `D1_DATABASE_ID`.
+You can skip database creation. To use an existing database, select it under **Storage & Databases → D1 SQL Database** in the Cloudflare dashboard and **save its ID**.
 
 #### KV Database
 
@@ -60,8 +58,8 @@ If you need to use the R2 storage channel:
 |---|---|---|
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API Token | ✅ Required |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID | ✅ Required |
-| `D1_DATABASE_ID` | ID of a specific D1 database to use | Optional |
-| `KV_NAMESPACE_ID` | KV namespace ID. When set, the workflow uses KV and skips D1 initialization | Optional |
+| `D1_DATABASE_ID` | Enter the database ID to select a specific D1 database or keep using it after renaming your Worker | Optional |
+| `KV_NAMESPACE_ID` | Enter the namespace ID to use KV | Optional |
 | `R2_BUCKET_NAME` | R2 Bucket name | Optional |
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
 | `WORKER_VARS` | [Worker environment variables](#worker-vars), such as the AI encryption key | Optional |
