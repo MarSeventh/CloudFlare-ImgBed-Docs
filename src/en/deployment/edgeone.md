@@ -1,6 +1,6 @@
-# EdgeOne Pages Deployment
+# EdgeOne Makers Deployment
 
-EdgeOne Pages (also called EdgeOne Makers in the console) hosts the frontend and backend. The database stores file records and settings. Original files stay in your [storage channels](../config/upload).
+EdgeOne Makers hosts the frontend and backend. The database stores file records and settings. Original files stay in your [storage channels](../config/upload).
 
 ## Prepare the database
 
@@ -32,7 +32,7 @@ Fork the [repository](https://github.com/MarSeventh/CloudFlare-ImgBed). Under **
 - Under **Variables**, set `EDGEONE_PROJECT_NAME` to the name of the project you created.
 - Under **Secrets**, set `EDGEONE_API_TOKEN` to an EdgeOne API token with deployment access to that project.
 
-Open **Actions → Deploy to EdgeOne Pages**, select **Run workflow**, check the branch and start the workflow. This publishes to production. Run it again manually after updating the code or changing environment variables.
+Open **Actions → Deploy to EdgeOne Makers**, select **Run workflow**, check the branch and start the workflow. This publishes to production. Run it again manually after updating the code or changing environment variables.
 
 ### Local CLI
 

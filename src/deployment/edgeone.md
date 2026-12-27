@@ -1,6 +1,6 @@
-# EdgeOne Pages 部署
+# EdgeOne Makers 部署
 
-EdgeOne Pages（控制台中也称 EdgeOne Makers）可以托管图床前端和后端。数据库保存文件记录和站点设置，原文件保存在您配置的[存储渠道](../config/upload)中。
+EdgeOne Makers 可以托管图床前端和后端。数据库保存文件记录和站点设置，原文件保存在您配置的[存储渠道](../config/upload)中。
 
 ## 准备数据库
 
@@ -32,7 +32,7 @@ Fork [项目仓库](https://github.com/MarSeventh/CloudFlare-ImgBed)，在 **Set
 - 在 **Variables** 中设置 `EDGEONE_PROJECT_NAME`，填写刚创建的项目名。
 - 在 **Secrets** 中设置 `EDGEONE_API_TOKEN`，填写可部署该项目的 EdgeOne API 令牌。
 
-在 **Actions** 中选择 **Deploy to EdgeOne Pages**，点击 **Run workflow**，确认分支后运行。此工作流会发布到项目的生产环境。更新代码或修改环境变量后，需要手动再次运行。
+在 **Actions** 中选择 **Deploy to EdgeOne Makers**，点击 **Run workflow**，确认分支后运行。此工作流会发布到项目的生产环境。更新代码或修改环境变量后，需要手动再次运行。
 
 ### 使用本地命令行
 

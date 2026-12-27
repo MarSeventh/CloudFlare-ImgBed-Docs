@@ -76,7 +76,7 @@ Your deployment provides the R2 channel automatically. You cannot add it manuall
 | --- | --- |
 | Cloudflare Pages | Create a bucket in [R2 Object Storage](https://dash.cloudflare.com/?to=/:account/r2/overview). Open your Pages project in [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Under **Settings → Bindings**, bind the bucket as `img_r2`, save and redeploy |
 | Cloudflare Workers | Create a bucket in [R2 Object Storage](https://dash.cloudflare.com/?to=/:account/r2/overview). Set `R2_BUCKET_NAME` to the bucket name in [GitHub Secrets](/en/deployment/worker#github-secrets) and redeploy |
-| EdgeOne Pages | Add R2 through its [S3-compatible API](#s3). Native R2 bindings are unavailable |
+| EdgeOne Makers | Add R2 through its [S3-compatible API](#s3). Native R2 bindings are unavailable |
 | Docker / manual deployment | Files are stored locally in `data/r2`. You do not need a Cloudflare bucket |
 
 ::: tip Public Access URL (optional)
@@ -224,7 +224,7 @@ Files become eligible for cleanup 5 minutes after expiry. Click "Clean up now" t
 | --- | --- |
 | Workers | Cleanup runs every 30 minutes by default. Workers using KV also merge the file index. Redeploy after changing the [`MAINTENANCE_CRON`](./environment) repository secret |
 | Node.js / Docker | Cleanup runs every 30 minutes by default. Set [`MAINTENANCE_CRON`](./environment) to change the schedule or use `off` to disable it |
-| EdgeOne Pages | One batch runs daily at 02:00 UTC. Use “Clean up now” to process another batch |
+| EdgeOne Makers | One batch runs daily at 02:00 UTC. Use “Clean up now” to process another batch |
 | Cloudflare Pages | Opening file management triggers cleanup while file expiry is enabled; there is no scheduled task, and "Clean up now" is also available |
 
 ::: tip Usage notes

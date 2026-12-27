@@ -4,7 +4,7 @@
 
 Add Features:
 
-- 图床已更新到 `2.8.1`。支持通过 GitHub Actions 或命令行部署到 [EdgeOne Pages](../deployment/edgeone)，可使用 Turso 或 Cloudflare D1
+- 图床已更新到 `2.8.1`。支持通过 GitHub Actions 或命令行部署到 [EdgeOne Makers](../deployment/edgeone)，可使用 Turso 或 Cloudflare D1
 - Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型，分别使用 S3 密钥和 LFS 处理文件
 - Hugging Face 渠道详情支持刷新可见性和存储用量
 - Hugging Face Dataset 渠道详情分别显示「存储用量」和「文件总大小」
@@ -37,7 +37,7 @@ Fix Bugs:
 
 Add Features:
 
-- 图床已更新到 `2.8.1`。支持通过 GitHub Actions 或命令行部署到 [EdgeOne Pages](../deployment/edgeone)，可使用 Turso 或 Cloudflare D1
+- 图床已更新到 `2.8.1`。支持通过 GitHub Actions 或命令行部署到 [EdgeOne Makers](../deployment/edgeone)，可使用 Turso 或 Cloudflare D1
 
 Optimization:
 

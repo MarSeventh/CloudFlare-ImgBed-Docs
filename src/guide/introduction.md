@@ -50,7 +50,7 @@ CloudFlare ImgBed 是一个支持 Docker 与 Serverless 部署的开源图床和
 
 > **一次构建，全域运行：融合存算解耦、智能容灾路由与 AI 原生管线的下一代媒体引擎。**
 
-- **同构内核，全域部署**：同一套应用支持 Cloudflare Pages、Workers、EdgeOne Pages 和 Docker，可按部署方式选择 KV、D1、Turso 或 SQLite。
+- **同构内核，全域部署**：同一套应用支持 Cloudflare Pages、Workers、EdgeOne Makers 和 Docker，可按部署方式选择 KV、D1、Turso 或 SQLite。
 - **控制面与数据面解耦**：元数据管理与二进制文件载荷彻底分离，通过独立的可插拔适配器驱动，实现极致的存储扩展性与零侵入迁移。
 - **智能路由，高可用容灾**：内置多渠道动态路由引擎，原生支持流量负载均衡与故障自动降级兜底（Failover），确保极端场景下的服务连续性。
 - **AI 原生工作流**：将大模型能力深度织入文件生命周期，支持自定义模型接入、Prompt 编排与结构化结果输出，让图床从“静态存储”进化为“智能资产中枢”。
@@ -68,7 +68,7 @@ CloudFlare ImgBed 是一个支持 Docker 与 Serverless 部署的开源图床和
 - 🖼️ 支持通过 URL 参数缩放、裁剪或拉伸图片
 - 🔐 认证系统安全加固：PBKDF2 密码哈希、HttpOnly Cookie 会话管理
 - 🔑 API Token 支持细分权限、过期时间和自动删除
-- ☁️ 支持 Cloudflare Pages、Workers、[EdgeOne Pages](../deployment/edgeone) 和 Docker 部署
+- ☁️ 支持 Cloudflare Pages、Workers、[EdgeOne Makers](../deployment/edgeone) 和 Docker 部署
 
 ### v1.x 功能基础
 

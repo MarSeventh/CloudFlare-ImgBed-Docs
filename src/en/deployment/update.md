@@ -39,9 +39,9 @@ To enable the issues feature: Navigate to the **Settings** page of your forked r
 2. Click "Sync fork" to sync upstream updates
 3. This will automatically trigger deployment; you can also manually run **Deploy to Cloudflare Workers** from the **Actions** page
 
-## EdgeOne Pages Deployment
+## EdgeOne Makers Deployment
 
-Run **Deploy to EdgeOne Pages** again on the updated branch. For CLI deployments, repeat the [build and deployment steps](./edgeone) from the updated repository using the same project name. Keep your existing database and apply any required migrations.
+Run **Deploy to EdgeOne Makers** again on the updated branch. For CLI deployments, repeat the [build and deployment steps](./edgeone) from the updated repository using the same project name. Keep your existing database and apply any required migrations.
 
 ## Docker Deployment
 

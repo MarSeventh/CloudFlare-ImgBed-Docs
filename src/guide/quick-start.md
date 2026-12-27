@@ -30,7 +30,7 @@ CloudFlare ImgBed 支持多种部署方式：
 |---------|------|------|---------|
 | Cloudflare Pages | ⭐ | 一定额度内免费 | ⭐⭐⭐⭐⭐ |
 | Cloudflare Workers | ⭐⭐ | 一定额度内免费 | ⭐⭐⭐⭐ |
-| EdgeOne Pages | ⭐⭐ | 一定额度内免费 | ⭐⭐⭐⭐ |
+| EdgeOne Makers | ⭐⭐ | 一定额度内免费 | ⭐⭐⭐⭐ |
 | Docker | ⭐⭐ | 服务器费用 | ⭐⭐⭐⭐⭐ |
 | 手动部署 | ⭐⭐⭐ | 服务器费用 | ⭐⭐⭐ |
 
@@ -44,9 +44,9 @@ CloudFlare ImgBed 支持多种部署方式：
 
 基于 Cloudflare Workers 的部署方式，通过 GitHub Actions 一键部署，需要手动触发更新，参见 [Cloudflare Workers 部署指南](/deployment/worker)。
 
-### EdgeOne Pages 部署
+### EdgeOne Makers 部署
 
-EdgeOne Pages 可连接 Turso 或已有的 Cloudflare D1 数据库，支持通过 GitHub Actions 或命令行部署。 [查看部署指南](/deployment/edgeone)
+EdgeOne Makers 可连接 Turso 或已有的 Cloudflare D1 数据库，支持通过 GitHub Actions 或命令行部署。 [查看部署指南](/deployment/edgeone)
 
 ### Docker 部署
 

@@ -4,7 +4,7 @@
 
 Add Features:
 
-- CloudFlare ImgBed `2.8.1` supports [EdgeOne Pages](../deployment/edgeone) with Turso or Cloudflare D1. Deploy through GitHub Actions or the CLI
+- CloudFlare ImgBed `2.8.1` supports [EdgeOne Makers](../deployment/edgeone) with Turso or Cloudflare D1. Deploy through GitHub Actions or the CLI
 - Hugging Face channels support Storage Buckets and Dataset repositories, using S3 credentials and LFS for their respective file workflows
 - Refresh visibility and storage usage in Hugging Face channel details
 - Hugging Face Dataset details now show “Storage used” and “File total” separately
@@ -37,7 +37,7 @@ Upgrading from `2.8.0` requires no database migration.
 
 Add Features:
 
-- CloudFlare ImgBed `2.8.1` supports [EdgeOne Pages](../deployment/edgeone) with Turso or Cloudflare D1. Deploy through GitHub Actions or the CLI
+- CloudFlare ImgBed `2.8.1` supports [EdgeOne Makers](../deployment/edgeone) with Turso or Cloudflare D1. Deploy through GitHub Actions or the CLI
 
 Optimization:
 
