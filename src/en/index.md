@@ -23,7 +23,7 @@ hero:
 features:
   - icon: 🚀
     title: Easy Deployment
-    details: Deploy on Cloudflare Pages or Workers as a serverless app, or self-host with Docker
+    details: Deploy on Cloudflare Pages, Cloudflare Workers or EdgeOne Pages, or self-host with Docker
     link: /en/guide/quick-start
     linkText: Choose your deployment
   

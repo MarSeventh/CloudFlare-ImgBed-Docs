@@ -12,6 +12,7 @@ ImgBed uses `AI_CONFIG_SECRET` to encrypt provider API keys. Set it to a random 
 
 - **Cloudflare Pages**: Add a secret under **Variables and Secrets** for the target environment.
 - **Cloudflare Workers**: Add the variable to [`WORKER_VARS`](/en/deployment/worker#worker-vars) with the type `secret`.
+- **EdgeOne Pages**: Add `AI_CONFIG_SECRET` to the project’s production environment and redeploy.
 - **Docker**: Set the environment variable in `docker-compose.yml`.
 
 ::: warning Back up the secret

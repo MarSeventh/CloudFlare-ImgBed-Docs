@@ -184,6 +184,7 @@ In **File Management → Link Format**, choose the title (file name) or image de
 
 - **Cloudflare Pages**: Git-connected serverless deployment with straightforward configuration and URL-based image transformations
 - **Cloudflare Workers**: GitHub Actions deployment and Cloudflare Images processing support
+- **[EdgeOne Pages](../deployment/edgeone)** uses Turso or remote D1 for site settings and file records.
 - **Docker**: Self-hosted Node.js and Hono service using SQLite and a local data directory
 
 ### Performance Optimization

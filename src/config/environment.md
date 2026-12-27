@@ -6,6 +6,7 @@
 
 - **Cloudflare Pages**：进入项目的 **设置 → 变量和机密**，选择生产或预览环境，保存后重新部署。
 - **Cloudflare Workers**：通过 GitHub Actions 部署时，在仓库的 [`WORKER_VARS` 机密](/deployment/worker#worker-vars) 中填写运行时变量，将 `MAINTENANCE_CRON` 作为单独的仓库机密设置，修改后重新运行部署工作流。
+- **EdgeOne Pages**：在项目的生产环境变量中填写[数据库配置](../deployment/edgeone)和站点变量，保存后重新部署。
 - **Docker**：在 `docker-compose.yml` 对应服务的 `environment` 中填写变量，然后重新创建容器。
 - **手动部署**：在启动 Node.js 的环境中设置变量，然后重启服务。
 
@@ -15,7 +16,10 @@
 
 | 变量名 | 适用范围 | 用途 |
 | --- | --- | --- |
-| `AI_CONFIG_SECRET` | Pages<br>Workers<br>Node.js<br>Docker | 用于加密模型供应商的 API Key，需使用至少 32 个字符的随机密钥。更换前请查看[智能设置](./ai#ai-secret)中的注意事项。 |
+| `TURSO_DATABASE_URL`、`TURSO_AUTH_TOKEN` | EdgeOne Pages | [连接 Turso / libSQL](../deployment/edgeone)，填写数据库地址和读写令牌。 |
+| `CF_ACCOUNT_ID`、`CF_D1_DATABASE_ID`、`CF_API_TOKEN` | EdgeOne Pages | 通过 REST API 连接 Cloudflare D1，填写账户 ID、数据库 ID 和有 D1 编辑权限的令牌。 |
+| `DB_PROVIDER` | EdgeOne Pages | 只配置一个数据库时自动识别。同时配置两种数据库时，填写 `turso` 或 `d1`。 |
+| `AI_CONFIG_SECRET` | Cloudflare Pages<br>Workers<br>EdgeOne Pages<br>Node.js<br>Docker | 用于加密模型供应商的 API Key，需使用至少 32 个字符的随机密钥。更换前请查看[智能设置](./ai#ai-secret)中的注意事项。 |
 | `MAINTENANCE_CRON` | Workers<br>Node.js<br>Docker | 默认每 30 分钟[清理到期文件](./upload#expiry-cleanup)，使用 KV 的 Workers 还会合并索引。填 `off` 可关闭。<br>使用五段式 Cron（UTC），默认值为 `*/30 * * * *`，星期日到星期六对应 `1` 到 `7`。<br>**旧版兼容**：未设置此项时，Workers 优先沿用 `EXPIRY_CLEANUP_CRON`，Node.js 和 Docker 优先沿用 `EXPIRY_CLEANUP_INTERVAL_MINUTES`（`0` 表示关闭）。 |
 | `PORT` | Node.js<br>Docker | 服务监听端口，默认 `8080`。在 Docker 中修改时，请同步调整容器端口映射。 |
 | `sampleRate` | Pages<br>Workers<br>Node.js<br>Docker | 远端遥测采样率，取值范围为 `0` 到 `1`。未设置或填写无效值时使用 `1`。 |

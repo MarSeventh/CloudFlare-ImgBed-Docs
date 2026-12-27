@@ -4,19 +4,15 @@
 
 Add Features:
 
-- Hugging Face Dataset details now show “Storage used” and “File total” separately
-- Upload Settings now includes setup steps, credential instructions and provider information for Telegram, R2, S3, Discord, Hugging Face and WebDAV
-- CloudFlare ImgBed has been updated to `2.8.0`. In fullscreen preview, use the arrow keys and mouse wheel to switch images and zoom, or swipe and pinch on mobile. You can rotate images and click or tap outside the image to close the preview
-- Search in System Settings to jump directly to a setting. Press `Ctrl + K` or `⌘ + K` to focus the search box in System Settings or File Management
-- Enable image descriptions and text recognition in [AI Settings](../config/ai). Generate descriptions on upload or in File Details, where you can also extract text
-- In File Management, choose the title or image description as alt text when copying Markdown and HTML links. The title is the default
-- Set a default model in AI Settings or choose a separate model for each feature
+- CloudFlare ImgBed `2.8.1` supports [EdgeOne Pages](../deployment/edgeone) with Turso or Cloudflare D1. Deploy through GitHub Actions or the CLI
 - Hugging Face channels support Storage Buckets and Dataset repositories, using S3 credentials and LFS for their respective file workflows
 - Refresh visibility and storage usage in Hugging Face channel details
-- [AI Settings](../config/ai) now supports OpenAI Responses and Anthropic Messages. You can fetch a provider’s model list, search it, and add multiple models at once
+- Hugging Face Dataset details now show “Storage used” and “File total” separately
+- Upload Settings now includes setup steps, credential instructions and provider information for Telegram, R2, S3, Discord, Hugging Face and WebDAV
 
 Optimization:
 
+- D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
 - If a Workers Cron Trigger cannot be configured, GitHub Actions now shows a warning without interrupting deployment or secret uploads
@@ -25,43 +21,34 @@ Optimization:
 - You can browse files while the KV index syncs. The list refreshes automatically when syncing finishes
 - Cloudflare Workers can now clean up expired files and update the KV file index on the same schedule
 - Adjusted text size and spacing on mobile login forms and aligned the footers on the login and upload pages
-- D1 and SQLite now read file records directly. Lists and statistics reflect uploads, moves and deletions without an index rebuild
-- KV skips unrelated index chunks when filtering by folder. The current index stays available until the new one is ready
-- Related settings are grouped together and shown side by side on wider screens. On mobile, tap or swipe the more compact bottom bar to switch sections
-- System Settings reserves space for forms, cards, and charts as they load, reducing layout shifts and repeated animations
-- Use the new toolbox in File Details to manage tags, rename files, and update access lists
-- Search by provider name or model ID when choosing a model. Set the output token limit and structured output mode for all models under **Advanced settings**
-- Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
-- After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
 
 Fix Bugs:
 
+- Fixed incorrect page counts in public folders with subfolders and notifications shifting sideways during animations
 - Fixed small files being left out of channel storage usage
 - Fixed uploads to Hugging Face Datasets when files do not require LFS
 - Fixed retries of the first chunk invalidating other uploaded parts on R2, S3 and Hugging Face Storage Buckets
 - Fixed scheduled maintenance continuing to run after it was disabled on Workers and incorrect run times for some schedules on Node.js and Docker
 - Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
-- Fixed the file count sometimes showing zero when the KV index was temporarily unavailable and incorrect totals after moving or deleting files during a rebuild
-- Fixed files uploaded at the same time being skipped or repeated across pages after editing tags or descriptions
-- Fixed missing results for folder names or search terms containing `+`, `#`, `&` or `%`
-- Fixed storage usage being combined across different channel types that share a name
-- Fixed an issue on mobile where pressing and holding an image to view details could open the system menu or trigger a preview on release
-- Fixed the announcement editor appearing too short on some phones
-- Fixed an issue where false merge conflicts could prevent forks from syncing automatically with the upstream repository [#820](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/820)
-- Fixed an issue where finishing one large upload dismissed progress notifications for other uploads
 
-Upgrade note: After updating an existing D1 deployment, run the [database migration](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/migrations/v2.8.0_use_native_file_indexes.sql) to update file indexes and remove old index data. Node / Docker migrates SQLite automatically at startup. KV requires no action.
+Upgrading from `2.8.0` requires no database migration.
 
 ## 2026.12.27
 
+Add Features:
+
+- CloudFlare ImgBed `2.8.1` supports [EdgeOne Pages](../deployment/edgeone) with Turso or Cloudflare D1. Deploy through GitHub Actions or the CLI
+
 Optimization:
 
+- D1 and SQLite now fetch only the requested page of public files and select random images directly in the database
 - Reduced database reads and writes when merging large uploads to prevent failures with high chunk counts
 - Workers, Node.js and Docker now run maintenance every 30 minutes by default and continue to honor legacy cleanup variables
 - If a Workers Cron Trigger cannot be configured, GitHub Actions now shows a warning without interrupting deployment or secret uploads
 
 Fix Bugs:
 
+- Fixed incorrect page counts in public folders with subfolders and notifications shifting sideways during animations
 - Fixed small files being left out of channel storage usage
 - Fixed uploads to Hugging Face Datasets when files do not require LFS
 - Fixed retries of the first chunk invalidating other uploaded parts on R2, S3 and Hugging Face Storage Buckets

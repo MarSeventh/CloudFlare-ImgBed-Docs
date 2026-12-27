@@ -23,7 +23,7 @@ hero:
 features:
   - icon: 🚀
     title: 轻松部署
-    details: 支持 Cloudflare Pages、Cloudflare Workers Serverless 部署和 Docker 自托管
+    details: 支持 Cloudflare Pages、Cloudflare Workers、EdgeOne Pages 和 Docker 自托管
     link: /guide/quick-start
     linkText: 选择部署方式
   

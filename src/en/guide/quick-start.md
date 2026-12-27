@@ -30,6 +30,7 @@ CloudFlare ImgBed supports multiple deployment methods:
 |------------------|----------|------|---------------|
 | Cloudflare Pages | ⭐ | Free within certain limits | ⭐⭐⭐⭐⭐ |
 | Cloudflare Workers | ⭐⭐ | Free within certain limits | ⭐⭐⭐⭐ |
+| EdgeOne Pages | ⭐⭐ | Free within certain limits | ⭐⭐⭐⭐ |
 | Docker | ⭐⭐ | Server costs | ⭐⭐⭐⭐⭐ |
 | Manual Deployment | ⭐⭐⭐ | Server costs | ⭐⭐⭐ |
 
@@ -42,6 +43,10 @@ Cloudflare Pages-based deployment requires no server, with visual Dashboard setu
 ### Cloudflare Workers Deployment
 
 Cloudflare Workers-based deployment via GitHub Actions one-click deploy, requires manual trigger for updates. See [Cloudflare Workers Deployment Guide](/en/deployment/worker).
+
+### EdgeOne Pages Deployment
+
+Use EdgeOne Pages with Turso or an existing Cloudflare D1 database. Deploy through GitHub Actions or the CLI. [Deployment guide](/en/deployment/edgeone)
 
 ### Docker Deployment
 

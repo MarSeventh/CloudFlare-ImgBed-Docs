@@ -46,6 +46,7 @@ export default defineConfig({
             items: [
               { text: 'Cloudflare Pages Deployment', link: '/en/deployment/pages' },
               { text: 'Cloudflare Workers Deployment', link: '/en/deployment/worker' },
+              { text: 'EdgeOne Pages Deployment', link: '/en/deployment/edgeone' },
               { text: 'Docker Deployment', link: '/en/deployment/docker' },
               { text: 'Manual Deployment', link: '/en/deployment/manual' },
               { text: 'Version Update', link: '/en/deployment/update' }
@@ -139,6 +140,7 @@ export default defineConfig({
         items: [
           { text: 'Cloudflare Pages 部署', link: '/deployment/pages' },
           { text: 'Cloudflare Workers 部署', link: '/deployment/worker' },
+          { text: 'EdgeOne Pages 部署', link: '/deployment/edgeone' },
           { text: 'Docker 部署', link: '/deployment/docker' },
           { text: '手动部署', link: '/deployment/manual' },
           { text: '版本更新', link: '/deployment/update' }

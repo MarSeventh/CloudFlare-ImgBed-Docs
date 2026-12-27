@@ -51,7 +51,7 @@ CloudFlare ImgBed is an open-source image and file hosting solution for Docker a
 
 > **Write Once, Run Anywhere: A next-gen media engine uniting decoupled storage, resilient routing, and AI-native workflows.**
 
-- **Isomorphic Core & Adaptive Persistence**: A unified application engine running seamlessly across Cloudflare Pages, Workers, and Docker, dynamically backed by KV, D1, or SQLite.
+- **Isomorphic Core & Adaptive Persistence**: The same application runs on Cloudflare Pages, Workers, EdgeOne Pages and Docker, with KV, D1, Turso or SQLite depending on the deployment.
 - **Decoupled Control & Data Planes**: Strictly separates metadata management from binary file payloads via pluggable adapters, unlocking limitless storage extensibility.
 - **Resilient Channel Routing**: Intelligent multi-channel traffic orchestration with built-in load balancing and automatic failover for rock-solid availability.
 - **AI-Native Media Pipeline**: Embeds an extensible AI framework directly into file workflows—bringing configurable models, prompt orchestration, and structured outputs out of the box.
@@ -69,7 +69,7 @@ CloudFlare ImgBed is an open-source image and file hosting solution for Docker a
 - 🖼️ URL-based image resizing, cropping, and stretching
 - 🔐 Auth system hardening: PBKDF2 password hashing, HttpOnly Cookie session management
 - 🔑 Scoped API Tokens with expiration and automatic deletion
-- ☁️ Cloudflare Pages, Workers, and Docker deployment using KV/D1 or SQLite data layers
+- ☁️ Deploy on Cloudflare Pages, Workers, [EdgeOne Pages](../deployment/edgeone) or Docker
 
 ### v1.x Feature Foundation
 

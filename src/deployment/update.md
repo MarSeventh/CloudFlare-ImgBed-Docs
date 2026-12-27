@@ -39,6 +39,10 @@ issues 功能启用方式：进入 Fork 仓库的 **Settings** 页面，点击 *
 2. 点击 "Sync fork" 同步上游更新
 3. 同步完成后会自动触发部署；也可以进入 **Actions** 页面手动运行 **Deploy to Cloudflare Workers**
 
+## EdgeOne Pages 部署
+
+更新仓库后，在目标分支重新运行 **Deploy to EdgeOne Pages**。使用命令行部署时，在更新后的仓库中重新执行[构建和部署步骤](./edgeone)，保持项目名不变。继续使用原数据库，按版本要求执行迁移。
+
 ## Docker 部署
 
 ### Docker Compose 更新
@@ -73,5 +77,5 @@ docker run -d \
 ```bash
 git pull
 npm install
-npm run start
+npm run start:docker
 ```

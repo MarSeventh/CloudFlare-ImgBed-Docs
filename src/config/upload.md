@@ -76,6 +76,7 @@ R2 渠道由部署环境自动提供，不能在管理后台手动添加。
 | --- | --- |
 | Cloudflare Pages | 在 [R2 对象存储](https://dash.cloudflare.com/?to=/:account/r2/overview) 创建存储桶。进入 [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)，选择 Pages 项目，在 **设置 → 绑定** 中添加 R2 存储桶绑定，变量名填 `img_r2`，保存后重新部署 |
 | Cloudflare Workers | 在 [R2 对象存储](https://dash.cloudflare.com/?to=/:account/r2/overview) 创建存储桶，在 [GitHub Secrets](/deployment/worker#github-secrets) 中将 `R2_BUCKET_NAME` 设为存储桶名称，然后重新部署 |
+| EdgeOne Pages | 通过 [S3 渠道](#s3)接入 R2，无法直接绑定存储桶 |
 | Docker / 手动部署 | 文件保存在本地 `data/r2` 目录，无需创建 Cloudflare 存储桶 |
 
 ::: tip 公开访问链接（可选）
@@ -223,7 +224,8 @@ WebDAV 可将文件上传到已有的网盘或 NAS。
 | --- | --- |
 | Workers | 默认每 30 分钟清理一次，使用 KV 时还会合并文件索引。修改仓库 Secret [`MAINTENANCE_CRON`](./environment) 后需重新部署 |
 | Node.js / Docker | 默认每 30 分钟清理一次。通过环境变量 [`MAINTENANCE_CRON`](./environment) 调整计划，设为 `off` 可关闭 |
-| Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
+| EdgeOne Pages | 每天 UTC 02:00 自动清理一批，也可以使用“立即清理” |
+| Cloudflare Pages | 开启文件有效期时，打开文件管理会触发清理；没有定时任务，也可使用“立即清理” |
 
 ::: tip 使用提醒
 - 需要按时失效时，请分享图床链接。存储端的公开链接在清理前可能仍可访问，浏览器也可能显示缓存内容。
