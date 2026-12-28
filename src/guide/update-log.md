@@ -4,6 +4,7 @@
 
 Add Features:
 
+- 无法确认存储端的文件状态时，可在删除失败提示中选择“强制删除”，仅清除选中的图床记录
 - 图床已更新到 `2.8.1`。支持通过 GitHub Actions 或命令行部署到 [EdgeOne Makers](../deployment/edgeone)，可使用 Turso 或 Cloudflare D1
 - Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型，分别使用 S3 密钥和 LFS 处理文件
 - Hugging Face 渠道详情支持刷新可见性和存储用量
@@ -30,6 +31,8 @@ Optimization:
 
 Fix Bugs:
 
+- 修复 Docker 部署在反向代理下上传文件可能返回 HTTP 500 的问题（[#826](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/826)）
+- 修复 Hugging Face、S3 和 WebDAV 中的文件已删除后，图床记录可能无法清除的问题
 - 修复使用 PowerShell `Invoke-WebRequest -Form` 向 EdgeOne Makers、Node.js 和 Docker 部署的图床上传文件时返回 HTTP 500 的问题
 - 修复公开目录包含子目录时页数不准确，以及消息提示在动画过程中偏离页面中央的问题
 - 修复部分小文件未计入渠道存储用量的问题
@@ -42,11 +45,20 @@ Fix Bugs:
 
 ## 2026.12.28
 
+Add Features:
+
+- 无法确认存储端的文件状态时，可在删除失败提示中选择“强制删除”，仅清除选中的图床记录
+
 Optimization:
 
 - 图床预览地址更换为 [cfbed.de5.net](https://cfbed.de5.net/)，访问密码不变
 - 简化登录页的悬停动效，输入框聚焦时高亮边框和图标
 - [Cloudflare Workers](../deployment/worker) 和 [EdgeOne Makers](../deployment/edgeone) 支持从已配置部署凭据的非 Fork 仓库自动部署
+
+Fix Bugs:
+
+- 修复 Docker 部署在反向代理下上传文件可能返回 HTTP 500 的问题（[#826](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/826)）
+- 修复 Hugging Face、S3 和 WebDAV 中的文件已删除后，图床记录可能无法清除的问题
 
 ## 2026.12.27
 

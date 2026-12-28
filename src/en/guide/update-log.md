@@ -4,6 +4,7 @@
 
 Add Features:
 
+- When the storage provider cannot confirm a file’s status, you can select failed items and remove only their ImgBed records
 - CloudFlare ImgBed `2.8.1` supports [EdgeOne Makers](../deployment/edgeone) with Turso or Cloudflare D1. Deploy through GitHub Actions or the CLI
 - Hugging Face channels support Storage Buckets and Dataset repositories, using S3 credentials and LFS for their respective file workflows
 - Refresh visibility and storage usage in Hugging Face channel details
@@ -30,6 +31,8 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed HTTP 500 errors when uploading files to Docker deployments behind a reverse proxy ([#826](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/826))
+- Fixed an issue that could prevent removing ImgBed records after files were deleted from Hugging Face, S3 or WebDAV
 - Fixed HTTP 500 errors when uploading files with PowerShell `Invoke-WebRequest -Form` on EdgeOne Makers, Node.js and Docker
 - Fixed incorrect page counts in public folders with subfolders and notifications shifting sideways during animations
 - Fixed small files being left out of channel storage usage
@@ -42,11 +45,20 @@ Upgrading from `2.8.0` requires no database migration.
 
 ## 2026.12.28
 
+Add Features:
+
+- When the storage provider cannot confirm a file’s status, you can select failed items and remove only their ImgBed records
+
 Optimization:
 
 - The demo site has moved to [cfbed.de5.net](https://cfbed.de5.net/). The password is unchanged
 - Simplified hover effects on login pages. The input border and icon now highlight on focus
 - Repositories with deployment credentials can now deploy automatically to [Cloudflare Workers](../deployment/worker) and [EdgeOne Makers](../deployment/edgeone), even if they are not forks
+
+Fix Bugs:
+
+- Fixed HTTP 500 errors when uploading files to Docker deployments behind a reverse proxy ([#826](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/826))
+- Fixed an issue that could prevent removing ImgBed records after files were deleted from Hugging Face, S3 or WebDAV
 
 ## 2026.12.27
 
