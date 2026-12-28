@@ -9,15 +9,13 @@
 ## 📂 前置要求
 
 - 拥有一台可以正常访问的Linux/Windows服务器
-- 服务器已安装Node.js环境（推荐v22.5.1版本）
 - 具备基本的命令行操作能力
 
 ## 🚀 部署步骤
 
-### 1. 安装Node.js
+### 1. 安装 Node.js
 
-安装服务器操作系统对应的`node.js`，经测试`v22.5.1`版本可以正常使用。
-
+在服务器上安装 [Node.js 24 LTS](https://nodejs.org/zh-cn/download) 的最新补丁版本。运行 `node -v`，确认版本号以 `v24.` 开头。
 
 ### 2. 获取项目代码
 
@@ -29,10 +27,10 @@ cd CloudFlare-ImgBed
 
 ### 3. 安装依赖
 
-切换到项目根目录，运行`npm install`，安装所需依赖：
+在项目根目录执行：
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 4. 启动服务

@@ -9,15 +9,13 @@ Due to the complex variety of server operating systems and hardware versions, th
 ## 📂 Prerequisites
 
 - Own a Linux/Windows server that can be accessed normally
-- Server has Node.js environment installed (recommend v22.5.1)
 - Have basic command line operation skills
 
 ## 🚀 Deployment Steps
 
 ### 1. Install Node.js
 
-Install the corresponding `node.js` for your server operating system. Version `v22.5.1` has been tested to work normally.
-
+Install the latest [Node.js 24 LTS](https://nodejs.org/en/download) patch release on your server. Run `node -v` and check that the version starts with `v24.`.
 
 ### 2. Get Project Code
 
@@ -29,10 +27,10 @@ cd CloudFlare-ImgBed
 
 ### 3. Install Dependencies
 
-Switch to the project root directory and run `npm install` to install required dependencies:
+Run the following command from the project root:
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 4. Start Service

@@ -57,7 +57,7 @@
 | `uploadChannel` | string | 否 | `telegram` | 上传渠道：`telegram`、`cfr2`、`s3`、`discord`、`huggingface`、`webdav` |
 | `channelName` | string | 否 | - | 指定渠道名称（多渠道场景），可通过 `/api/channels` 获取可用列表 |
 | `serverCompress` | boolean | 否 | `true` | 服务端压缩（仅 Telegram 渠道图片） |
-| `autoRetry` | boolean | 否 | `true` | 失败时自动切换渠道重试 |
+| `autoRetry` | boolean | 否 | `true` | 渠道上传失败时自动重试并尝试其他渠道。数据库写入失败时不重传文件 |
 | `uploadNameType` | string | 否 | `default` | 命名方式：`default`（前缀_原名）、`index`（仅前缀）、`origin`（仅原名）、`short`（短链接） |
 | `returnFormat` | string | 否 | `default` | 链接格式：`default`（`/file/id`）、`full`（完整链接） |
 | `responseFormat` | string | 否 | `array` | JSON 结构：`array`（默认数组）、`object`（单文件对象） |

@@ -57,7 +57,7 @@ Upload a file directly via the `/upload` endpoint. Suitable for small files.
 | `uploadChannel` | string | No | `telegram` | Storage channel: `telegram`, `cfr2`, `s3`, `discord`, `huggingface`, `webdav` |
 | `channelName` | string | No | - | Specific channel name (multi-channel scenarios). Get available list via `/api/channels` |
 | `serverCompress` | boolean | No | `true` | Server-side compression (Telegram channel images only) |
-| `autoRetry` | boolean | No | `true` | Auto-retry with another channel on failure |
+| `autoRetry` | boolean | No | `true` | Retry a failed upload on the same channel, then try other channels. Database write failures do not trigger a reupload |
 | `uploadNameType` | string | No | `default` | Naming: `default` (prefix_original), `index` (prefix only), `origin` (original only), `short` (short link) |
 | `returnFormat` | string | No | `default` | Link format: `default` (`/file/id`), `full` (full URL) |
 | `responseFormat` | string | No | `array` | JSON shape: `array` (default), `object` (single file object) |

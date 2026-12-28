@@ -1,5 +1,5 @@
 // Refresh the two public avatar walls linked from the project README.
-// Run with Node.js 22: node scripts/sync-community.mjs
+// Run with Node.js 24 LTS: node scripts/sync-community.mjs
 import { writeFile } from 'node:fs/promises'
 
 async function readWall(url) {
