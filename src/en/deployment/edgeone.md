@@ -51,6 +51,8 @@ EdgeOne Makers reads and writes D1 data through the REST API, which is subject t
 | `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) runs daily at 02:00 UTC by default. Enter a five-field Cron expression in UTC with at least 24 hours between runs, or `off` to disable cleanup | Optional |
 | `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the AI encryption key | Optional |
 
+Anyone with access to production environment variables in Makers can read the database credentials and site secrets.
+
 ### EDGEONE_VARS Format {#edgeone-vars}
 
 You can manage most settings in the dashboard. If you need [environment variables](/en/config/environment), add a GitHub Secret named `EDGEONE_VARS` and enter them as a single JSON object.
@@ -71,9 +73,11 @@ For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-
 4. Optionally enter a project name for this run. Leave it blank to use the `EDGEONE_PROJECT_NAME` secret or the default name
 5. Click "Run workflow" to start deployment
 
-If the database check fails, verify your [**GitHub Secrets**](https://cfbed.sanyue.de/en/deployment/edgeone.html#github-secrets) and database permissions. If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
+If the database check fails, verify your [GitHub Secrets](#github-secrets) and database permissions.
 
 After deployment, open your site using the URL shown in the EdgeOne Makers console or your custom domain.
+
+Rerun the deployment workflow after changing GitHub Secrets or the cloud function region.
 
 ## 🚀 Next Steps
 

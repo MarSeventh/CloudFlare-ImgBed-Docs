@@ -51,6 +51,8 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 | `MAINTENANCE_CRON` | 默认每天 UTC 02:00 [清理到期文件](/config/upload#expiry-cleanup)。填写五段式 Cron 表达式（UTC）可调整时间，两次执行至少间隔 24 小时。填 `off` 可关闭 | 可选 |
 | `EDGEONE_VARS` | [站点环境变量](#edgeone-vars)，如 AI 加密密钥 | 可选 |
 
+有权查看 Makers 生产环境变量的成员可以读取数据库凭据和站点密钥。
+
 ### EDGEONE_VARS 格式说明 {#edgeone-vars}
 
 大部分设置可在管理后台修改。如需配置[站点环境变量](/config/environment)，请将它们写成一个 JSON 对象，保存到 GitHub Secret `EDGEONE_VARS` 中。
@@ -71,9 +73,11 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 4. 可选填写本次部署的项目名，留空时使用 GitHub Secrets 中的 `EDGEONE_PROJECT_NAME` 或默认名称
 5. 点击 "Run workflow" 开始部署
 
-如果数据库检查失败，请核对 [**GitHub Secrets**](https://cfbed.sanyue.de/deployment/edgeone.html#github-secrets) 和数据库权限。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
+如果数据库检查失败，请核对 [GitHub Secrets](#github-secrets) 和数据库权限。
 
 部署成功后，可通过 EdgeOne Makers 控制台提供的地址或自定义域名访问图床。
+
+修改 GitHub Secrets 或云函数部署区域后，请重新运行部署工作流。
 
 ## 🚀 下一步
 
