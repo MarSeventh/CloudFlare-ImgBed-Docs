@@ -57,13 +57,6 @@ Choose either D1 or KV. We recommend D1.
 4. Enter database name: `img_d1` (recommended name)
 5. Click "Add"
 
-#### Initialize D1 Database
-
-1. After creation, click to enter the database details page
-2. Select the "Console" tab
-3. Paste and execute the content below the comments in the SQL input box. (see [project repository](https://github.com/MarSeventh/CloudFlare-ImgBed/blob/main/database/init.sql))
-4. Click "Execute"
-
 #### Bind D1 to Project
 
 1. Return to your Pages project
@@ -73,6 +66,8 @@ Choose either D1 or KV. We recommend D1.
    - **Variable name**: `img_d1` (must be this name)
    - **D1 database**: Select the database you just created
 5. Click "Save"
+
+After you redeploy, the first visit to your site automatically initializes or upgrades the D1 database.
 
 ### 3.2 KV Database Configuration
 

@@ -146,6 +146,7 @@ In "File Management" → "Link Format", choose the title (file name) or image de
 ### System Status
 
 - **Storage Statistics**: View file counts, storage usage, and channel distribution
+- **Database Status**: Check the database type, track upgrade progress, and retry failed upgrades
 - **Upload Trends**: View upload trends by date, channel type, or channel name
 - **Channel Capacity**: Configure capacity thresholds for R2, S3, and WebDAV channels
 

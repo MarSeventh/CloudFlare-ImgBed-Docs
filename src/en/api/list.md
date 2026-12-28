@@ -5,8 +5,8 @@ The List API supports retrieving file lists from CloudFlare ImgBed.
 ## Basic Information
 
 - **Endpoint**: `/api/manage/list`
-- **Method**: `GET`
-- **Authentication**: File queries and statistics require `list`. Rebuilding the index and clearing pending changes require `manage`.
+- **Method**: `GET` for all operations except retrying a database upgrade, which uses `POST`.
+- **Authentication**: Requires `list` or `manage` depending on the operation.
 - **Content Type**: `application/json`
 
 ## Request Parameters
@@ -30,7 +30,7 @@ The List API supports retrieving file lists from CloudFlare ImgBed.
 | `accessStatus` | string | No | `""` | Access status filter, multiple values separated by comma: `normal` (accessible), `blocked` (blocked) |
 | `label` | string | No | `""` | Content review filter, multiple values separated by comma: `normal` (normal), `teen` (12+ content), `adult` (adult content) |
 | `fileType` | string | No | `""` | File type filter, multiple values separated by comma: `image` (images), `video` (videos), `audio` (audio), `other` (other) |
-| `action` | string | No | `""` | Special operations: `rebuild`, `info`, `merge-operations`, `delete-operations`, `index-storage-stats` |
+| `action` | string | No | `""` | Select a [special operation](#special-operations) or leave blank to list files (requires `list`) |
 
 ## Feature Description
 
@@ -131,11 +131,13 @@ Returns: whitelist + images + Telegram channel + normal access status files
 
 ### Special Operations
 
-All databases support `info`. The other index operations apply only to KV. D1 and SQLite query file records directly.
+Index maintenance applies only to KV.
 
 | `action` | Purpose | Required permission |
 | --- | --- | --- |
-| `info` | View index status and file statistics | `list` |
+| `info` | View database status, index status, and file statistics | `list` |
+| `database-status` | Check the database type, version, and upgrade progress | `list` |
+| `database-retry` | Retry a database upgrade | `manage` |
 | `index-storage-stats` | Check how much storage the index uses | `list` |
 | `merge-operations` | Apply pending file changes to the index. Listing files also does this automatically. | `list` |
 | `rebuild` | Rebuild the index from file records in the background | `manage` |
@@ -208,6 +210,8 @@ If an image has a saved description, it appears in `metadata.Description`.
   "message": "Detailed error message"
 }
 ```
+
+If you receive `503 DATABASE_UPGRADING`, wait the number of seconds specified in the `Retry-After` header before retrying.
 
 ## Examples
 

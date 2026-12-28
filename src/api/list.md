@@ -5,8 +5,8 @@
 ## 基本信息
 
 - **端点**：`/api/manage/list`
-- **方法**：`GET`
-- **认证**：查询文件列表和统计信息需要 `list` 权限，重建索引和清空待合并记录需要 `manage` 权限
+- **方法**：`GET`，仅重试数据库升级使用 `POST`
+- **认证**：根据操作需要 `list` 或 `manage` 权限
 - **内容类型**：`application/json`
 
 ## 请求参数
@@ -30,7 +30,7 @@
 | `accessStatus` | string | 否 | `""` | 访问状态筛选，多个值用逗号分隔：`normal`（正常）、`blocked`（已屏蔽） |
 | `label` | string | 否 | `""` | 审查结果筛选，多个值用逗号分隔：`normal`（正常）、`teen`（12+内容）、`adult`（成人内容） |
 | `fileType` | string | 否 | `""` | 文件类型筛选，多个值用逗号分隔：`image`（图片）、`video`（视频）、`audio`（音频）、`other`（其他） |
-| `action` | string | 否 | `""` | 特殊操作：`rebuild`、`info`、`merge-operations`、`delete-operations`、`index-storage-stats` |
+| `action` | string | 否 | `""` | 指定[特殊操作](#特殊操作)，留空时查询文件列表（需 `list` 权限） |
 
 ## 功能说明
 
@@ -131,11 +131,13 @@
 
 ### 特殊操作
 
-所有数据库均支持 `info`。其余索引维护操作仅适用于 KV，D1 和 SQLite 直接查询文件记录。
+索引维护操作仅适用于 KV。
 
 | `action` | 用途 | 所需权限 |
 | --- | --- | --- |
-| `info` | 查看索引状态和文件统计 | `list` |
+| `info` | 查看数据库状态、索引状态和文件统计 | `list` |
+| `database-status` | 查询数据库类型、版本和升级进度 | `list` |
+| `database-retry` | 重试数据库升级 | `manage` |
 | `index-storage-stats` | 查看索引占用的存储空间 | `list` |
 | `merge-operations` | 将待处理的文件变更合并到索引中。查询文件列表时也会自动合并 | `list` |
 | `rebuild` | 在后台根据文件记录重建索引 | `manage` |
@@ -209,6 +211,8 @@
   "message": "详细错误信息"
 }
 ```
+
+若收到 `503 DATABASE_UPGRADING`，请按响应头 `Retry-After` 指定的秒数等待后重试。
 
 ## 示例
 
