@@ -1,6 +1,6 @@
 # EdgeOne Makers 部署
 
-EdgeOne Makers 是腾讯云提供的 Serverless 部署平台，适合希望使用腾讯云边缘网络的用户。
+EdgeOne Makers 部署使用腾讯云云函数，**单个文件最大 6 MB（6,000,000 字节），不支持分片上传**。
 
 ## 📂 第一步：Fork 项目
 

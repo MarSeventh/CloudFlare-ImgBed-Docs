@@ -1,6 +1,6 @@
 # EdgeOne Makers Deployment
 
-EdgeOne Makers is Tencent Cloud’s serverless deployment platform for users who want to run ImgBed on its edge network.
+EdgeOne Makers deployments use Tencent Cloud Functions and **limit each file to 6 MB (6,000,000 bytes)**. Chunked uploads are unavailable.
 
 ## 📂 Step 1: Fork the Project
 
