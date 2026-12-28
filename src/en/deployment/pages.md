@@ -67,8 +67,6 @@ Choose either D1 or KV. We recommend D1.
    - **D1 database**: Select the database you just created
 5. Click "Save"
 
-After you redeploy, the first visit to your site automatically initializes or upgrades the D1 database.
-
 ### 3.2 KV Database Configuration
 
 #### Create KV Namespace
