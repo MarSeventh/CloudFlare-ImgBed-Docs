@@ -49,7 +49,14 @@ const providers: { name: string; icon: string; darkIcon?: string }[] = [
             <li v-for="provider in providers" :key="provider.icon">
               <span class="home-storage-icon" :class="`storage-icon-${provider.icon}`" aria-hidden="true">
                 <img
-                  class="home-storage-logo"
+                  class="home-storage-logo monochrome"
+                  :src="withBase(`/images/providers/${provider.icon}.svg`)"
+                  alt=""
+                  width="24"
+                  height="24"
+                />
+                <img
+                  class="home-storage-logo brand"
                   :class="{ 'light-icon': provider.darkIcon }"
                   :src="withBase(`/images/providers/${provider.icon}.svg`)"
                   alt=""
@@ -58,7 +65,7 @@ const providers: { name: string; icon: string; darkIcon?: string }[] = [
                 />
                 <img
                   v-if="provider.darkIcon"
-                  class="home-storage-logo dark-icon"
+                  class="home-storage-logo brand dark-icon"
                   :src="withBase(`/images/providers/${provider.darkIcon}.svg`)"
                   alt=""
                   width="24"

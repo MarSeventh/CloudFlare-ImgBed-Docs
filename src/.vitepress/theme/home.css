@@ -236,17 +236,62 @@
 .home-storage { display: flex; align-items: center; gap: 32px; max-width: 1152px; margin: auto; padding: 32px 0; }
 .home-storage > p { flex-shrink: 0; font-size: 13px; font-weight: 450; letter-spacing: .025em; }
 .home-storage ul { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 20px; padding: 0; list-style: none; }
-.home-storage li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 550; letter-spacing: -.2px; white-space: nowrap; filter: grayscale(1) brightness(.77); transition: filter .25s, color .25s; }
-.dark .home-storage li { filter: grayscale(1) brightness(1.28); }
-.imgbed-home .home-storage li:hover { filter: none; color: var(--home-ink); }
+.home-storage li {
+  --logo-gray: .51;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -.2px;
+  white-space: nowrap;
+  color: #636975;
+  transition: color .25s;
+}
+.dark .home-storage li { --logo-gray: .75; color: #f8f8f8; }
 html:not(.dark) .home-storage-logo.dark-icon,
 .dark .home-storage-logo.light-icon { display: none; }
+.home-storage-icon {
+  --storage-logo-width: 26px;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+  flex: none;
+  width: 40px;
+  height: 28px;
+}
+
 /* Optical sizes compensate for wide wordmarks and dense, nearly square symbols. */
-.home-storage-icon { --storage-logo-width: 26px; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 28px; }
 .storage-icon-cloudflare { --storage-logo-width: 32px; }
 .storage-icon-aws { --storage-logo-width: 28px; }
 .storage-icon-hugging-face { --storage-logo-width: 22px; }
-.home-storage-logo { flex: none; max-width: none; width: var(--storage-logo-width); height: 26px; object-fit: contain; }
+.home-storage-logo {
+  grid-area: 1 / 1;
+  max-width: none;
+  width: var(--storage-logo-width);
+  height: 26px;
+  object-fit: contain;
+  transition: opacity .2s ease;
+}
+
+/* Crossfade the two images without interpolating through inverted colors. */
+.home-storage-logo.monochrome { filter: brightness(0) invert(var(--logo-gray)); }
+.storage-icon-hugging-face .monochrome {
+  filter: grayscale(1) brightness(.7) contrast(.86);
+}
+.dark .storage-icon-hugging-face .monochrome {
+  filter: grayscale(1) contrast(1.6) brightness(var(--logo-gray));
+}
+.home-storage-logo.brand {
+  opacity: 0;
+  mix-blend-mode: plus-lighter;
+}
+
+@media (hover: hover) {
+  .imgbed-home .home-storage li:hover { color: var(--home-ink); }
+  .home-storage li:hover .monochrome { opacity: 0; }
+  .home-storage li:hover .brand { opacity: 1; }
+}
 
 .home-section-wrap {
   max-width: 1280px;
