@@ -23,7 +23,7 @@ https://your.imgbed.domain/dav/
 
 ## 部署配置
 
-在管理后台进入[其他设置 → WebDAV](/config/other#webdav)，启用服务并设置用户名、密码和上传渠道。
+在管理后台进入 ["其他设置" → "WebDAV"](/config/other#webdav)，启用服务并设置用户名、密码和上传渠道。
 
 ## 使用方式
 
@@ -38,8 +38,8 @@ https://your.imgbed.domain/dav/
 可以使用任何支持 WebDAV 的客户端连接：
 
 **Windows 资源管理器**：
-1. 打开"此电脑"
-2. 右键选择"添加网络位置"
+1. 打开 "此电脑"
+2. 右键选择 "添加网络位置"
 3. 输入 WebDAV 端点地址
 4. 输入用户名和密码
 

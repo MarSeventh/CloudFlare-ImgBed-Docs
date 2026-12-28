@@ -1,6 +1,6 @@
 # Cloudflare Workers Deployment
 
-Cloudflare Workers deployment is an alternative serverless deployment method alongside Pages. Compared to Pages, Workers offers more flexible routing control and higher customizability, suitable for users who need fine-grained control over the deployment process.
+Cloudflare Workers offers more features than Pages, including scheduled tasks, making it a good fit for users who want the full ImgBed experience.
 
 ## 📂 Step 1: Fork the Project
 
@@ -11,35 +11,25 @@ Cloudflare Workers deployment is an alternative serverless deployment method alo
 ### 2.1 Get API Token and Account ID
 
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and **save the Account ID** from the right sidebar on the home page
-2. Open [API Tokens](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) and click **Create Token**
-3. Select the **Edit Cloudflare Workers** template
-4. If you use D1, make sure the token has **D1 Edit** permission for the target account. Create the token and **save it**
+2. Open [API Tokens](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) and click "Create Token"
+3. Select the "Edit Cloudflare Workers" template
+4. Under "Account policy", select the account where you'll deploy the Worker. Keep the template permissions and add "D1 Edit". Create the token and **save it**
 
 ### 2.2 Choose a Database (Optional)
 
-ImgBed supports D1 and KV. D1 is the default.
+::: tip Choosing a Database
+Choose either D1 or KV. We recommend D1.
+:::
 
-| Feature | D1 Database | KV Database |
-|---------|-------------|-------------|
-| Read/Write Performance | Lower | High |
-| Free Quota | More | Less |
+#### D1 Database (Default)
 
-#### D1 Database
-
-You can skip database creation. To use an existing database, select it under **Storage & Databases → D1 SQL Database** in the Cloudflare dashboard and **save its ID**.
+You can skip database creation. To use an existing database, select it under "Storage & Databases" → "D1 SQL Database" in the Cloudflare dashboard and **save its ID**.
 
 #### KV Database
 
 1. In Dashboard, select "Storage & Databases" → "Workers KV"
 2. Click "Create instance", name it `img_url`
 3. After creation, **save the Namespace ID**
-
-### 2.3 Create R2 Bucket (Optional)
-
-If you need to use the R2 storage channel:
-
-1. In Dashboard, select "Storage & Databases" → "R2 Object Storage"
-2. Click "Create bucket", **save the bucket name**
 
 ## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
@@ -51,7 +41,7 @@ If you need to use the R2 storage channel:
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID | ✅ Required |
 | `D1_DATABASE_ID` | Enter the database ID to select a specific D1 database or keep using it after renaming your Worker | Optional |
 | `KV_NAMESPACE_ID` | Enter the namespace ID to use KV | Optional |
-| `R2_BUCKET_NAME` | R2 Bucket name | Optional |
+| `R2_BUCKET_NAME` | [R2 bucket](/en/config/upload#r2) name | Optional |
 | `WORKER_NAME` | Worker name (default `cloudflare-imgbed`) | Optional |
 | `WORKER_VARS` | [Worker environment variables](#worker-vars), such as the AI encryption key | Optional |
 | `WRANGLER_CONFIG` | [Additional Wrangler settings](#wrangler-config), such as logging | Optional |
@@ -96,14 +86,14 @@ To disable access through `workers.dev`, first set up a custom domain or route, 
 
 ## 🚀 Step 4: Run Deployment
 
-1. Go to the **Actions** page of your forked repository
-2. Select **Deploy to Cloudflare Workers** on the left
-3. Click **Run workflow**
+1. Go to the "Actions" page of your forked repository
+2. Select "Deploy to Cloudflare Workers" on the left
+3. Click "Run workflow"
 4. Select the branch to deploy (default `main`)
 5. Optionally modify the Worker name (priority: manual input > `WORKER_NAME` Secret > `cloudflare-imgbed`)
-6. Click **Run workflow** to start deployment
+6. Click "Run workflow" to start deployment
 
-A warning in **Configure maintenance schedule** means the Worker was deployed, but the schedule may not have taken effect. Check the Cron expression, API token permissions and Cron Trigger quota, then rerun the workflow. If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
+A warning in "Configure maintenance schedule" means the Worker was deployed, but the schedule may not have taken effect. Check the Cron expression, API token permissions and Cron Trigger quota, then rerun the workflow. If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
 
 After deployment, access your site through your custom domain or `https://<worker-name>.<account-subdomain>.workers.dev` if enabled.
 

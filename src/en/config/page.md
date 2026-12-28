@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Page Settings
 
-Go to **System Settings → Page Settings** to customize your site, set upload defaults and choose backgrounds for the upload page and admin panel.
+Go to "System Settings" → "Page Settings" to customize your site, set upload defaults and choose backgrounds for the upload page and admin panel.
 
 ## Global Settings {#global}
 

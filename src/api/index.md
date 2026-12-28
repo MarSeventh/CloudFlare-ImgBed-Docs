@@ -38,7 +38,7 @@ https://your.domain
 
 ### API Token 获取
 
-用户可以在 CloudFlare ImgBed 的“管理界面 → 系统设置 → 安全设置 → API Token 管理”中生成 API Token。Token 只会在创建时完整显示一次，请及时妥善保存。
+用户可以在 CloudFlare ImgBed 的 "管理界面" → "系统设置" → "安全设置" → "API Token 管理" 中生成 API Token。Token 只会在创建时完整显示一次，请及时妥善保存。
 
 ::: warning 注意
 尽量根据所需操作设置 Token 的权限，避免使用过于宽泛的权限。

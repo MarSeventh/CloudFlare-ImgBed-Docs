@@ -40,7 +40,7 @@ Common fields:
 | Field | Type | Description |
 |-------|------|-------------|
 | `src` | string | File access path. By default it does not include the domain, for example `/file/abc123_image.jpg`; with `returnFormat=full`, it returns a full URL for the current site |
-| `publicUrl` | string | Optional. If you set **Default URL Prefix** in [Page Settings → Global Settings](/en/config/page#global), successful uploads and chunk merges return that prefix followed by the file ID. |
+| `publicUrl` | string | Optional. If you set "Default URL Prefix" in ["Page Settings" → "Global Settings"](/en/config/page#global), successful uploads and chunk merges return that prefix followed by the file ID. |
 | `expiresAt` | number | Optional. Expiry time in milliseconds when the file has an expiry |
 
 ## Basic Upload

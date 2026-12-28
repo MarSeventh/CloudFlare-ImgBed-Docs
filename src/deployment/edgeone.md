@@ -10,9 +10,9 @@ EdgeOne Makers 是腾讯云提供的 Serverless 部署平台，适合希望使�
 
 ### 2.1 获取 API Token
 
-1. 登录 EdgeOne Makers 控制台（[国际站](https://console.tencentcloud.com/edgeone/makers?tab=settings) / [国内站](https://console.cloud.tencent.com/edgeone/makers?tab=settings)），进入 **API Token**
-2. 点击 **创建 API Token**，填写描述并选择有效期
-3. 点击 **提交**，**保存生成的 Token**
+1. 登录 EdgeOne Makers 控制台（[国际站](https://console.tencentcloud.com/edgeone/makers?tab=settings) / [国内站](https://console.cloud.tencent.com/edgeone/makers?tab=settings)），进入 "API Token"
+2. 点击 "创建 API Token"，填写描述并选择有效期
+3. 点击 "提交"，**保存生成的 Token**
 
 ### 2.2 创建数据库
 
@@ -20,18 +20,18 @@ Turso 和 Cloudflare D1 二选一。
 
 #### Turso 数据库（推荐） {#turso-数据库}
 
-1. 登录 [Turso 控制台](https://app.turso.tech/)，点击 **Create Database**
+1. 登录 [Turso 控制台](https://app.turso.tech/)，点击 "Create Database"
 2. 填写数据库名称，选择区域并创建
-3. 在数据库详情页复制 **Database URL**，以 `libsql://` 或 `https://` 开头
-4. 点击 **Create Token**，创建允许读写该库的令牌，**保存生成的 Token**
+3. 在数据库详情页复制 "Database URL"，以 `libsql://` 或 `https://` 开头
+4. 点击 "Create Token"，创建允许读写该库的令牌，**保存生成的 Token**
 
 #### Cloudflare D1 数据库
 
 EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](https://developers.cloudflare.com/fundamentals/api/reference/limits/)约束。
 
 1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，**记录账户 ID**
-2. 进入 **存储和数据库 → D1 SQL 数据库**，创建数据库并**记录数据库 ID**
-3. 打开 [API 令牌](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) 页面，创建自定义令牌，授予目标账户 **D1 编辑** 权限，**保存生成的 Token**
+2. 进入 "存储和数据库" → "D1 SQL 数据库"，创建数据库并**记录数据库 ID**
+3. 打开 [API 令牌](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) 页面，创建自定义令牌。在 "账户策略" 中选择 D1 数据库所在的账户，添加 "D1 编辑" 权限并**保存生成的 Token**
 
 ## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
@@ -65,11 +65,11 @@ EdgeOne Makers 通过 REST API 读写 D1，受 [Cloudflare API 频率限制](htt
 
 ## 🚀 第四步：运行部署
 
-1. 进入 Fork 仓库的 **Actions** 页面
-2. 在左侧选择 **Deploy to EdgeOne Makers**
-3. 点击 **Run workflow**，选择要部署的分支（默认 `main`）
+1. 进入 Fork 仓库的 "Actions" 页面
+2. 在左侧选择 "Deploy to EdgeOne Makers"
+3. 点击 "Run workflow"，选择要部署的分支（默认 `main`）
 4. 可选填写本次部署的项目名，留空时使用 GitHub Secrets 中的 `EDGEONE_PROJECT_NAME` 或默认名称
-5. 点击 **Run workflow** 开始部署
+5. 点击 "Run workflow" 开始部署
 
 如果数据库检查失败，请核对 [**GitHub Secrets**](https://cfbed.sanyue.de/deployment/edgeone.html#github-secrets) 和数据库权限。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
 

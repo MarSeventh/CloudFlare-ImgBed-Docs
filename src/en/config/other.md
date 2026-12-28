@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Other Settings
 
-Go to **System Settings → Other Settings** to manage telemetry, Cloudflare cache purges, the random image API, public galleries and WebDAV.
+Go to "System Settings" → "Other Settings" to manage telemetry, Cloudflare cache purges, the random image API, public galleries and WebDAV.
 
 ## Remote Telemetry {#telemetry}
 
@@ -29,7 +29,7 @@ Enable the [Random Image API](/en/api/random) and specify which directories it c
 
 ## Public Gallery
 
-Enable public browsing to let visitors view images without signing in. In **Open Directory**, list paths separated by commas, such as `img/gallery,img/wallpapers`. The leading slash is optional. Visitors can open the first gallery at `/browse/img/gallery`.
+Enable public browsing to let visitors view images without signing in. In "Open Directory", list paths separated by commas, such as `img/gallery,img/wallpapers`. The leading slash is optional. Visitors can open the first gallery at `/browse/img/gallery`.
 
 ## WebDAV
 

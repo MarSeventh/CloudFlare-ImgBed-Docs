@@ -8,14 +8,14 @@
 
 ### 自动更新 {#auto-update}
 
-1. 在 Fork 仓库的 **Settings → General → Features** 中勾选 **Issues**，以便接收兼容性更新通知。
-2. 进入 **Actions**，选择 **Upstream Sync**，点击 **Enable workflow**。
+1. 在 Fork 仓库的 "Settings" → "General" → "Features" 中勾选 "Issues"，以便接收兼容性更新通知。
+2. 进入 "Actions"，选择 "Upstream Sync"，点击 "Enable workflow"。
 
-**Upstream Sync** 每天检查一次上游仓库，有新提交时自动同步到 `main`。如遇需要确认的兼容性更新，工作流会暂停同步并创建 Issue。请按通知完成准备工作，再手动运行 **Upstream Sync**，勾选确认选项后继续更新。
+"Upstream Sync" 每天检查一次上游仓库，有新提交时自动同步到 `main`。如遇需要确认的兼容性更新，工作流会暂停同步并创建 Issue。请按通知完成准备工作，再手动运行 "Upstream Sync"，勾选确认选项后继续更新。
 
 ### 手动更新
 
-在 Fork 仓库中切换到 `main` 分支，点击 **Sync fork → Update branch**。
+在 Fork 仓库中切换到 `main` 分支，点击 "Sync fork" → "Update branch"。
 
 ![同步更新](/images/deployment/sync-fork.png)
 

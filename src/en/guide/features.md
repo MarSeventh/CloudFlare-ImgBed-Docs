@@ -47,7 +47,7 @@ Exact limits and costs depend on the current policies of the selected provider a
 - **HTML**: `<img src="image URL" alt="alt text">` format
 - **BBCode**: `[img]image link[/img]` format
 
-In **File Management → Link Format**, choose the title (file name) or image description as alt text for Markdown and HTML links. The title is the default.
+In "File Management" → "Link Format", choose the title (file name) or image description as alt text for Markdown and HTML links. The title is the default.
 
 ### Smart Features
 

@@ -40,7 +40,7 @@
 | 字段名 | 类型 | 说明 |
 |--------|------|------|
 | `src` | string | 文件访问路径。默认不包含域名，如 `/file/abc123_image.jpg`；使用 `returnFormat=full` 时返回当前站点完整链接 |
-| `publicUrl` | string | 可选。在[网页设置 → 全局设置](/config/page#global)中设置默认 URL 前缀后，普通上传或分块合并成功时返回该前缀与文件 ID 拼接的公开访问链接。 |
+| `publicUrl` | string | 可选。在 ["网页设置" → "全局设置"](/config/page#global) 中设置 "默认 URL 前缀"后，普通上传或分块合并成功时返回该前缀与文件 ID 拼接的公开访问链接。 |
 | `expiresAt` | number | 可选。文件设置了有效期时返回到期时间（毫秒时间戳） |
 
 ## 普通上传

@@ -23,7 +23,7 @@ https://your.imgbed.domain/dav/
 
 ## Deployment Configuration
 
-In the admin panel, go to [Other Settings → WebDAV](/en/config/other#webdav), enable the service and set the username, password and upload channel.
+In the admin panel, go to ["Other Settings" → "WebDAV"](/en/config/other#webdav), enable the service and set the username, password and upload channel.
 
 ## Usage
 

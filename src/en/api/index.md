@@ -38,7 +38,7 @@ Management endpoints also accept an authenticated admin session, while the Uploa
 
 ### API Token Generation
 
-Generate API Tokens under **Admin Panel → System Settings → Security Settings → API Token Management**. A Token is shown in full only once when it is created, so store it securely at that time.
+Generate API Tokens under "Admin Panel" → "System Settings" → "Security Settings" → "API Token Management". A Token is shown in full only once when it is created, so store it securely at that time.
 
 ::: warning Notice
 Try to set Token permissions according to the required operations, and avoid using overly broad permissions.

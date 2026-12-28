@@ -1,10 +1,10 @@
 # Environment Variables
 
-You can configure most features under **System Settings** in the admin panel. Only a few settings, such as the AI encryption secret and the maintenance schedule, require environment variables.
+You can configure most features under "System Settings" in the admin panel. Only a few settings, such as the AI encryption secret and the maintenance schedule, require environment variables.
 
 ## Where to set variables
 
-- **Cloudflare Pages** — Open **Settings → Variables and Secrets** in your project. Choose the production or preview environment, then redeploy.
+- **Cloudflare Pages** — Open "Settings" → "Variables and Secrets" in your project. Choose the production or preview environment, then redeploy.
 - **Cloudflare Workers and EdgeOne Makers** — In GitHub Secrets, put site variables in [`WORKER_VARS`](/en/deployment/worker#worker-vars) for Workers or [`EDGEONE_VARS`](/en/deployment/edgeone#edgeone-vars) for Makers. Run the deployment workflow again after making changes.
 - **Docker** — Add variables to the service's `environment` section in `docker-compose.yml` and recreate the container.
 - **Manual deployment** — Set variables in the environment that starts the Node.js process, then restart it.

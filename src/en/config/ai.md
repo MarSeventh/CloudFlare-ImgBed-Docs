@@ -4,13 +4,13 @@ outline: [2, 3]
 
 # AI Settings
 
-Go to **System Settings → AI Settings** to connect a model provider and configure image tagging, descriptions, and text recognition.
+Go to "System Settings" → "AI Settings" to connect a model provider and configure image tagging, descriptions, and text recognition.
 
 ## Configure the Encryption Secret {#ai-secret}
 
 ImgBed uses `AI_CONFIG_SECRET` to encrypt provider API keys. Set it to a random string of at least 32 characters in your deployment environment, then redeploy.
 
-- **Cloudflare Pages**: Add a secret under **Variables and Secrets** for the target environment.
+- **Cloudflare Pages**: Add a secret under "Variables and Secrets" for the target environment.
 - **Cloudflare Workers**: Add the variable to [`WORKER_VARS`](/en/deployment/worker#worker-vars) with the type `secret`.
 - **EdgeOne Makers**: Add `AI_CONFIG_SECRET` to the [`EDGEONE_VARS` GitHub Secret](/en/deployment/edgeone#edgeone-vars) and redeploy.
 - **Docker**: Set the environment variable in `docker-compose.yml`.
@@ -41,7 +41,7 @@ All AI features share these settings.
 | Setting | Description | Default / Range |
 |---------|-------------|-----------------|
 | Maximum output tokens | Limits the length of each response | `8192`, range `64–8192` |
-| Structured output | The prompt requests JSON by default. **Native JSON** requires support from both the provider and the model | Use prompt |
+| Structured output | The prompt requests JSON by default. "Native JSON" requires support from both the provider and the model | Use prompt |
 | Provider timeout (ms) | Maximum wait for a single model call | `20000`, range `1000–20000` |
 | Maximum images per batch | Maximum number of images the frontend sends to the server in one request | `3`, range `1–3` |
 | Concurrent model calls | Maximum number of model requests the server can make at once within a batch | `2`, range `1–2` |

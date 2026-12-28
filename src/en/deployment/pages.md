@@ -1,6 +1,6 @@
 # Cloudflare Pages Deployment
 
-Cloudflare Pages is the recommended deployment method, offering free hosting, global CDN acceleration, and no server maintenance required.
+Cloudflare Pages is a good fit for light workloads if you prefer to deploy entirely through the web dashboard.
 
 ## 📂 Step 1: Fork the Project
 
@@ -11,9 +11,9 @@ Cloudflare Pages is the recommended deployment method, offering free hosting, gl
 ### 2.1 Access Cloudflare Dashboard
 
 1. Login to [Cloudflare Dashboard](https://dash.cloudflare.com/)
-2. Select the "Compute & AI" -> "Workers & Pages" from the left menu
+2. Select the "Compute & AI" → "Workers & Pages" from the left menu
 3. Click "Create application"
-4. At the bottom, under `Looking to deploy Pages?`, select "Get started"
+4. At the bottom, under "Looking to deploy Pages?", select "Get started"
 5. Click "Start with an existing Git repository"
 
 ![Create Pages Project](/images/deployment/pages-create.png)
@@ -43,45 +43,11 @@ Cloudflare Pages is the recommended deployment method, offering free hosting, gl
 
 ## 🗄️ Step 3: Configure Database
 
-The database is used to store file metadata and is a required component. You can choose between `KV` database and `D1` database. The comparison is shown in the table below. **Please choose one based on your usage scenario**.
-
-| Feature | KV Database | D1 Database |
-|---------|-------------|-------------|
-| Read/Write Performance | High | Lower |
-| Free Quota | Less | More |
-
-::: tip Important
-You only need to configure **one** of KV or D1 database, not both! Please choose the database type that suits your needs based on the table above.
+::: tip Choosing a Database
+Choose either D1 or KV. We recommend D1.
 :::
 
-### 3.1 KV Database Configuration
-
-#### Create KV Namespace
-
-1. In Cloudflare Dashboard, select "Storage & Databases"
-2. Click "Workers KV"
-3. Click "Create instance"
-4. Enter namespace name: `img_url` (recommended name)
-5. Click "Create"
-
-![Create KV Namespace](/images/deployment/kv-create.png)
-![Create KV Namespace](/images/deployment/kv-create-1.png)
-
-#### Bind KV to Project
-
-1. Return to your Pages project
-2. Select "Settings" → "Functions"
-3. Click "Add" → "KV namespace"
-4. Fill in binding information:
-   - **Variable name**: `img_url` (must be this name)
-   - **KV namespace**: Select the namespace you just created
-5. Click "Save"
-
-::: warning Note
-When binding KV, the variable name must be `img_url`, which is the preset variable name for the project. Incorrect naming will cause issues such as inability to access the admin interface.
-:::
-
-### 3.2 D1 Database Configuration
+### 3.1 D1 Database Configuration (Recommended)
 
 #### Create D1 Database
 
@@ -101,12 +67,39 @@ When binding KV, the variable name must be `img_url`, which is the preset variab
 #### Bind D1 to Project
 
 1. Return to your Pages project
-2. Select "Settings" → "Functions"
+2. Select "Settings" → "Bindings"
 3. Click "Add" → "D1 database"
 4. Fill in binding information:
    - **Variable name**: `img_d1` (must be this name)
    - **D1 database**: Select the database you just created
 5. Click "Save"
+
+### 3.2 KV Database Configuration
+
+#### Create KV Namespace
+
+1. In Cloudflare Dashboard, select "Storage & Databases"
+2. Click "Workers KV"
+3. Click "Create instance"
+4. Enter namespace name: `img_url` (recommended name)
+5. Click "Create"
+
+![Create KV Namespace](/images/deployment/kv-create.png)
+![Create KV Namespace](/images/deployment/kv-create-1.png)
+
+#### Bind KV to Project
+
+1. Return to your Pages project
+2. Select "Settings" → "Bindings"
+3. Click "Add" → "KV namespace"
+4. Fill in binding information:
+   - **Variable name**: `img_url` (must be this name)
+   - **KV namespace**: Select the namespace you just created
+5. Click "Save"
+
+::: warning Note
+When binding KV, the variable name must be `img_url`, which is the preset variable name for the project. Incorrect naming will cause issues such as inability to access the admin interface.
+:::
 
 ## 🔄 Step 4: Redeploy
 

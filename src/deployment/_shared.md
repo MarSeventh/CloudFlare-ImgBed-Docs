@@ -1,11 +1,11 @@
 <!-- #region fork -->
 1. 访问 [CloudFlare ImgBed 项目](https://github.com/MarSeventh/CloudFlare-ImgBed)
-2. 点击右上角的 **Fork** 按钮
-3. 选择您的 GitHub 账户，点击 **Create fork**
+2. 点击右上角的 "Fork" 按钮
+3. 选择您的 GitHub 账户，点击 "Create fork"
 <!-- #endregion fork -->
 
 <!-- #region github-secrets -->
-在 Fork 仓库中进入 **Settings → Secrets and variables → Actions → Secrets**，点击 **New repository secret**，按下表逐项添加所需的 Secret。
+在 Fork 仓库中进入 "Settings" → "Secrets and variables" → "Actions" → "Secrets"，点击 "New repository secret"，按下表逐项添加所需的 Secret。
 <!-- #endregion github-secrets -->
 
 <!-- #region cloud-upload -->

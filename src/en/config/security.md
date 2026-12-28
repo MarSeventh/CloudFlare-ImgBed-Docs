@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Security Settings
 
-Go to **System Settings → Security Settings** to manage sign-in, API tokens, upload checks and file access.
+Go to "System Settings" → "Security Settings" to manage sign-in, API tokens, upload checks and file access.
 
 ## Authentication Management {#auth}
 
@@ -33,15 +33,15 @@ docker run -d -p 127.0.0.1:5000:5000/tcp \
   eugencepoi/nsfw_api:latest
 ```
 
-Enter the service URL in **API Path**, for example `https://nsfwjs.example.com`.
+Enter the service URL in "API Path", for example `https://nsfwjs.example.com`.
 
 ### Upload IP Management {#upload-ip}
 
-**Record Upload IP** is on by default. Turn it off and save to stop storing IP addresses and locations for new uploads. These uploads won't appear in the IP statistics under **User Management**. Existing records and IP blocks are unaffected.
+"Record Upload IP" is on by default. Turn it off and save to stop storing IP addresses and locations for new uploads. These uploads won't appear in the IP statistics under "User Management". Existing records and IP blocks are unaffected.
 
 #### IP Location Lookup
 
-With IP recording on, enable **IP Location Lookup** and select **Custom API**. The site sends the uploader’s IP address to the service you configure. Turning off recording also stops these requests and keeps your lookup settings for later.
+With IP recording on, enable "IP Location Lookup" and select "Custom API". The site sends the uploader’s IP address to the service you configure. Turning off recording also stops these requests and keeps your lookup settings for later.
 
 - **API Path** — Enter the service URL, for example `https://api.example.com/ip`.
 - **Query Parameters** — Use `{ip}` for the uploader’s IP address. For example, a parameter named `ip` with the value `{ip}` produces `https://api.example.com/ip?ip=192.0.2.1`.
@@ -70,7 +70,7 @@ If the lookup fails or none of the configured fields return a value, the upload 
 - **Allowed Sizes**: Leave empty to allow any valid dimensions, or enter comma-separated combinations such as `320xauto,autox480,1280x720`. Here, `auto` leaves that dimension unrestricted, while numeric dimensions must be from `1` to `4096`
 
 ::: warning Notice
-Cloudflare Pages deployments must also enable image transformations in the Cloudflare Dashboard under **Build → Media → Images → Transformations**. URL-based image transformations do not support `pages.dev` domains; bind a custom domain managed by Cloudflare to the Pages project before using this feature.
+Cloudflare Pages deployments must also enable image transformations in the Cloudflare Dashboard under "Build" → "Media" → "Images" → "Transformations". URL-based image transformations do not support `pages.dev` domains; bind a custom domain managed by Cloudflare to the Pages project before using this feature.
 :::
 
 ### Session Security Policy

@@ -139,7 +139,7 @@ Optimization:
 - Edit model IDs directly in the list and save each provider and its models from the dialog. You can configure up to 16 providers and 256 models in total
 - Search by provider name or model ID under **Image Tag Recognition**. Set the output token limit and structured output mode for all models under **Advanced settings**
 - Notifications now appear at the top of the page and group repeated messages. You can keep working while tracking progress when copying links from a folder, downloading files in bulk, or uploading large files
-- After a batch move or deletion, select **Details** to see why some files failed and which ones you can retry
+- After a batch move or deletion, select "Details" to see why some files failed and which ones you can retry
 
 Fix Bugs:
 
@@ -521,7 +521,7 @@ Documentation:
 
 Add Features:
 - Added a “Reset announcement read status” option to announcement settings. Users who already acknowledged an announcement will see it again on their next visit after its content changes or an administrator manually refreshes it
-- Announcements are now marked as acknowledged only after the user clicks “Got it”, recording the acknowledgement time and announcement version while remaining compatible with the legacy first-visit marker
+- Announcements are now marked as acknowledged only after the user clicks "Got it", recording the acknowledgement time and announcement version while remaining compatible with the legacy first-visit marker
 
 Security:
 - Enhance target URL validation for the fetchRes interface

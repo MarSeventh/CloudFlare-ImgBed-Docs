@@ -1,7 +1,6 @@
 # Cloudflare Pages 部署
 
-Cloudflare Pages 是推荐的部署方式，提供免费托管、全球 CDN 加速和无需服务器维护的优势。
-
+Cloudflare Pages 适合习惯通过网页控制台部署、日常使用量较小的用户。
 
 ## 📂 第一步：Fork 项目
 
@@ -12,9 +11,9 @@ Cloudflare Pages 是推荐的部署方式，提供免费托管、全球 CDN 加�
 ### 2.1 访问 Cloudflare Dashboard
 
 1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)
-2. 选择左侧菜单的 "计算和AI" -> "Workers & Pages"
+2. 选择左侧菜单的 "计算和AI" → "Workers & Pages"
 3. 点击 "创建应用程序"
-4. 在最下方 `Looking to deploy Pages? ` 选择 "Get started"
+4. 在最下方 "Looking to deploy Pages?" 选择 "Get started"
 5. 在 "导入现有 Git 存储库" 处点击 "开始使用"
 
 ![创建 Pages 项目](/images/deployment/pages-create.png)
@@ -44,45 +43,11 @@ Cloudflare Pages 是推荐的部署方式，提供免费托管、全球 CDN 加�
 
 ## 🗄️ 第三步：配置数据库
 
-数据库用于存储文件元数据，是必需的组件，可选数据库为 `KV` 数据库和 `D1` 数据库。两者对比如下表所示，根据自己使用场景**从其中选择一种配置即可**。
-
-| 特点 | KV 数据库 | D1 数据库 |
-|------|-----------|-----------|
-| 读写性能 | 高 | 较低 |
-| 免费额度 | 少 | 多 |
-
-::: tip 重要提示
-KV 数据库和 D1 数据库**只需要配置其中一个**即可，不需要同时配置两个！建议根据上表选择适合自己的数据库类型。
+::: tip 关于数据库选择
+D1 和 KV 二选一即可，推荐使用 D1 数据库。
 :::
 
-### 3.1 KV 数据库配置
-
-#### 创建 KV 命名空间
-
-1. 在 Cloudflare Dashboard 中选择 "存储和数据库"
-2. 点击 "Workers KV"
-3. 点击 "创建实例"
-4. 输入命名空间名称：`img_url`（建议使用此名称）
-5. 点击 "创建"
-
-![创建 KV 命名空间](/images/deployment/kv-create.png)
-![创建 KV 命名空间](/images/deployment/kv-create-1.png)
-
-#### 绑定 KV 到项目
-
-1. 返回您的 Pages 项目
-2. 选择 "设置" → "绑定"
-3. 点击 "添加" → "KV 命名空间"
-4. 填写绑定信息：
-   - **变量名称**：`img_url`（必须是这个名称）
-   - **KV 命名空间**：选择刚创建的命名空间
-5. 点击 "保存"
-
-::: warning 注意
-绑定 KV 时，变量名称必须为 `img_url`，这是项目预设的变量名，填错会出现无法进入管理界面等情况。
-:::
-
-### 3.2 D1 数据库配置
+### 3.1 D1 数据库配置（推荐）
 
 #### 创建 D1 数据库
 
@@ -108,6 +73,33 @@ KV 数据库和 D1 数据库**只需要配置其中一个**即可，不需要同
    - **变量名称**：`img_d1`（必须是这个名称）
    - **D1 数据库**：选择刚创建的数据库
 5. 点击 "保存"
+
+### 3.2 KV 数据库配置
+
+#### 创建 KV 命名空间
+
+1. 在 Cloudflare Dashboard 中选择 "存储和数据库"
+2. 点击 "Workers KV"
+3. 点击 "创建实例"
+4. 输入命名空间名称：`img_url`（建议使用此名称）
+5. 点击 "创建"
+
+![创建 KV 命名空间](/images/deployment/kv-create.png)
+![创建 KV 命名空间](/images/deployment/kv-create-1.png)
+
+#### 绑定 KV 到项目
+
+1. 返回您的 Pages 项目
+2. 选择 "设置" → "绑定"
+3. 点击 "添加" → "KV 命名空间"
+4. 填写绑定信息：
+   - **变量名称**：`img_url`（必须是这个名称）
+   - **KV 命名空间**：选择刚创建的命名空间
+5. 点击 "保存"
+
+::: warning 注意
+绑定 KV 时，变量名称必须为 `img_url`，这是项目预设的变量名，填错会出现无法进入管理界面等情况。
+:::
 
 ## 🔄 第四步：重新部署
 

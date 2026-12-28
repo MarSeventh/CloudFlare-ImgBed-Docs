@@ -1,6 +1,6 @@
 # Cloudflare Workers 部署
 
-Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方式。与 Pages 相比，Workers 提供更灵活的路由控制和更高的自定义能力，适合需要精细控制部署流程的用户。
+相比 Pages，Cloudflare Workers 支持定时任务等更多功能，适合追求更完整功能体验的用户。
 
 ## 📂 第一步：Fork 项目
 
@@ -11,35 +11,25 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 ### 2.1 获取 API Token 和 Account ID
 
 1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，在首页右侧栏找到并**记录 Account ID**
-2. 打开 [API 令牌](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) 页面，点击 **创建令牌**
-3. 选择 **编辑 Cloudflare Workers** 模板
-4. 使用 D1 时，请为令牌添加目标账户的 **D1 编辑** 权限。创建令牌并**保存生成的 Token**
+2. 打开 [API 令牌](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) 页面，点击 "创建令牌"
+3. 选择 "编辑 Cloudflare Workers" 模板
+4. 在 "账户策略" 中选择要部署 Worker 的账户，保留模板已有权限并添加 "D1 编辑" 权限。创建令牌并**保存生成的 Token**
 
 ### 2.2 选择数据库（可选）
 
-图床支持 D1 和 KV 两种数据库，默认使用 D1。
+::: tip 关于数据库选择
+D1 和 KV 二选一即可，推荐使用 D1 数据库。
+:::
 
-| 特点 | D1 数据库 | KV 数据库 |
-|------|-----------|-----------|
-| 读写性能 | 较低 | 高 |
-| 免费额度 | 多 | 少 |
+#### D1 数据库（默认）
 
-#### D1 数据库
-
-默认无需手动创建数据库。如需使用已有数据库，请在 Cloudflare Dashboard 的 **存储和数据库 → D1 SQL 数据库** 中选择对应的数据库，**记录数据库 ID**。
+默认无需手动创建数据库。如需使用已有数据库，请在 Cloudflare Dashboard 的 "存储和数据库" → "D1 SQL 数据库" 中选择对应的数据库，**记录数据库 ID**。
 
 #### KV 数据库
 
 1. 在 Dashboard 中选择 "存储和数据库" → "Workers KV"
 2. 点击 "创建实例"，名称填 `img_url`
 3. 创建完成后，**记录命名空间 ID**
-
-### 2.3 创建 R2 存储桶（可选）
-
-如果需要使用 R2 存储渠道：
-
-1. 在 Dashboard 中选择 "存储和数据库" → "R2 对象存储"
-2. 点击 "创建存储桶"，**记录存储桶名称**
 
 ## ⚙️ 第三步：配置 GitHub Secrets {#github-secrets}
 
@@ -51,7 +41,7 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Account ID | ✅ 必填 |
 | `D1_DATABASE_ID` | 如需指定 D1 数据库或在更改 Worker 名称后沿用原库，填写数据库 ID | 可选 |
 | `KV_NAMESPACE_ID` | 使用 KV 时填写命名空间 ID | 可选 |
-| `R2_BUCKET_NAME` | R2 存储桶名称 | 可选 |
+| `R2_BUCKET_NAME` | [R2 存储桶](/config/upload#r2)名称 | 可选 |
 | `WORKER_NAME` | Worker 名称（默认 `cloudflare-imgbed`） | 可选 |
 | `WORKER_VARS` | [Worker 环境变量](#worker-vars)，如 AI 加密密钥 | 可选 |
 | `WRANGLER_CONFIG` | [额外的 Wrangler 配置](#wrangler-config)，如日志设置 | 可选 |
@@ -96,14 +86,14 @@ Cloudflare Workers 部署是 Pages 部署之外的另一种 Serverless 部署方
 
 ## 🚀 第四步：运行部署
 
-1. 进入 Fork 仓库的 **Actions** 页面
-2. 在左侧选择 **Deploy to Cloudflare Workers**
-3. 点击 **Run workflow**
+1. 进入 Fork 仓库的 "Actions" 页面
+2. 在左侧选择 "Deploy to Cloudflare Workers"
+3. 点击 "Run workflow"
 4. 选择要部署的分支（默认 `main`）
 5. 可选修改 Worker 名称（优先级：手动输入 > Secrets 中的 `WORKER_NAME` > `cloudflare-imgbed`）
-6. 点击 **Run workflow** 开始部署
+6. 点击 "Run workflow" 开始部署
 
-若 **Configure maintenance schedule** 步骤出现警告，图床已部署成功，但定时计划可能未生效。请检查 Cron 表达式、API Token 权限和触发器额度后重新运行工作流。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
+若 "Configure maintenance schedule" 步骤出现警告，图床已部署成功，但定时计划可能未生效。请检查 Cron 表达式、API Token 权限和触发器额度后重新运行工作流。如果部署后修改了 GitHub Secrets，请手动运行对应的部署工作流。
 
 部署完成后，可以通过自定义域名或已启用的 `https://<worker-name>.<account-subdomain>.workers.dev` 地址访问。
 

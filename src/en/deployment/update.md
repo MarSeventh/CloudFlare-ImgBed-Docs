@@ -8,14 +8,14 @@ If you deploy ImgBed on Cloudflare Pages, Cloudflare Workers or EdgeOne Makers, 
 
 ### Automatic Updates {#auto-update}
 
-1. In your fork, go to **Settings → General → Features** and enable **Issues** to receive compatibility notices.
-2. Open **Actions**, select **Upstream Sync** and click **Enable workflow**.
+1. In your fork, go to "Settings" → "General" → "Features" and enable "Issues" to receive compatibility notices.
+2. Open "Actions", select "Upstream Sync" and click "Enable workflow".
 
-**Upstream Sync** checks the upstream repository daily and syncs new commits to `main`. If an update requires confirmation, the workflow pauses and opens an issue. Follow the instructions in the issue, then run **Upstream Sync** manually with the confirmation box checked.
+"Upstream Sync" checks the upstream repository daily and syncs new commits to `main`. If an update requires confirmation, the workflow pauses and opens an issue. Follow the instructions in the issue, then run "Upstream Sync" manually with the confirmation box checked.
 
 ### Manual Updates
 
-Select the `main` branch in your fork and click **Sync fork → Update branch**.
+Select the `main` branch in your fork and click "Sync fork" → "Update branch".
 
 ![Sync Updates](/images/deployment/sync-fork.png)
 

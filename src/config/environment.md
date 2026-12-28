@@ -1,10 +1,10 @@
 # 环境变量
 
-大部分功能可以在管理后台的 **系统设置** 中配置，仅 AI 密钥、定时维护计划等部分参数需要通过环境变量设置。
+大部分功能可以在管理后台的 "系统设置" 中配置，仅 AI 密钥、定时维护计划等部分参数需要通过环境变量设置。
 
 ## 在哪里设置
 
-- **Cloudflare Pages**：进入项目的 **设置 → 变量和机密**，选择生产或预览环境，保存后重新部署。
+- **Cloudflare Pages**：进入项目的 "设置" → "变量和机密"，选择生产或预览环境，保存后重新部署。
 - **Cloudflare Workers 和 EdgeOne Makers**：在 GitHub Secrets 中将站点变量写入 [`WORKER_VARS`](/deployment/worker#worker-vars)（Workers）或 [`EDGEONE_VARS`](/deployment/edgeone#edgeone-vars)（Makers）。修改后重新运行部署工作流。
 - **Docker**：在 `docker-compose.yml` 对应服务的 `environment` 中填写变量，然后重新创建容器。
 - **手动部署**：在启动 Node.js 的环境中设置变量，然后重启服务。

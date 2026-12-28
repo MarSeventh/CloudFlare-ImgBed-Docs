@@ -10,9 +10,9 @@ EdgeOne Makers is Tencent Cloud’s serverless deployment platform for users who
 
 ### 2.1 Get an API Token
 
-1. Sign in to the EdgeOne Makers console ([International](https://console.tencentcloud.com/edgeone/makers?tab=settings) / [China](https://console.cloud.tencent.com/edgeone/makers?tab=settings)) and open **API Token**
-2. Click **Create API Token**, enter a description and select an expiration date
-3. Click **Submit** and **save the token**
+1. Sign in to the EdgeOne Makers console ([International](https://console.tencentcloud.com/edgeone/makers?tab=settings) / [China](https://console.cloud.tencent.com/edgeone/makers?tab=settings)) and open "API Token"
+2. Click "Create API Token", enter a description and select an expiration date
+3. Click "Submit" and **save the token**
 
 ### 2.2 Create a Database
 
@@ -20,18 +20,18 @@ Choose either Turso or Cloudflare D1.
 
 #### Turso Database (Recommended) {#turso-database}
 
-1. Sign in to the [Turso dashboard](https://app.turso.tech/) and click **Create Database**
+1. Sign in to the [Turso dashboard](https://app.turso.tech/) and click "Create Database"
 2. Enter a name, select a region and create the database
-3. Copy the **Database URL** starting with `libsql://` or `https://` from the database details
-4. Click **Create Token**, grant read/write access to this database and **save the token**
+3. Copy the "Database URL" starting with `libsql://` or `https://` from the database details
+4. Click "Create Token", grant read/write access to this database and **save the token**
 
 #### Cloudflare D1 Database
 
 EdgeOne Makers reads and writes D1 data through the REST API, which is subject to [Cloudflare API rate limits](https://developers.cloudflare.com/fundamentals/api/reference/limits/).
 
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and **save the account ID**
-2. Open **Storage & Databases → D1 SQL Database**, create a database and **save the database ID**
-3. Open [API Tokens](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens), create a custom token with **D1 Edit** permission for the target account and **save the token**
+2. Open "Storage & Databases" → "D1 SQL Database", create a database and **save the database ID**
+3. Open [API Tokens](https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens) and create a custom token. Under "Account policy", select the account that owns the D1 database, add "D1 Edit" and **save the token**
 
 ## ⚙️ Step 3: Configure GitHub Secrets {#github-secrets}
 
@@ -65,11 +65,11 @@ For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-
 
 ## 🚀 Step 4: Run the Deployment
 
-1. Open the **Actions** tab in your fork
-2. Select **Deploy to EdgeOne Makers** on the left
-3. Click **Run workflow** and select the deployment branch (default `main`)
+1. Open the "Actions" tab in your fork
+2. Select "Deploy to EdgeOne Makers" on the left
+3. Click "Run workflow" and select the deployment branch (default `main`)
 4. Optionally enter a project name for this run. Leave it blank to use the `EDGEONE_PROJECT_NAME` secret or the default name
-5. Click **Run workflow** to start deployment
+5. Click "Run workflow" to start deployment
 
 If the database check fails, verify your [**GitHub Secrets**](https://cfbed.sanyue.de/en/deployment/edgeone.html#github-secrets) and database permissions. If you change GitHub Secrets after deployment, run the corresponding deployment workflow manually.
 

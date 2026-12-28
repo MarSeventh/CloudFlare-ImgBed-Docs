@@ -13,7 +13,7 @@ This section collects common questions and solutions encountered by users when u
 
   ![PicGo Plugin Settings](/images/qa/picgo-plugin.png)
 
-- Open `Image Hosting Settings` -> `Custom Web Image Hosting` -> `Default`, then configure as shown in the figure below. Note that the API address and custom image URL prefix should be modified according to your own domain. (**If `AUTH_CODE` is set, make sure to add it to the API address in the format `?authCode=your_authCode`**):
+- Open "Image Hosting Settings" → "Custom Web Image Hosting" → "Default", then configure as shown in the figure below. Note that the API address and custom image URL prefix should be modified according to your own domain. (**If `AUTH_CODE` is set, make sure to add it to the API address in the format `?authCode=your_authCode`**):
 
   ![Image Hosting Settings](/images/qa/picgo-config.png)
 
@@ -21,7 +21,7 @@ This section collects common questions and solutions encountered by users when u
 
 ## Q: What to do if uploading high-resolution or certain images via Telegram channel fails?
 
-- Check if the `Server-side Compression` option is enabled during upload (Upload Page -> Upload Settings -> Server-side Compression). If it is enabled, try disabling it and re-uploading.
+- Check if "Server-side Compression" is enabled under "Upload Page" → "Upload Settings". If it is enabled, try disabling it and re-uploading.
 
 ## Q: What to do if upload fails?
 
@@ -46,8 +46,8 @@ This section collects common questions and solutions encountered by users when u
 
 ## Q: Upload fails after setting S3 to the built-in S3 mapping of OpenList
 
-- Check whether the **System Settings -> Upload Settings -> S3 -> Path Style** option is enabled; if not, please enable it
-- For an explanation of **Path Style**, see [AWS S3 Compatibility - UPYUN Documentation Help Center](https://help.upyun.com/knowledge-base/aws-s3兼容/)
+- Check whether the "System Settings" → "Upload Settings" → "S3" → "Path Style" option is enabled; if not, please enable it
+- For an explanation of "Path Style", see [AWS S3 Compatibility - UPYUN Documentation Help Center](https://help.upyun.com/knowledge-base/aws-s3兼容/)
 
 ## Q: How to add a new R2 channel?
 
@@ -64,4 +64,4 @@ You can reset authentication via the `resetAuth` endpoint:
 
 ## Q: How to clear an existing password (switch to no-password access)?
 
-Go to **System Settings -> Security Settings -> Authentication Management**, check the **Clear Password** checkbox next to the password input field, then click Save. Clearing the admin password will also clear the admin username.
+Go to "System Settings" → "Security Settings" → "Authentication Management", check the "Clear Password" checkbox next to the password input field, then click "Save". Clearing the admin password will also clear the admin username.
