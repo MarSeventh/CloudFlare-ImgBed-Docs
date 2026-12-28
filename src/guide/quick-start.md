@@ -14,7 +14,7 @@
 
 ### 体验站点
 
-我们提供了一个体验站点：[cfbed.1314883.xyz](https://cfbed.1314883.xyz/)
+我们提供了一个体验站点：[cfbed.de5.net](https://cfbed.de5.net/)
 
 **访问码**：`cfbed`
 

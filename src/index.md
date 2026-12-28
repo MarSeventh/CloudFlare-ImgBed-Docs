@@ -12,7 +12,7 @@ hero:
       link: /guide/quick-start
     - theme: alt
       text: 演示站点
-      link: https://cfbed.1314883.xyz/
+      link: https://cfbed.de5.net/
     - theme: alt
       text: GitHub
       link: https://github.com/MarSeventh/CloudFlare-ImgBed

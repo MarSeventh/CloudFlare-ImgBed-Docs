@@ -14,7 +14,7 @@ This guide will help you quickly deploy and use CloudFlare ImgBed in 15 minutes.
 
 ### Demo Site
 
-We provide a demo site: [cfbed.1314883.xyz](https://cfbed.1314883.xyz/)
+We provide a demo site: [cfbed.de5.net](https://cfbed.de5.net/)
 
 **Access Code**: `cfbed`
 

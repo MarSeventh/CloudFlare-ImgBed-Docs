@@ -6,7 +6,7 @@ This repository contains the documentation for CloudFlare ImgBed, an open-source
 
 - [Main Project](https://github.com/MarSeventh/CloudFlare-ImgBed): CloudFlare ImgBed source code
 - [Frontend Project](https://github.com/MarSeventh/Sanyue-ImgHub): Frontend customization
-- [Demo Site](https://cfbed.1314883.xyz/): Live demo (Access code: cfbed)
+- [Demo Site](https://cfbed.de5.net/): Live demo (Access code: cfbed)
 
 ## 📄 License
 
