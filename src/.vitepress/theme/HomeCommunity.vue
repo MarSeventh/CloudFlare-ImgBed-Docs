@@ -56,7 +56,7 @@ function memberLabel(person: Member) {
 
 async function loadMembers() {
   try {
-    const response = await fetch(withBase('/community.json'))
+    const response = await fetch(withBase('/community.json'), { priority: 'low' })
     if (!response.ok) throw new Error(String(response.status))
     community.value = await response.json()
   } catch {
@@ -65,19 +65,16 @@ async function loadMembers() {
 }
 
 onMounted(() => {
+  // The member list includes the avatars. Fetch it before the section scrolls into view.
+  loadMembers()
+
   if (!section.value || !('IntersectionObserver' in window)) {
     visible.value = true
-    loadMembers()
     return
   }
 
-  let requested = false
   observer = new IntersectionObserver(([entry]) => {
     visible.value = entry.isIntersecting
-    if (visible.value && !requested) {
-      requested = true
-      loadMembers()
-    }
   })
   observer.observe(section.value)
 })
