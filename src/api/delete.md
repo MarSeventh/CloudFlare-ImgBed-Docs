@@ -23,6 +23,8 @@
 |--------|------|------|--------|------|
 | `folder` | boolean | 否 | `false` | 是否为文件夹删除，`true`表示删除整个文件夹及其内容 |
 | `cursor` | string | 否 | 无 | 继续删除文件夹时，传入上次返回的 `nextCursor` |
+| `force` | boolean | 否 | `false` | 设为 `true` 时仅删除文件记录，需同时传入 `sourceIdentity`，不支持整目录强制删除 |
+| `sourceIdentity` | string | 强制删除时必需 | 无 | 删除失败时返回的记录版本 |
 
 ## 功能说明
 
@@ -62,6 +64,22 @@
 ```
 
 大目录建议使用 `{"folder":"photos/2026","paged":true}`。当响应中 `hasMore` 为 `true` 时，保持目录不变，带上 `cursor` 继续请求。按 `fileIds` 分批删除时，按原顺序提交尚未出现在 `details` 中的路径。
+
+### 强制删除
+
+无法确认存储端的文件状态时，单文件删除的错误响应或批量删除的 `details` 对应项会返回 `sourceIdentity`。强制删除仅清除图床记录，无法撤销，原文件可能仍占用存储空间。
+
+- 单文件删除时，在原请求地址后加上 `?force=true&sourceIdentity=...`，填入返回的记录版本。
+- 批量或文件夹删除失败时，将选中的记录按以下格式提交至 `POST /api/manage/delete/batch`，每次最多提交 100 条。若 `hasMore` 为 `true`，继续提交尚未出现在 `details` 中的记录。
+
+```json
+{
+  "force": true,
+  "records": [
+    { "fileId": "folder/image1.jpg", "sourceIdentity": "..." }
+  ]
+}
+```
 
 ## 响应格式
 
@@ -104,6 +122,8 @@
 | `success` | boolean | 该文件是否处理成功，记录不存在也视为成功 |
 | `existed` | boolean | `success` 为 `true` 时，表示删除前是否存在该文件记录 |
 | `error` | string | 失败原因，成功时为空字符串 |
+| `code` | string | 失败原因对应的错误码，`FILE_CHANGED` 表示记录已变化，本次未删除 |
+| `sourceIdentity` | string | 可强制删除时返回的记录版本 |
 | `retryable` | boolean | 该文件是否可以单独重试 |
 
 需要统计实际删除的文件记录数时，统计 `details` 中 `success` 和 `existed` 均为 `true` 的项。

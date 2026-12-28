@@ -23,6 +23,8 @@ The Delete API supports deleting files in CloudFlare ImgBed, including single fi
 |-----------|------|----------|---------|-------------|
 | `folder` | boolean | No | `false` | Whether it's a folder deletion, `true` means delete entire folder and its contents |
 | `cursor` | string | No | None | Pass the previous `nextCursor` to continue deleting a folder. |
+| `force` | boolean | No | `false` | Set to `true` to remove only the file record. Requires `sourceIdentity` and cannot be combined with `folder=true`. |
+| `sourceIdentity` | string | For forced deletion | None | Record version returned by the failed deletion |
 
 ## Functionality
 
@@ -63,6 +65,22 @@ Use the batch deletion endpoint to delete multiple files in one request. Files a
 
 
 For large folders, use `{"folder":"photos/2026","paged":true}`. While `hasMore` is `true`, repeat the request with the same folder and the returned cursor. For a batch of file IDs, submit the paths that have not yet appeared in `details`, preserving their order.
+
+### Force Deletion
+
+When ImgBed cannot confirm the file's status in storage, it returns `sourceIdentity` in the single-file error response or the corresponding entry in `details`. Forced deletion permanently removes the ImgBed record. The original file may still occupy storage space.
+
+- For a single file, append `?force=true&sourceIdentity=...` to the original URL using the returned version.
+- For batch or folder failures, send the selected records to `POST /api/manage/delete/batch` as shown below. Send up to 100 records per request. If `hasMore` is `true`, resubmit only records not yet listed in `details`.
+
+```json
+{
+  "force": true,
+  "records": [
+    { "fileId": "folder/image1.jpg", "sourceIdentity": "..." }
+  ]
+}
+```
 
 ## Response Format
 
@@ -105,6 +123,8 @@ Each item in `details` contains:
 | `success` | boolean | Whether the file was processed successfully; an already absent record also counts as success |
 | `existed` | boolean | When `success` is `true`, indicates whether the file record existed before deletion |
 | `error` | string | Failure reason, or an empty string on success |
+| `code` | string | Error code. `FILE_CHANGED` means the record changed and was kept. |
+| `sourceIdentity` | string | Record version, returned when forced deletion is available |
 | `retryable` | boolean | Whether this file can be retried separately |
 
 To count records actually deleted, count the items in `details` where both `success` and `existed` are `true`.
