@@ -137,8 +137,42 @@ The image bed uses a Discord bot to send files as attachments to a text channel.
 | Channel Name | Choose a name, such as `discord-images` |
 | Bot Token | Enter the bot token from step 2 |
 | Channel ID | Enter the text channel ID from step 5 |
-| Proxy Domain | Optional. Enter the proxy domain for reading Discord attachments, without the protocol |
+| Proxy Domain | Optional. Enter the domain without the protocol to proxy uploads, downloads and deletions |
 | Nitro Member | The default limit is 10 MB per attachment. Enable only if the target channel supports 25 MB attachments |
+
+::: tip Proxy configuration
+Use a trusted proxy because it receives your Bot Token. Deploy the following Worker in [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) to forward both Discord API and attachment requests.
+
+<details>
+<summary>View a Cloudflare Worker proxy example</summary>
+
+```javascript
+export default {
+    async fetch(request) {
+        const { pathname, search } = new URL(request.url);
+        const api = pathname.startsWith('/api/v10/channels/');
+        if (!api && !pathname.startsWith('/attachments/')) {
+            return new Response('Not Found', { status: 404 });
+        }
+
+        const host = api ? 'discord.com' : 'cdn.discordapp.com';
+        const headers = new Headers();
+        const names = api ? ['Authorization', 'Content-Type', 'User-Agent'] : ['Range'];
+        for (const name of names) {
+            if (request.headers.has(name)) headers.set(name, request.headers.get(name));
+        }
+
+        return fetch(`https://${host}${pathname}${search}`, {
+            method: request.method,
+            headers,
+            body: request.body,
+            redirect: 'manual'
+        });
+    }
+};
+```
+</details>
+:::
 
 ::: warning Rate limits
 Discord API rate limits make this channel unsuitable for large numbers of concurrent uploads.

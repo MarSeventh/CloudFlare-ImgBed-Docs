@@ -137,8 +137,42 @@ S3 渠道可接入 Amazon S3 和兼容 S3 协议的对象存储服务。
 | 渠道名称 | 自定义名称，例如 `discord-images` |
 | Bot Token | 填写第 2 步获取的 Bot 令牌 |
 | Channel ID | 填写第 5 步复制的文字频道 ID |
-| 代理域名 | 可选。用于读取 Discord 附件，仅填域名，不含协议 |
+| 代理域名 | 可选。用于上传、读取和删除文件，仅填域名，不含协议 |
 | Nitro 会员 | 单个附件默认上限为 10 MB。确认目标频道支持 25 MB 附件后再开启 |
+
+::: tip 代理配置
+代理会接收 Bot Token，请仅使用可信域名。可在 [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) 部署以下 Worker，同时转发 Discord API 和附件请求。
+
+<details>
+<summary>查看 Cloudflare Worker 代理示例</summary>
+
+```javascript
+export default {
+    async fetch(request) {
+        const { pathname, search } = new URL(request.url);
+        const api = pathname.startsWith('/api/v10/channels/');
+        if (!api && !pathname.startsWith('/attachments/')) {
+            return new Response('Not Found', { status: 404 });
+        }
+
+        const host = api ? 'discord.com' : 'cdn.discordapp.com';
+        const headers = new Headers();
+        const names = api ? ['Authorization', 'Content-Type', 'User-Agent'] : ['Range'];
+        for (const name of names) {
+            if (request.headers.has(name)) headers.set(name, request.headers.get(name));
+        }
+
+        return fetch(`https://${host}${pathname}${search}`, {
+            method: request.method,
+            headers,
+            body: request.body,
+            redirect: 'manual'
+        });
+    }
+};
+```
+</details>
+:::
 
 ::: warning 注意
 Discord 有接口频率限制，不建议用于大规模并发上传。
