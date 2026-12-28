@@ -12,6 +12,9 @@ Add Features:
 
 Optimization:
 
+- The demo site has moved to [cfbed.de5.net](https://cfbed.de5.net/). The password is unchanged
+- Simplified hover effects on login pages. The input border and icon now highlight on focus
+- Repositories with deployment credentials can now deploy automatically to [Cloudflare Workers](../deployment/worker) and [EdgeOne Makers](../deployment/edgeone), even if they are not forks
 - Configure [EdgeOne Makers](../deployment/edgeone) deployments in GitHub Secrets. Deployment creates tables and adds missing columns and indexes automatically
 - Set [`MAINTENANCE_CRON`](../config/environment) to change or disable scheduled cleanup on EdgeOne Makers
 - EdgeOne Makers now deploys automatically when your fork’s `main` branch changes. Enable [Upstream Sync](../deployment/update#auto-update) to check for updates daily. Workers and Makers skip deployment when there are no new commits
@@ -36,6 +39,14 @@ Fix Bugs:
 - Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
 
 Upgrading from `2.8.0` requires no database migration.
+
+## 2026.12.28
+
+Optimization:
+
+- The demo site has moved to [cfbed.de5.net](https://cfbed.de5.net/). The password is unchanged
+- Simplified hover effects on login pages. The input border and icon now highlight on focus
+- Repositories with deployment credentials can now deploy automatically to [Cloudflare Workers](../deployment/worker) and [EdgeOne Makers](../deployment/edgeone), even if they are not forks
 
 ## 2026.12.27
 

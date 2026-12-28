@@ -12,6 +12,9 @@ Add Features:
 
 Optimization:
 
+- 图床预览地址更换为 [cfbed.de5.net](https://cfbed.de5.net/)，访问密码不变
+- 简化登录页的悬停动效，输入框聚焦时高亮边框和图标
+- [Cloudflare Workers](../deployment/worker) 和 [EdgeOne Makers](../deployment/edgeone) 支持从已配置部署凭据的非 Fork 仓库自动部署
 - [EdgeOne Makers](../deployment/edgeone) 部署所需的变量可在 GitHub Secrets 中统一配置，部署时自动建表并补齐缺少的字段和索引
 - EdgeOne Makers 支持通过 [`MAINTENANCE_CRON`](../config/environment) 调整或关闭定时清理
 - EdgeOne Makers 支持在 Fork 的 `main` 分支更新后自动部署。启用 [Upstream Sync](../deployment/update#auto-update) 后，每天自动检查上游更新。没有新提交时，Workers 和 Makers 都会跳过部署
@@ -36,6 +39,14 @@ Fix Bugs:
 - 修复部分手机上登录卡片偏下、上传页页脚被浏览器工具栏遮挡的问题
 
 从 `2.8.0` 升级无需执行数据库迁移。
+
+## 2026.12.28
+
+Optimization:
+
+- 图床预览地址更换为 [cfbed.de5.net](https://cfbed.de5.net/)，访问密码不变
+- 简化登录页的悬停动效，输入框聚焦时高亮边框和图标
+- [Cloudflare Workers](../deployment/worker) 和 [EdgeOne Makers](../deployment/edgeone) 支持从已配置部署凭据的非 Fork 仓库自动部署
 
 ## 2026.12.27
 
