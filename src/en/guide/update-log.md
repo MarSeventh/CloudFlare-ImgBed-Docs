@@ -15,6 +15,7 @@ Add Features:
 
 Optimization:
 
+- On mobile, the loading screen resizes as the browser toolbar expands or collapses, keeping the site name and duck centered within the safe area
 - D1, SQLite and Turso update statistics as files change, reducing database reads when browsing folders, checking storage usage and viewing upload trends
 - The upload page checks file sizes before uploading and skips retries on other channels when a file exceeds the site's limit
 - [EdgeOne Makers](../deployment/edgeone) now serves files through Cloud Functions and stores database credentials and site settings in production environment variables
@@ -65,6 +66,7 @@ Add Features:
 
 Optimization:
 
+- On mobile, the loading screen resizes as the browser toolbar expands or collapses, keeping the site name and duck centered within the safe area
 - D1, SQLite and Turso update statistics as files change, reducing database reads when browsing folders, checking storage usage and viewing upload trends
 - The upload page checks file sizes before uploading and skips retries on other channels when a file exceeds the site's limit
 - [EdgeOne Makers](../deployment/edgeone) now serves files through Cloud Functions and stores database credentials and site settings in production environment variables
