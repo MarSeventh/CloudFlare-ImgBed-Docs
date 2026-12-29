@@ -15,6 +15,8 @@ Add Features:
 
 Optimization:
 
+- User Management now loads each IP address’s upload history one page at a time. Sort uploads by newest or oldest first
+- Reduced database reads on D1, SQLite and Turso when loading the IP list or viewing upload trends for a selected date range
 - On mobile, the loading screen resizes as the browser toolbar expands or collapses, keeping the site name and duck centered within the safe area
 - D1, SQLite and Turso update statistics as files change, reducing database reads when browsing folders, checking storage usage and viewing upload trends
 - The upload page checks file sizes before uploading and skips retries on other channels when a file exceeds the site's limit
@@ -66,6 +68,8 @@ Add Features:
 
 Optimization:
 
+- User Management now loads each IP address’s upload history one page at a time. Sort uploads by newest or oldest first
+- Reduced database reads on D1, SQLite and Turso when loading the IP list or viewing upload trends for a selected date range
 - On mobile, the loading screen resizes as the browser toolbar expands or collapses, keeping the site name and duck centered within the safe area
 - D1, SQLite and Turso update statistics as files change, reducing database reads when browsing folders, checking storage usage and viewing upload trends
 - The upload page checks file sizes before uploading and skips retries on other channels when a file exceeds the site's limit
