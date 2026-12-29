@@ -16,6 +16,7 @@ Add Features:
 
 Optimization:
 
+- Backup restores on D1, SQLite and Turso now write file records and settings in batches and skip unchanged file records on repeat restores
 - Reduced database reads on D1, SQLite and Turso when filtering files by access status (Normal or Blocked) or browsing public folders
 - User Management now loads each IP address’s upload history one page at a time. Sort uploads by newest or oldest first
 - Reduced database reads on D1, SQLite and Turso when loading the IP list or viewing upload trends for a selected date range
@@ -72,6 +73,7 @@ Add Features:
 
 Optimization:
 
+- Backup restores on D1, SQLite and Turso now write file records and settings in batches and skip unchanged file records on repeat restores
 - Reduced database reads on D1, SQLite and Turso when filtering files by access status (Normal or Blocked) or browsing public folders
 - User Management now loads each IP address’s upload history one page at a time. Sort uploads by newest or oldest first
 - Reduced database reads on D1, SQLite and Turso when loading the IP list or viewing upload trends for a selected date range
