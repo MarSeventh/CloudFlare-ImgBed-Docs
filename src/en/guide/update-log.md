@@ -4,6 +4,7 @@
 
 Add Features:
 
+- The version card in System Status now shows which platform hosts your site
 - CloudFlare ImgBed `2.8.3` is now available. Databases upgrade automatically. Click the database label in System Status to check the version and progress or retry a failed upgrade
 - [Cloudflare Pages](../deployment/pages) initializes a newly bound D1 database on first access. You no longer need to import `init.sql` manually
 - If deletion fails and the storage provider cannot confirm a file’s status, choose “Force delete” to remove only the selected ImgBed records
@@ -15,6 +16,7 @@ Add Features:
 
 Optimization:
 
+- Reduced database reads on D1, SQLite and Turso when filtering files by access status (Normal or Blocked) or browsing public folders
 - User Management now loads each IP address’s upload history one page at a time. Sort uploads by newest or oldest first
 - Reduced database reads on D1, SQLite and Turso when loading the IP list or viewing upload trends for a selected date range
 - On mobile, the loading screen resizes as the browser toolbar expands or collapses, keeping the site name and duck centered within the safe area
@@ -63,11 +65,13 @@ Upgrading from `2.8.2` requires no manual SQL import. Existing file records are 
 
 Add Features:
 
+- The version card in System Status now shows which platform hosts your site
 - CloudFlare ImgBed `2.8.3` is now available. Databases upgrade automatically. Click the database label in System Status to check the version and progress or retry a failed upgrade
 - [Cloudflare Pages](../deployment/pages) initializes a newly bound D1 database on first access. You no longer need to import `init.sql` manually
 
 Optimization:
 
+- Reduced database reads on D1, SQLite and Turso when filtering files by access status (Normal or Blocked) or browsing public folders
 - User Management now loads each IP address’s upload history one page at a time. Sort uploads by newest or oldest first
 - Reduced database reads on D1, SQLite and Turso when loading the IP list or viewing upload trends for a selected date range
 - On mobile, the loading screen resizes as the browser toolbar expands or collapses, keeping the site name and duck centered within the safe area
