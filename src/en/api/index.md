@@ -1,6 +1,6 @@
 # API Overview
 
-CloudFlare ImgBed provides APIs for uploading, reading, moving, deleting, and listing files, retrieving random files, and managing API Tokens. In addition to its HTTP APIs, the project supports the standard WebDAV protocol for file management through WebDAV clients. See the [WebDAV documentation](./webdav) for details.
+CloudFlare ImgBed provides APIs for uploading, reading, moving, deleting, and listing files, retrieving random files, and managing API Tokens. In addition to its HTTP APIs, the project supports the standard WebDAV protocol and a built-in stateless Streamable HTTP MCP endpoint for managing files through WebDAV clients or AI assistants. See the [WebDAV documentation](./webdav) and [MCP Integration](/en/mcp/) for details.
 
 ## Base URL
 
@@ -24,6 +24,7 @@ Append an endpoint to the site URL to call it, such as `https://your.domain/uplo
 | [Random Image API](./random) | `/random` | `GET` | No authentication, but the random image feature must be enabled |
 | [Token Management API](./token) | `/api/manage/apiTokens` | `GET`, `POST`, `PUT`, `DELETE` | Admin session or an API Token with `manage` permission |
 | [WebDAV](./webdav) | `/dav/` | `OPTIONS`, `PROPFIND`, `GET`, `PUT`, `DELETE`, `MOVE`, `MKCOL` | WebDAV must be enabled and uses its separately configured username and password |
+| [MCP Integration](/en/mcp/) | `/api/mcp` | `POST`, `OPTIONS` | Reuses API Token (`Authorization: Bearer`), session cookie, or `authCode`; each tool enforces its required permission |
 
 ## Authentication
 

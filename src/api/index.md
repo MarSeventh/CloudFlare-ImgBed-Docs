@@ -1,6 +1,6 @@
 # API 基本介绍
 
-CloudFlare ImgBed 提供文件上传、读取、移动、删除、列表查询、随机文件获取和 API Token 管理等接口。除 HTTP API 外，项目还支持标准 WebDAV 协议，可通过 WebDAV 客户端管理文件，详细说明请参阅 [WebDAV 文档](./webdav)。
+CloudFlare ImgBed 提供文件上传、读取、移动、删除、列表查询、随机文件获取和 API Token 管理等接口。除 HTTP API 外，项目还支持标准 WebDAV 协议与无状态 Streamable HTTP MCP 端点，可通过 WebDAV 客户端或 AI 助手管理文件，详细说明请参阅 [WebDAV 文档](./webdav) 和 [MCP 接入](/mcp/)。
 
 ## 基础 URL
 
@@ -24,6 +24,7 @@ https://your.domain
 | [随机图 API](./random) | `/random` | `GET` | 无需认证，但需要先开启随机图功能 |
 | [Token 管理 API](./token) | `/api/manage/apiTokens` | `GET`、`POST`、`PUT`、`DELETE` | 管理员会话，或具有 `manage` 权限的 API Token |
 | [WebDAV](./webdav) | `/dav/` | `OPTIONS`、`PROPFIND`、`GET`、`PUT`、`DELETE`、`MOVE`、`MKCOL` | 需要先开启 WebDAV，并使用单独配置的 WebDAV 用户名和密码 |
+| [MCP 接入](/mcp/) | `/api/mcp` | `POST`、`OPTIONS` | 复用 API Token（`Authorization: Bearer`）、登录会话或 `authCode`，各工具按所需权限校验 |
 
 ## 鉴权方式
 
