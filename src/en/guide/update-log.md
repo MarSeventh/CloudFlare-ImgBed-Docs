@@ -43,6 +43,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed System Status showing the previous database version after a schema upgrade. Background migration progress is shown separately
 - Fixed an issue on Docker and Node.js that could prevent all visitors from accessing files on Telegram, Discord and other storage channels until the server restarted. Thanks to [Adam Palmer](https://github.com/adam-palmer1) of [CWA Security](https://cwasec.com/) for reporting it
 - Fixed database errors being reported as insufficient storage and uploads being repeated after a file had already reached the storage provider
 - Fixed Discord API and attachment requests bypassing the configured proxy
@@ -81,6 +82,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed System Status showing the previous database version after a schema upgrade. Background migration progress is shown separately
 - Fixed an issue on Docker and Node.js that could prevent all visitors from accessing files on Telegram, Discord and other storage channels until the server restarted. Thanks to [Adam Palmer](https://github.com/adam-palmer1) of [CWA Security](https://cwasec.com/) for reporting it
 - Fixed database errors being reported as insufficient storage and uploads being repeated after a file had already reached the storage provider
 - Fixed Discord API and attachment requests bypassing the configured proxy
