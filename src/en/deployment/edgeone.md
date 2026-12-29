@@ -51,11 +51,9 @@ EdgeOne Makers reads and writes D1 data through the REST API, which is subject t
 | `MAINTENANCE_CRON` | [Expired file cleanup](/en/config/upload#expiry-cleanup) runs daily at 02:00 UTC by default. Enter a five-field Cron expression in UTC with at least 24 hours between runs, or `off` to disable cleanup | Optional |
 | `EDGEONE_VARS` | [Site environment variables](#edgeone-vars), such as the AI encryption key | Optional |
 
-Anyone with access to production environment variables in Makers can read the database credentials and site secrets.
-
 ### EDGEONE_VARS Format {#edgeone-vars}
 
-You can manage most settings in the dashboard. If you need [environment variables](/en/config/environment), add a GitHub Secret named `EDGEONE_VARS` and enter them as a single JSON object.
+You can manage most settings in the dashboard. To configure [**site environment variables**](/en/config/environment), save them as a single JSON object in the `EDGEONE_VARS` GitHub secret. During deployment, the workflow automatically syncs these settings and your database credentials to the production environment variables in Makers.
 
 For example, to configure the encryption key for [AI Settings](/en/config/ai#ai-secret), replace the sample value with a random string of at least 32 characters.
 
