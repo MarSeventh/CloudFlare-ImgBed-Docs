@@ -4,7 +4,9 @@
 
 Add Features:
 
-- 图床已更新到 `2.8.2`。无法确认存储端的文件状态时，可在删除失败提示中选择“强制删除”，仅清除选中的图床记录
+- 图床已更新到 `2.8.3`。数据库支持自动升级，点击「系统状态」中的数据库标签可查看版本和升级进度，升级失败后可手动重试
+- [Cloudflare Pages](../deployment/pages) 绑定新的 D1 数据库后，首次访问图床时自动建表，无需手动导入 `init.sql`
+- 无法确认存储端的文件状态时，可在删除失败提示中选择“强制删除”，仅清除选中的图床记录
 - 支持通过 GitHub Actions 或命令行部署到 [EdgeOne Makers](../deployment/edgeone)，可使用 Turso 或 Cloudflare D1
 - Hugging Face 渠道支持 Storage Bucket 和 Dataset 两种存储类型，分别使用 S3 密钥和 LFS 处理文件
 - Hugging Face 渠道详情支持刷新可见性和存储用量
@@ -13,6 +15,9 @@ Add Features:
 
 Optimization:
 
+- D1、SQLite 和 Turso 随文件变更增量更新统计，减少浏览目录、查看已用容量和上传趋势时的数据库读取量
+- 上传前检查文件大小，超出站点限制时直接提示，不再切换渠道重试
+- [EdgeOne Makers](../deployment/edgeone) 改用云函数读取文件，数据库凭据和站点配置改由生产环境变量管理
 - 图床预览地址更换为 [cfbed.de5.net](https://cfbed.de5.net/)，访问密码不变
 - 简化登录页的悬停动效，输入框聚焦时高亮边框和图标
 - [Cloudflare Workers](../deployment/worker) 和 [EdgeOne Makers](../deployment/edgeone) 支持从已配置部署凭据的非 Fork 仓库自动部署
@@ -33,6 +38,10 @@ Optimization:
 
 Fix Bugs:
 
+- 修复 Docker 和 Node.js 部署中，Telegram、Discord 等渠道的文件可能对所有访客持续不可用，直至重启服务才能恢复的问题。感谢 [CWA Security](https://cwasec.com/) 的 [Adam Palmer](https://github.com/adam-palmer1) 反馈
+- 修复数据库异常时误报存储空间不足，以及文件已上传至存储端后仍可能重复上传的问题
+- 修复部分 Discord API 和附件请求未使用已配置代理的问题
+- 修复 Cloudflare Pages 使用 Wrangler 3 构建时无法加载 SQL 文件的问题
 - 修复 Docker 部署在反向代理下上传文件可能返回 HTTP 500 的问题（[#826](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/826)、[#827](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/827)）
 - 修复 Hugging Face、S3 和 WebDAV 中的文件已删除后，图床记录可能无法清除的问题
 - 修复 KV 索引同步期间系统状态页偶尔无法显示详细统计，以及重建索引时可能遗漏近期变更的问题
@@ -45,7 +54,33 @@ Fix Bugs:
 - 修复 Workers 关闭定时维护后仍会执行任务，以及 Node.js 和 Docker 部分定时计划执行时间不正确的问题
 - 修复部分手机上登录卡片偏下、上传页页脚被浏览器工具栏遮挡的问题
 
-从 `2.8.0` 升级无需执行数据库迁移。
+从 `2.8.2` 升级无需手动执行 SQL。旧文件记录会在后台自动补齐，期间可正常上传和访问文件。
+
+## 2026.12.29
+
+Add Features:
+
+- 图床已更新到 `2.8.3`。数据库支持自动升级，点击「系统状态」中的数据库标签可查看版本和升级进度，升级失败后可手动重试
+- [Cloudflare Pages](../deployment/pages) 绑定新的 D1 数据库后，首次访问图床时自动建表，无需手动导入 `init.sql`
+
+Optimization:
+
+- D1、SQLite 和 Turso 随文件变更增量更新统计，减少浏览目录、查看已用容量和上传趋势时的数据库读取量
+- 上传前检查文件大小，超出站点限制时直接提示，不再切换渠道重试
+- [EdgeOne Makers](../deployment/edgeone) 改用云函数读取文件，数据库凭据和站点配置改由生产环境变量管理
+
+Fix Bugs:
+
+- 修复 Docker 和 Node.js 部署中，Telegram、Discord 等渠道的文件可能对所有访客持续不可用，直至重启服务才能恢复的问题。感谢 [CWA Security](https://cwasec.com/) 的 [Adam Palmer](https://github.com/adam-palmer1) 反馈
+- 修复数据库异常时误报存储空间不足，以及文件已上传至存储端后仍可能重复上传的问题
+- 修复部分 Discord API 和附件请求未使用已配置代理的问题
+- 修复 Cloudflare Pages 使用 Wrangler 3 构建时无法加载 SQL 文件的问题
+
+建议使用 `2.6.2` 至 `2.8.2` 的 Docker 和 Node.js 用户[尽快升级](https://github.com/MarSeventh/CloudFlare-ImgBed/releases/tag/v2.8.3)。Docker 用户请拉取 `marseventh/cloudflare-imgbed:2.8.3` 并重新创建容器。直接运行 Node.js 的用户请使用 Node.js 24 LTS，更新代码后重新执行 `npm ci` 并重启服务。
+
+从 `2.8.2` 升级无需手动执行 SQL。旧文件记录会在后台自动补齐，期间可正常上传和访问文件。
+
+EdgeOne Makers 单个文件最大 6 MB，不支持分片上传。有权查看生产环境变量的成员可以读取数据库凭据和站点密钥。
 
 ## 2026.12.28
 

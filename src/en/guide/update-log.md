@@ -4,7 +4,9 @@
 
 Add Features:
 
-- CloudFlare ImgBed `2.8.2` is now available. If deletion fails and the storage provider cannot confirm a file’s status, choose “Force delete” to remove only the selected ImgBed records
+- CloudFlare ImgBed `2.8.3` is now available. Databases upgrade automatically. Click the database label in System Status to check the version and progress or retry a failed upgrade
+- [Cloudflare Pages](../deployment/pages) initializes a newly bound D1 database on first access. You no longer need to import `init.sql` manually
+- If deletion fails and the storage provider cannot confirm a file’s status, choose “Force delete” to remove only the selected ImgBed records
 - Deploy to [EdgeOne Makers](../deployment/edgeone) with Turso or Cloudflare D1 through GitHub Actions or the CLI
 - Hugging Face channels support Storage Buckets and Dataset repositories, using S3 credentials and LFS for their respective file workflows
 - Refresh visibility and storage usage in Hugging Face channel details
@@ -13,6 +15,9 @@ Add Features:
 
 Optimization:
 
+- D1, SQLite and Turso update statistics as files change, reducing database reads when browsing folders, checking storage usage and viewing upload trends
+- The upload page checks file sizes before uploading and skips retries on other channels when a file exceeds the site's limit
+- [EdgeOne Makers](../deployment/edgeone) now serves files through Cloud Functions and stores database credentials and site settings in production environment variables
 - The demo site has moved to [cfbed.de5.net](https://cfbed.de5.net/). The password is unchanged
 - Simplified hover effects on login pages. The input border and icon now highlight on focus
 - Repositories with deployment credentials can now deploy automatically to [Cloudflare Workers](../deployment/worker) and [EdgeOne Makers](../deployment/edgeone), even if they are not forks
@@ -33,6 +38,10 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed an issue on Docker and Node.js that could prevent all visitors from accessing files on Telegram, Discord and other storage channels until the server restarted. Thanks to [Adam Palmer](https://github.com/adam-palmer1) of [CWA Security](https://cwasec.com/) for reporting it
+- Fixed database errors being reported as insufficient storage and uploads being repeated after a file had already reached the storage provider
+- Fixed Discord API and attachment requests bypassing the configured proxy
+- Fixed Cloudflare Pages builds failing to load SQL files with Wrangler 3
 - Fixed HTTP 500 errors when uploading files to Docker deployments behind a reverse proxy ([#826](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/826), [#827](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/827))
 - Fixed an issue that could prevent removing ImgBed records after files were deleted from Hugging Face, S3 or WebDAV
 - Fixed two KV issues that could prevent detailed statistics from loading during sync or leave recent changes out of a rebuilt index
@@ -45,7 +54,33 @@ Fix Bugs:
 - Fixed scheduled maintenance continuing to run after it was disabled on Workers and incorrect run times for some schedules on Node.js and Docker
 - Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
 
-Upgrading from `2.8.0` requires no database migration.
+Upgrading from `2.8.2` requires no manual SQL import. Existing file records are updated in the background while uploads and downloads remain available.
+
+## 2026.12.29
+
+Add Features:
+
+- CloudFlare ImgBed `2.8.3` is now available. Databases upgrade automatically. Click the database label in System Status to check the version and progress or retry a failed upgrade
+- [Cloudflare Pages](../deployment/pages) initializes a newly bound D1 database on first access. You no longer need to import `init.sql` manually
+
+Optimization:
+
+- D1, SQLite and Turso update statistics as files change, reducing database reads when browsing folders, checking storage usage and viewing upload trends
+- The upload page checks file sizes before uploading and skips retries on other channels when a file exceeds the site's limit
+- [EdgeOne Makers](../deployment/edgeone) now serves files through Cloud Functions and stores database credentials and site settings in production environment variables
+
+Fix Bugs:
+
+- Fixed an issue on Docker and Node.js that could prevent all visitors from accessing files on Telegram, Discord and other storage channels until the server restarted. Thanks to [Adam Palmer](https://github.com/adam-palmer1) of [CWA Security](https://cwasec.com/) for reporting it
+- Fixed database errors being reported as insufficient storage and uploads being repeated after a file had already reached the storage provider
+- Fixed Discord API and attachment requests bypassing the configured proxy
+- Fixed Cloudflare Pages builds failing to load SQL files with Wrangler 3
+
+Docker and Node.js users on `2.6.2` through `2.8.2` should [upgrade promptly](https://github.com/MarSeventh/CloudFlare-ImgBed/releases/tag/v2.8.3). Pull `marseventh/cloudflare-imgbed:2.8.3` and recreate the container. For a direct Node.js deployment, update the code, run `npm ci` with Node.js 24 LTS and restart the service.
+
+Upgrading from `2.8.2` requires no manual SQL import. Existing file records are updated in the background while uploads and downloads remain available.
+
+EdgeOne Makers limits uploads to 6 MB per file and does not support chunked uploads. Members who can view production environment variables can read database credentials and site secrets.
 
 ## 2026.12.28
 
