@@ -44,6 +44,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复 Cloudflare Workers 上 Discord 渠道上传和读取失败的问题
 - 修复数据库表结构升级后，「系统状态」仍显示旧数据库版本的问题。后台数据迁移进度单独显示
 - 修复 Docker 和 Node.js 部署中，Telegram、Discord 等渠道的文件可能对所有访客持续不可用，直至重启服务才能恢复的问题。感谢 [CWA Security](https://cwasec.com/) 的 [Adam Palmer](https://github.com/adam-palmer1) 反馈
 - 修复数据库异常时误报存储空间不足，以及文件已上传至存储端后仍可能重复上传的问题
@@ -84,6 +85,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复 Cloudflare Workers 上 Discord 渠道上传和读取失败的问题
 - 修复数据库表结构升级后，「系统状态」仍显示旧数据库版本的问题。后台数据迁移进度单独显示
 - 修复 Docker 和 Node.js 部署中，Telegram、Discord 等渠道的文件可能对所有访客持续不可用，直至重启服务才能恢复的问题。感谢 [CWA Security](https://cwasec.com/) 的 [Adam Palmer](https://github.com/adam-palmer1) 反馈
 - 修复数据库异常时误报存储空间不足，以及文件已上传至存储端后仍可能重复上传的问题
