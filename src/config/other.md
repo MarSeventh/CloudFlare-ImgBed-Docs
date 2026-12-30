@@ -14,7 +14,7 @@ outline: [2, 3]
 
 ## Cloudflare API Token {#cloudflare}
 
-使用 Cloudflare 缓存文件时，删除文件或更改黑白名单后，访客仍可能看到缓存中的内容。填写以下信息后，图床可以在操作时清除相应的缓存。
+使用 Pages 自定义域名缓存文件时，请填写以下信息，以便图床在删除文件、调整黑白名单或提前到期时清除 CDN 缓存。Workers 默认启用的 Workers Cache 无需这些凭据就能清除文件缓存。
 
 - **区域 ID**（`CF_ZONE_ID`）：图床域名在 Cloudflare 中的 Zone ID。
 - **账户邮箱**（`CF_EMAIL`）：Cloudflare 账户的邮箱地址。

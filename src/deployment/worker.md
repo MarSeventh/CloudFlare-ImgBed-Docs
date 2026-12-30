@@ -1,6 +1,6 @@
 # Cloudflare Workers 部署
 
-相比 Pages，Cloudflare Workers 支持定时任务等更多功能，适合追求更完整功能体验的用户。
+Cloudflare Workers 适合需要定时任务等更多功能的用户。
 
 ## 📂 第一步：Fork 项目
 
@@ -83,6 +83,8 @@ D1 和 KV 二选一即可，推荐使用 D1 数据库。
 ```
 
 如需关闭 `workers.dev` 访问，请先配置自定义域名或路由，然后在 JSON 顶层添加 `"workers_dev": false`。
+
+默认启用 [Workers Cache](https://developers.cloudflare.com/workers/cache/#pricing)。公开文件命中缓存时无需执行 Worker 或查询数据库，但缓存命中和静态资源请求都会占用 Workers 请求额度。如需关闭，在 `WRANGLER_CONFIG` 的 JSON 顶层添加 `"cache": { "enabled": false }` 后重新部署。
 
 ## 🚀 第四步：运行部署
 

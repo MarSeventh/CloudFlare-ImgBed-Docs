@@ -1,6 +1,6 @@
 # Cloudflare Workers Deployment
 
-Cloudflare Workers offers more features than Pages, including scheduled tasks, making it a good fit for users who want the full ImgBed experience.
+Cloudflare Workers is a good fit if you need additional features such as scheduled tasks.
 
 ## 📂 Step 1: Fork the Project
 
@@ -83,6 +83,8 @@ To customize [Wrangler settings](https://developers.cloudflare.com/workers/wrang
 ```
 
 To disable access through `workers.dev`, first set up a custom domain or route, then add `"workers_dev": false` at the top level of the JSON object.
+
+[Workers Cache](https://developers.cloudflare.com/workers/cache/#pricing) is enabled by default. Cache hits for public files skip Worker execution and database reads, but both cache hits and static asset requests count toward your Workers request quota. To disable it, add `"cache": { "enabled": false }` at the top level of `WRANGLER_CONFIG` and redeploy.
 
 ## 🚀 Step 4: Run Deployment
 

@@ -16,6 +16,8 @@ Add Features:
 
 Optimization:
 
+- [Cloudflare Workers](../deployment/worker#wrangler-config) now enables smart caching by default to speed up repeat visits to public files and reduce database reads
+- Public files with an expiration date can now be cached until they expire
 - Backup restores on D1, SQLite and Turso now write file records and settings in batches and skip unchanged file records on repeat restores
 - Reduced database reads on D1, SQLite and Turso when filtering files by access status (Normal or Blocked) or browsing public folders
 - User Management now loads each IP address’s upload history one page at a time. Sort uploads by newest or oldest first
@@ -44,6 +46,8 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed an issue that could let other sites load cached images despite referrer restrictions
+- Fixed an issue that could show visitors stale files after access rules changed or a backup was restored
 - Fixed Discord uploads and reads failing on Cloudflare Workers
 - Fixed System Status showing the previous database version after a schema upgrade. Background migration progress is shown separately
 - Fixed an issue on Docker and Node.js that could prevent all visitors from accessing files on Telegram, Discord and other storage channels until the server restarted. Thanks to [Adam Palmer](https://github.com/adam-palmer1) of [CWA Security](https://cwasec.com/) for reporting it
@@ -63,6 +67,18 @@ Fix Bugs:
 - Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
 
 Upgrading from `2.8.2` requires no manual SQL import. Existing file records are updated in the background while uploads and downloads remain available.
+
+## 2026.12.30
+
+Optimization:
+
+- [Cloudflare Workers](../deployment/worker#wrangler-config) now enables smart caching by default to speed up repeat visits to public files and reduce database reads
+- Public files with an expiration date can now be cached until they expire
+
+Fix Bugs:
+
+- Fixed an issue that could let other sites load cached images despite referrer restrictions
+- Fixed an issue that could show visitors stale files after access rules changed or a backup was restored
 
 ## 2026.12.29
 

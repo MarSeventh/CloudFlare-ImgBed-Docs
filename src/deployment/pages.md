@@ -1,6 +1,6 @@
 # Cloudflare Pages 部署
 
-Cloudflare Pages 适合习惯通过网页控制台部署、日常使用量较小的用户。
+Cloudflare Pages 适合访问量大的用户，使用自定义域名时，直接命中 CDN 缓存的请求不占用 Pages Functions 请求额度。
 
 ## 📂 第一步：Fork 项目
 

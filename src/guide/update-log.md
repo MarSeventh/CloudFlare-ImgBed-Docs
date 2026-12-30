@@ -16,6 +16,8 @@ Add Features:
 
 Optimization:
 
+- [Cloudflare Workers](../deployment/worker#wrangler-config) 默认启用智能缓存，加快公开文件的重复访问，减少数据库读取
+- 公开的限时文件也能使用缓存，缓存时间不会超过文件剩余有效期
 - D1、SQLite 和 Turso 恢复备份时批量写入文件记录和系统设置，重复恢复时跳过未变化的文件记录
 - 减少 D1、SQLite 和 Turso 在按访问状态筛选「正常」或「已屏蔽」的文件及浏览公开目录时的读取量
 - 「用户管理」按页加载每个 IP 的上传记录，支持按上传时间升序或降序查看
@@ -44,6 +46,8 @@ Optimization:
 
 Fix Bugs:
 
+- 修复启用来源域名限制后，其他网站仍可能通过缓存访问图片的问题
+- 修复调整文件访问权限或恢复备份后，访客可能继续看到旧文件的问题
 - 修复 Cloudflare Workers 上 Discord 渠道上传和读取失败的问题
 - 修复数据库表结构升级后，「系统状态」仍显示旧数据库版本的问题。后台数据迁移进度单独显示
 - 修复 Docker 和 Node.js 部署中，Telegram、Discord 等渠道的文件可能对所有访客持续不可用，直至重启服务才能恢复的问题。感谢 [CWA Security](https://cwasec.com/) 的 [Adam Palmer](https://github.com/adam-palmer1) 反馈
@@ -63,6 +67,18 @@ Fix Bugs:
 - 修复部分手机上登录卡片偏下、上传页页脚被浏览器工具栏遮挡的问题
 
 从 `2.8.2` 升级无需手动执行 SQL。旧文件记录会在后台自动补齐，期间可正常上传和访问文件。
+
+## 2026.12.30
+
+Optimization:
+
+- [Cloudflare Workers](../deployment/worker#wrangler-config) 默认启用智能缓存，加快公开文件的重复访问，减少数据库读取
+- 公开的限时文件也能使用缓存，缓存时间不会超过文件剩余有效期
+
+Fix Bugs:
+
+- 修复启用来源域名限制后，其他网站仍可能通过缓存访问图片的问题
+- 修复调整文件访问权限或恢复备份后，访客可能继续看到旧文件的问题
 
 ## 2026.12.29
 

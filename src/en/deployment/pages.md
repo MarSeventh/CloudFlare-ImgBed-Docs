@@ -1,6 +1,6 @@
 # Cloudflare Pages Deployment
 
-Cloudflare Pages is a good fit for light workloads if you prefer to deploy entirely through the web dashboard.
+Cloudflare Pages is a good fit for high-traffic sites because requests served directly from the CDN cache on a custom domain do not count against your Pages Functions quota.
 
 ## 📂 Step 1: Fork the Project
 

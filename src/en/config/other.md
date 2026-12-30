@@ -14,7 +14,7 @@ Turning off [Record Upload IP](./security#upload-ip) also stops telemetry for up
 
 ## Cloudflare API Token {#cloudflare}
 
-If Cloudflare caches file responses, visitors may still see a cached copy after you delete or block a file. Enter the following credentials so the site can purge the cache when you change file access.
+If you cache files on a Pages custom domain, enter the credentials below so ImgBed can purge the CDN cache when you delete a file, change its access rules, or move its expiration date earlier. Workers Cache, enabled by default on Workers, purges files without these credentials.
 
 - **Zone ID** (`CF_ZONE_ID`) for the domain connected to your site
 - **Account Email** (`CF_EMAIL`) for your Cloudflare account
