@@ -46,6 +46,7 @@ Optimization:
 
 Fix Bugs:
 
+- Fixed an issue that could cause uploads or chunk merges to fail when a filename contained a `%` sign, such as `100%.png` ([#832](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/832), [#836](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/836))
 - Fixed an issue that could let other sites load cached images despite referrer restrictions
 - Fixed an issue that could show visitors stale files after access rules changed or a backup was restored
 - Fixed Discord uploads and reads failing on Cloudflare Workers
@@ -67,6 +68,12 @@ Fix Bugs:
 - Fixed the login card sitting too low and the browser toolbar covering the upload page footer on some phones
 
 Upgrading from `2.8.2` requires no manual SQL import. Existing file records are updated in the background while uploads and downloads remain available.
+
+## 2027.01.02
+
+Fix Bugs:
+
+- Fixed an issue that could cause uploads or chunk merges to fail when a filename contained a `%` sign, such as `100%.png` ([#832](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/832), [#836](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/836))
 
 ## 2026.12.30
 

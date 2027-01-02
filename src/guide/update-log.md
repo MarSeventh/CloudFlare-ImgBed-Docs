@@ -46,6 +46,7 @@ Optimization:
 
 Fix Bugs:
 
+- 修复文件名中含有 `%`（如 `100%.png`）时，上传或分块合并可能失败的问题（[#832](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/832)、[#836](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/836)）
 - 修复启用来源域名限制后，其他网站仍可能通过缓存访问图片的问题
 - 修复调整文件访问权限或恢复备份后，访客可能继续看到旧文件的问题
 - 修复 Cloudflare Workers 上 Discord 渠道上传和读取失败的问题
@@ -67,6 +68,12 @@ Fix Bugs:
 - 修复部分手机上登录卡片偏下、上传页页脚被浏览器工具栏遮挡的问题
 
 从 `2.8.2` 升级无需手动执行 SQL。旧文件记录会在后台自动补齐，期间可正常上传和访问文件。
+
+## 2027.01.02
+
+Fix Bugs:
+
+- 修复文件名中含有 `%`（如 `100%.png`）时，上传或分块合并可能失败的问题（[#832](https://github.com/MarSeventh/CloudFlare-ImgBed/issues/832)、[#836](https://github.com/MarSeventh/CloudFlare-ImgBed/pull/836)）
 
 ## 2026.12.30
 
