@@ -16,6 +16,7 @@ Add Features:
 
 Optimization:
 
+- 在「文件管理」中选择「全部展开」时，按文件名搜索或按渠道名称筛选可减少 D1、SQLite 和 Turso 的读取量
 - [Cloudflare Workers](../deployment/worker#wrangler-config) 默认启用智能缓存，加快公开文件的重复访问，减少数据库读取
 - 公开的限时文件也能使用缓存，缓存时间不会超过文件剩余有效期
 - D1、SQLite 和 Turso 恢复备份时批量写入文件记录和系统设置，重复恢复时跳过未变化的文件记录
@@ -70,6 +71,10 @@ Fix Bugs:
 从 `2.8.2` 升级无需手动执行 SQL。旧文件记录会在后台自动补齐，期间可正常上传和访问文件。
 
 ## 2027.01.02
+
+Optimization:
+
+- 在「文件管理」中选择「全部展开」时，按文件名搜索或按渠道名称筛选可减少 D1、SQLite 和 Turso 的读取量
 
 Fix Bugs:
 

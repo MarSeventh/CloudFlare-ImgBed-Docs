@@ -16,6 +16,7 @@ Add Features:
 
 Optimization:
 
+- With “Expand all” selected in File Manager, searching by filename or filtering by channel name now requires fewer reads on D1, SQLite and Turso
 - [Cloudflare Workers](../deployment/worker#wrangler-config) now enables smart caching by default to speed up repeat visits to public files and reduce database reads
 - Public files with an expiration date can now be cached until they expire
 - Backup restores on D1, SQLite and Turso now write file records and settings in batches and skip unchanged file records on repeat restores
@@ -70,6 +71,10 @@ Fix Bugs:
 Upgrading from `2.8.2` requires no manual SQL import. Existing file records are updated in the background while uploads and downloads remain available.
 
 ## 2027.01.02
+
+Optimization:
+
+- With “Expand all” selected in File Manager, searching by filename or filtering by channel name now requires fewer reads on D1, SQLite and Turso
 
 Fix Bugs:
 
